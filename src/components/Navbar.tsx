@@ -11,6 +11,17 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -28,19 +39,34 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-[1400px] items-center justify-between gap-8 px-5 md:px-10">
+    <header
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${
+        isScrolled ? 'bg-white shadow-sm' : 'bg-transparent'
+      }`}
+    >
+      <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between gap-8 px-5 md:px-10">
         {/* Zone 1: Brand logo */}
         <a
           href="#top"
           aria-label="Vision IT Systems – Startseite"
           className="flex items-center whitespace-nowrap shrink-0"
         >
-          <img
-            src="/assets/aistudio/Screenshot_2026-11-13_125037-removebg-preview-removebg-preview_c2768231.png"
-            alt="Vision IT Systems"
-            className="h-11 w-auto object-contain md:h-12"
-          />
+          {!isScrolled ? (
+            <>
+              {/* White Logo */}
+              <img
+                src="/assets/aistudio/Screenshot_2026-11-14_110548-removebg-preview__1__c1c26b27.png"
+                alt="Vision IT Systems"
+                className="h-[55px] w-auto object-contain transform scale-[1.8] origin-left"
+              />
+            </>
+          ) : (
+            <img
+              src="/assets/aistudio/Screenshot_2026-11-13_125037-removebg-preview-removebg-preview_c2768231.png"
+              alt="Vision IT Systems"
+              className="h-[55px] w-auto object-contain"
+            />
+          )}
         </a>
 
         {/* Zone 2: Concise single-line navigation links */}
@@ -52,7 +78,11 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm font-medium text-ink/75 underline-offset-4 transition-colors duration-150 hover:text-teal-deep hover:underline whitespace-nowrap shrink-0"
+              className={`text-sm font-medium underline-offset-4 transition-colors duration-300 hover:underline whitespace-nowrap shrink-0 ${
+                isScrolled
+                  ? 'text-slate-700 hover:text-slate-900'
+                  : 'text-white hover:text-gray-200'
+              }`}
             >
               {link.label}
             </a>
@@ -63,7 +93,11 @@ export function Navbar() {
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#kontakt"
-            className="hidden min-h-[40px] items-center justify-center rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-teal hover:text-ink whitespace-nowrap shrink-0 sm:inline-flex"
+            className={`hidden min-h-[40px] items-center justify-center rounded-md px-4 py-2 text-sm font-semibold transition-colors duration-300 whitespace-nowrap shrink-0 sm:inline-flex ${
+              isScrolled
+                ? 'bg-slate-900 text-white hover:bg-slate-800'
+                : 'bg-white text-slate-900 hover:bg-gray-100'
+            }`}
           >
             Erstanalyse buchen
           </a>
@@ -71,7 +105,11 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="grid h-11 w-11 place-items-center rounded-md text-ink transition-colors hover:bg-mist lg:hidden"
+            className={`grid h-11 w-11 place-items-center rounded-md transition-colors duration-300 lg:hidden ${
+              isScrolled
+                ? 'text-slate-900 hover:bg-slate-100'
+                : 'text-white hover:bg-white/10'
+            }`}
             aria-label={mobileOpen ? 'Menü schließen' : 'Menü öffnen'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav"

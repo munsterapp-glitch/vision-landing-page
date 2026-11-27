@@ -15,10 +15,10 @@ export function Footer({ onOpenLegal }: FooterProps) {
           <img
             src="/assets/aistudio/Screenshot_2026-11-14_110548-removebg-preview__1__c1c26b27.png"
             alt="Vision IT Systems"
-            className="-ml-4 -mt-4 h-24 w-auto object-contain"
+            className="-ml-5 -mt-5 h-28 w-auto object-contain"
           />
           <p className="mt-1 max-w-[22rem] text-sm leading-relaxed text-white/65">
-            Enterprise-KI, Prozessautomatisierung und Individualsoftware – DSGVO-konform entwickelt und in der Europäischen Union gehostet.
+            Enterprise-KI, Prozessautomatisierung und Individualsoftware – DSGVO-konform entwickelt und in Deutschland gehostet.
           </p>
         </div>
 

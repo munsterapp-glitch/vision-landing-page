@@ -15,8 +15,8 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="top" className="pt-[72px]">
-      <div className="relative isolate flex min-h-[calc(100dvh-72px)] flex-col justify-between overflow-hidden bg-ink text-white">
+    <section id="top">
+      <div className="relative isolate flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-ink text-white">
         {/* Background video with measured contrast scrim */}
         {!reducedMotion && (
           <video
@@ -44,7 +44,7 @@ export function Hero() {
         />
 
         {/* Main Hero Proposition */}
-        <div className="mx-auto w-full max-w-[1400px] px-5 pt-14 md:px-10 md:pt-20 lg:pt-24">
+        <div className="mx-auto w-full max-w-[1400px] px-5 pt-28 md:px-10 md:pt-36 lg:pt-40">
           <p className="text-sm font-medium text-teal">
             Enterprise-KI · Prozessautomatisierung · Individualsoftware
           </p>
