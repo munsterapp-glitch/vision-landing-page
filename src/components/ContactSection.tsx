@@ -1,6 +1,8 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Check, Send } from 'lucide-react';
+import { Check, Mail, Send } from 'lucide-react';
 import type { LegalModalType } from './LegalModal';
+
+const CONTACT_EMAIL = 'kontakt@vision-it-systems.de';
 
 interface ContactSectionProps {
   onOpenLegal: (modal: Exclude<LegalModalType, null>) => void;
@@ -31,6 +33,7 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [submittedPayload, setSubmittedPayload] = useState<Omit<FormState, 'consent'> | null>(null);
   const [videoReady, setVideoReady] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
@@ -63,6 +66,14 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
       return;
     }
 
+    const payload = {
+      name: form.name.trim(),
+      firma: form.firma.trim(),
+      email: form.email.trim(),
+      thema: form.thema,
+      nachricht: form.nachricht.trim(),
+    };
+
     setSubmitting(true);
     try {
       // Optional webhook endpoint via Vite env var
@@ -72,11 +83,8 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            name: form.name.trim(),
-            firma: form.firma.trim(),
-            email: form.email.trim(),
-            thema: form.thema,
-            nachricht: form.nachricht.trim(),
+            recipient: CONTACT_EMAIL,
+            ...payload,
           }),
         });
         if (!res.ok) {
@@ -85,15 +93,30 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
       }
 
       setSubmitted(true);
+      setSubmittedPayload(payload);
       setForm(INITIAL_FORM);
     } catch {
       setErrorMsg(
-        'Das Senden ist aktuell fehlgeschlagen. Bitte versuchen Sie es in Kürze erneut.'
+        'Das Senden ist aktuell fehlgeschlagen. Bitte senden Sie Ihre Anfrage direkt an ' +
+          CONTACT_EMAIL +
+          '.'
       );
     } finally {
       setSubmitting(false);
     }
   };
+
+  const mailtoHref = submittedPayload
+    ? `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
+        `Erstanalyse: ${submittedPayload.thema}`
+      )}&body=${encodeURIComponent(
+        `Name: ${submittedPayload.name}\nUnternehmen: ${
+          submittedPayload.firma || '–'
+        }\nE-Mail: ${submittedPayload.email}\nAnliegen: ${
+          submittedPayload.thema
+        }\n\nNachricht:\n${submittedPayload.nachricht}`
+      )}`
+    : `mailto:${CONTACT_EMAIL}`;
 
   return (
     <section
@@ -153,6 +176,17 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
               <span>Vertrauliche Behandlung Ihrer Unternehmensdaten</span>
             </li>
           </ul>
+
+          <div className="mt-8 border-t border-white/15 pt-6">
+            <p className="text-xs font-medium text-white/65">Direkt per E-Mail</p>
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="mt-1.5 inline-flex items-center gap-2.5 text-base font-semibold text-teal transition-colors hover:text-white"
+            >
+              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{CONTACT_EMAIL}</span>
+            </a>
+          </div>
         </div>
 
         <form
@@ -260,14 +294,19 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
           </label>
 
           <div className="sm:col-span-2">
-            <button
-              type="submit"
-              disabled={submitting}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-teal px-6 py-3 text-sm font-bold text-ink transition-colors duration-150 hover:bg-white disabled:opacity-60 whitespace-nowrap"
-            >
-              <span>{submitting ? 'Wird gesendet …' : 'Anfrage senden'}</span>
-              <Send className="h-4 w-4" aria-hidden="true" />
-            </button>
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="submit"
+                disabled={submitting}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-md bg-teal px-6 py-3 text-sm font-bold text-ink transition-colors duration-150 hover:bg-white disabled:opacity-60 whitespace-nowrap"
+              >
+                <span>{submitting ? 'Wird gesendet …' : 'Anfrage senden'}</span>
+                <Send className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <span className="text-xs text-white/65">
+                Empfänger: {CONTACT_EMAIL}
+              </span>
+            </div>
 
             {errorMsg && (
               <p
@@ -279,12 +318,21 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
             )}
 
             {submitted && (
-              <p
+              <div
                 role="status"
                 className="mt-4 rounded-md border border-teal/40 bg-teal/15 px-4 py-3 text-sm text-teal"
               >
-                Bestätigung: Danke für Ihre Anfrage. Wir melden uns zeitnah mit einer ersten Einschätzung.
-              </p>
+                <p>
+                  Bestätigung: Danke für Ihre Anfrage an {CONTACT_EMAIL}. Wir melden uns zeitnah mit einer ersten Einschätzung.
+                </p>
+                <a
+                  href={mailtoHref}
+                  className="mt-2 inline-flex items-center gap-2 font-semibold text-white underline underline-offset-4 hover:text-teal"
+                >
+                  <Mail className="h-4 w-4" aria-hidden="true" />
+                  <span>Alternativ im E-Mail-Programm an {CONTACT_EMAIL} öffnen</span>
+                </a>
+              </div>
             )}
           </div>
         </form>

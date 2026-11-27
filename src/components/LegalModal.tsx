@@ -64,7 +64,7 @@ export function LegalModal({ activeModal, onClose }: LegalModalProps) {
             <p>
               <strong className="text-ink">Kontakt</strong>
               <br />
-              E-Mail: [E-Mail-Adresse]
+              E-Mail: kontakt@vision-it-systems.de
               <br />
               Telefon: [Telefonnummer]
             </p>
@@ -86,7 +86,7 @@ export function LegalModal({ activeModal, onClose }: LegalModalProps) {
             <p>
               <strong className="text-ink">1. Verantwortlicher</strong>
               <br />
-              Vision IT Systems, [Anschrift], [E-Mail-Adresse].
+              Vision IT Systems, [Anschrift], kontakt@vision-it-systems.de.
             </p>
             <p>
               <strong className="text-ink">2. Kontaktformular</strong>

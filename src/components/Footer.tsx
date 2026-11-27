@@ -77,12 +77,20 @@ export function Footer({ onOpenLegal }: FooterProps) {
             Bereit für eine unverbindliche Einschätzung Ihrer Abläufe?
           </p>
           <a
-            href="#kontakt"
-            className="mt-6 inline-flex min-h-[48px] items-center justify-between gap-4 rounded-md border border-teal px-6 py-3 text-sm font-bold text-teal transition-colors duration-150 hover:bg-teal hover:text-ink whitespace-nowrap"
+            href="mailto:kontakt@vision-it-systems.de"
+            className="mt-3 inline-block text-sm font-medium text-white/85 underline underline-offset-4 transition-colors hover:text-teal"
           >
-            <span>Erstanalyse anfragen</span>
-            <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            kontakt@vision-it-systems.de
           </a>
+          <div>
+            <a
+              href="#kontakt"
+              className="mt-6 inline-flex min-h-[48px] items-center justify-between gap-4 rounded-md border border-teal px-6 py-3 text-sm font-bold text-teal transition-colors duration-150 hover:bg-teal hover:text-ink whitespace-nowrap"
+            >
+              <span>Erstanalyse anfragen</span>
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
 
