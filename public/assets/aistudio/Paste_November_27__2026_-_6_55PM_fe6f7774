@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision IT Systems – Enterprise-KI, Prozessautomatisierung &amp; Individualsoftware</title>
+<meta name="description" content="Vision IT Systems verbindet Enterprise-KI, n8n-Automatisierung und Individualsoftware zu DSGVO-konformen Komplettsystemen – gehostet in der EU.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231B2530'/%3E%3Cpath d='M7 9l9 15 9-15' fill='none' stroke='%2314DDD6' stroke-width='3.4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Montserrat','system-ui','sans-serif']},colors:{ink:'#1B2530',teal:'#14DDD6',tl:'#0E8F8A',yl:'#F5C400',gr:'#5BB52F',mist:'#E9EEF1'}}}}
+</script>
+<style>
+html,body{overflow-x:clip}
+body{font-family:Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased;color:#1B2530;background:#fff;padding-top:76px}
+::selection{background:#14DDD6;color:#1B2530}
+:focus-visible{outline:2px solid #14DDD6;outline-offset:3px}
+.big{font-weight:800;letter-spacing:-.02em;line-height:1}
+.pill{display:flex;align-items:center;justify-content:space-between;gap:2.5rem;border:2px solid #fff;border-radius:44px;padding:1.5rem 2.25rem;color:#fff;font-weight:500;max-width:30rem;transition:background .25s,color .25s}
+.pill:hover{background:#fff;color:#1B2530}
+.hl{color:#F5C400}
+.tag{background:#E9EEF1;color:#1B2530;border-radius:99px;padding:.4rem 1rem;font-weight:700;font-size:.78rem;text-transform:uppercase}
+.nav a{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.01em}.nav a:hover{color:#0E8F8A}
+.btn{display:inline-flex;align-items:center;gap:.6rem;border-radius:99px;font-weight:700;font-size:.8rem;text-transform:uppercase;padding:.8rem 1.5rem;min-height:44px;background:#1B2530;color:#fff;transition:background .25s,color .25s}
+.btn:hover{background:#14DDD6;color:#1B2530}
+.bgv{opacity:0;transition:opacity .9s ease}.bgv.on{opacity:var(--o,.8)}
+.rise{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i,0)*.12s + .1s)}
+@keyframes rise{to{opacity:1;transform:none}}
+.fa{grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.4,0,.2,1)}.fa[data-o="1"]{grid-template-rows:1fr}
+.inp{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:12px;padding:.8rem 1rem;color:#fff;font:inherit;min-height:48px}
+.inp::placeholder{color:rgba(255,255,255,.5)}.inp:focus{border-color:#14DDD6;outline:none}
+select.inp option{color:#1B2530}
+dialog{max-width:42rem;width:calc(100% - 2rem);max-height:85vh;border:0;padding:0;background:#fff;color:#1B2530}
+dialog::backdrop{background:rgba(27,37,48,.75)}
+@media (prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}html{scroll-behavior:auto}.fa,.bgv{transition:none}}
+</style>
+</head>
+<body>
+
+<header id="hd" class="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-white">
+  <div class="mx-auto flex h-[76px] max-w-[1400px] items-center justify-between px-5 md:px-10">
+    <a href="#top" class="flex items-baseline gap-2" aria-label="Vision IT Systems – Startseite"><b class="text-[1.7rem] font-extrabold tracking-tight">VISION IT</b><span class="hidden text-xs font-bold uppercase tracking-widest text-tl sm:inline">Systems</span></a>
+    <nav class="nav hidden items-center gap-7 xl:flex" aria-label="Hauptnavigation"><a href="#leistungen">Leistungen</a><a href="#apps">App- &amp; Backend-Entwicklung</a><a href="#komplettsystem">Komplettsystem</a><a href="#prozess">Prozess</a><a href="#faq">FAQ</a></nav>
+    <div class="flex items-center gap-2"><a href="#kontakt" class="btn hidden sm:inline-flex">Kostenlose Erstanalyse</a><button id="mb" class="grid h-11 w-11 place-items-center xl:hidden" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mm"><i data-lucide="menu" class="h-7 w-7"></i></button></div>
+  </div>
+  <div id="mm" class="nav hidden border-t border-ink/10 bg-white px-5 pb-6 xl:hidden"><nav class="flex flex-col" aria-label="Mobile Navigation"><a class="py-4" href="#leistungen">Leistungen</a><a class="py-4" href="#apps">App- &amp; Backend-Entwicklung</a><a class="py-4" href="#komplettsystem">Komplettsystem</a><a class="py-4" href="#prozess">Prozess</a><a class="py-4" href="#faq">FAQ</a></nav><a href="#kontakt" class="btn mt-2 w-full justify-center">Kostenlose Erstanalyse</a></div>
+</header>
+
+<main id="top">
+<!-- Hero -->
+<section class="relative isolate flex min-h-[calc(100dvh-76px)] flex-col justify-between overflow-hidden bg-tl text-white">
+  <video class="bgv absolute inset-0 -z-10 h-full w-full object-cover" style="--o:.9" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261118_061438_51052fca-4119-43a0-9abe-f5c9bd1dadb7.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="absolute inset-0 -z-10" style="background:linear-gradient(180deg,rgba(14,143,138,.72),rgba(10,90,100,.35) 55%,rgba(10,60,70,.7))"></div>
+  <div class="mx-auto w-full max-w-[1400px] px-5 pt-14 md:px-10 md:pt-20">
+    <h1 class="big rise text-[clamp(3rem,9.2vw,8.6rem)]" style="--i:0">Prozesse<br>automatisieren.</h1>
+    <p class="rise mt-8 max-w-[44rem] text-[clamp(1.15rem,2vw,1.6rem)] font-light leading-snug" style="--i:1">Wir machen Organisationen fit für Enterprise-KI, Prozessautomatisierung und Individualsoftware, DSGVO-konform und in der EU gehostet.</p>
+    <a href="#kontakt" class="rise btn mt-8 !bg-white !text-ink hover:!bg-teal" style="--i:2">Erstanalyse buchen <i data-lucide="arrow-up-right" class="h-4 w-4"></i></a>
+  </div>
+  <div class="rise mx-auto mt-16 grid w-full max-w-[1400px] gap-8 px-5 pb-14 md:grid-cols-3 md:px-10 lg:w-[72%] lg:ml-auto lg:mr-0 lg:pr-10" style="--i:3">
+    <a href="#leistungen" class="block border-l-2 border-gr pl-5"><p class="text-sm font-medium uppercase">Entdecken</p><p class="mt-3 text-[clamp(1.6rem,2.6vw,2.4rem)] font-extrabold leading-[1.08]">Analyse &amp; Strategie</p></a>
+    <a href="#apps" class="block border-l-2 border-gr pl-5"><p class="text-sm font-medium uppercase">Entwickeln</p><p class="mt-3 text-[clamp(1.6rem,2.6vw,2.4rem)] font-extrabold leading-[1.08]">Apps, Backend &amp; KI</p></a>
+    <a href="#komplettsystem" class="block border-l-2 border-gr pl-5"><p class="text-sm font-medium uppercase">Beschleunigen</p><p class="mt-3 text-[clamp(1.6rem,2.6vw,2.4rem)] font-extrabold leading-[1.08]">Betrieb &amp; Cloud</p></a>
+  </div>
+</section>
+<div class="bg-ink text-sm text-teal"><ul class="mx-auto flex max-w-[1400px] flex-wrap gap-x-4 gap-y-1 px-5 py-8 uppercase md:px-10" aria-label="Technologie-Stack"><li>Technologie-Stack</li><li aria-hidden="true">&gt;</li><li class="text-white underline underline-offset-4">n8n · PocketBase · FlutterFlow · Docker · Hetzner Cloud · Ollama · OpenAI · Vapi · LiveKit</li></ul></div>
+
+<!-- Leistungen -->
+<section id="leistungen" class="scroll-mt-[76px] bg-mist py-20 md:py-28">
+  <div class="mx-auto max-w-[1400px] px-5 md:px-10">
+    <h2 class="big text-[clamp(2.4rem,5vw,4.2rem)]">Leistungen</h2>
+    <p class="mt-5 max-w-[40rem] text-lg text-ink/70">Fünf Disziplinen, ein Verantwortlicher: Wir planen, bauen und betreiben, ohne dass Sie Dienstleister koordinieren müssen.</p>
+    <div class="mt-12 grid gap-6 md:grid-cols-6">
+      <article class="bg-ink text-white md:col-span-2"><div class="flex h-56 flex-col justify-between bg-tl p-6"><i data-lucide="workflow" class="h-16 w-16" stroke-width="1.25"></i><div class="flex flex-wrap gap-2"><span class="tag">n8n</span><span class="tag">Integration</span></div></div><div class="p-7"><h3 class="text-2xl font-bold leading-tight">Systemintegration &amp; Automatisierung</h3><p class="mt-4 text-white/70">ERP, CRM, E-Mail und Fachanwendungen werden über n8n-Workflows verknüpft und überwacht.</p></div></article>
+      <article class="bg-ink text-white md:col-span-2"><div class="flex h-56 flex-col justify-between p-6" style="background:#1D4DF5"><i data-lucide="smartphone" class="h-16 w-16" stroke-width="1.25"></i><div class="flex flex-wrap gap-2"><span class="tag">PocketBase</span><span class="tag">Android</span></div></div><div class="p-7"><h3 class="text-2xl font-bold leading-tight">Web-Apps, Android-Apps &amp; PocketBase</h3><p class="mt-4 text-white/70">Individuelle Fach- und Workflow-Apps mit eigenem Backend, Anmeldung, Datenhaltung und Echtzeit-Sync.</p></div></article>
+      <article class="bg-ink text-white md:col-span-2"><div class="flex h-56 flex-col justify-between bg-yl p-6 text-ink"><i data-lucide="mic" class="h-16 w-16" stroke-width="1.25"></i><div class="flex flex-wrap gap-2"><span class="tag">Vapi</span><span class="tag">LiveKit</span></div></div><div class="p-7"><h3 class="text-2xl font-bold leading-tight">KI-Chatbots &amp; Sprachassistenten</h3><p class="mt-4 text-white/70">Assistenten, die Ihr Wissen kennen und Aufgaben ausführen, im Chat, am Telefon und im Echtzeit-Dialog.</p></div></article>
+      <article class="bg-ink text-white md:col-span-3"><div class="flex h-56 flex-col justify-between bg-teal p-6 text-ink"><i data-lucide="monitor" class="h-16 w-16" stroke-width="1.25"></i><div class="flex flex-wrap gap-2"><span class="tag">Webdesign</span><span class="tag">Ollama</span></div></div><div class="p-7"><h3 class="text-2xl font-bold leading-tight">Webdesign &amp; lokale KI</h3><p class="mt-4 max-w-[34rem] text-white/70">Klare, schnelle Websites und Portale, kombiniert mit Sprachmodellen auf Ihrer eigenen Hardware. Vertrauliche Daten verlassen Ihr Haus nicht.</p></div></article>
+      <article class="bg-ink text-white md:col-span-3"><div class="flex h-56 flex-col justify-between bg-gr p-6"><i data-lucide="cloud" class="h-16 w-16" stroke-width="1.25"></i><div class="flex flex-wrap gap-2"><span class="tag">Docker</span><span class="tag">Hetzner Cloud</span><span class="tag">DSGVO</span></div></div><div class="p-7"><h3 class="text-2xl font-bold leading-tight">Cloud &amp; DevOps, DSGVO-konform</h3><p class="mt-4 max-w-[34rem] text-white/70">Containerisierte Plattformen auf EU-Infrastruktur mit Backups, Monitoring und dokumentierten Datenflüssen.</p></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- App- & Backend-Entwicklung -->
+<section id="apps" class="relative isolate scroll-mt-[76px] overflow-hidden bg-tl py-20 text-white md:py-28">
+  <video class="bgv absolute inset-0 -z-10 h-full w-full object-cover" style="--o:.85" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260815_032550_4c49689d-a215-41e0-bb76-8ef78f562429.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="absolute inset-0 -z-10" style="background:linear-gradient(90deg,rgba(10,100,105,.85),rgba(14,143,138,.45))"></div>
+  <div class="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-[1.1fr_.9fr]">
+    <div><h2 class="big text-[clamp(3rem,7vw,6rem)]">Entwickeln</h2><p class="mt-10 max-w-[36rem] text-[clamp(1.3rem,2vw,1.7rem)] font-bold leading-snug">Web- und Android-Apps mit PocketBase und FlutterFlow: schnell gebaut, wartbar, in Ihrer Hand.</p><a href="#kontakt" class="pill mt-10">App- &amp; Backend-Entwicklung <i data-lucide="chevron-right" class="h-6 w-6"></i></a></div>
+    <div class="lg:pt-6"><p class="text-sm uppercase">App- &amp; Backend-Entwicklung</p><p class="mt-8 text-[clamp(1.35rem,2.1vw,1.9rem)] font-light leading-snug">Mit PocketBase als Datenkern und FlutterFlow als Oberfläche entstehen <span class="hl">individuelle Fach- und Workflow-Apps</span> in Wochen statt Quartalen, inklusive Benutzerverwaltung, Rollen, Echtzeit-Sync, Dateiablage und Backups auf Ihrem Server.</p></div>
+  </div>
+</section>
+
+<!-- Komplettsystem -->
+<section id="komplettsystem" class="relative isolate scroll-mt-[76px] overflow-hidden bg-ink py-20 text-white md:py-28">
+  <video class="bgv absolute inset-0 -z-10 h-full w-full object-cover" style="--o:.6" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261029_082855_33e4e0ed-977a-4046-8463-3e4e2a1d12ce.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="absolute inset-0 -z-10" style="background:linear-gradient(90deg,rgba(20,32,42,.9),rgba(20,32,42,.4))"></div>
+  <div class="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-[1.1fr_.9fr]">
+    <div><h2 class="big text-[clamp(2.6rem,6.2vw,5.4rem)]">Komplettsystem</h2><p class="mt-10 max-w-[36rem] text-[clamp(1.3rem,2vw,1.7rem)] font-bold leading-snug">Schlüsselfertig: Hosting, n8n-Backend und KI-Integration aus einer Hand.</p><a href="#kontakt" class="pill mt-10">Komplettsystem anfragen <i data-lucide="chevron-right" class="h-6 w-6"></i></a></div>
+    <div class="lg:pt-6"><p class="text-sm uppercase">Schlüsselfertige Plattform</p><p class="mt-8 text-[clamp(1.35rem,2.1vw,1.9rem)] font-light leading-snug">Wir liefern eine Plattform, die Ihre Abläufe ab dem ersten Tag trägt, <span class="hl">betriebsbereit übergeben</span> und auf Wunsch von uns weiterbetrieben.</p>
+      <ul class="mt-8 grid gap-4 font-bold"><li class="flex gap-3"><i data-lucide="server" class="h-6 w-6 shrink-0 text-teal"></i>Docker-Hosting auf Hetzner Cloud, EU-Standort</li><li class="flex gap-3"><i data-lucide="workflow" class="h-6 w-6 shrink-0 text-teal"></i>n8n als zentrales Backend für Workflows</li><li class="flex gap-3"><i data-lucide="brain-circuit" class="h-6 w-6 shrink-0 text-teal"></i>KI lokal (Ollama) oder per OpenAI, je nach Datenlage</li></ul></div>
+  </div>
+</section>
+
+<!-- Case Study -->
+<section id="case" class="scroll-mt-[76px] bg-white py-20 md:py-28">
+  <div class="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-2">
+    <div><p class="text-sm font-bold uppercase text-tl">Fallstudie · Mittelständischer Dienstleister, anonymisiert</p><p class="big mt-4 text-[clamp(5.5rem,17vw,13rem)] text-tl" style="line-height:.88"><span id="cnt" data-to="90">90</span> %</p><h2 class="big mt-6 text-[clamp(2rem,4vw,3.4rem)]">weniger manueller Aufwand.</h2></div>
+    <div class="self-end"><p class="max-w-[36rem] text-lg leading-relaxed text-ink/75">Anfragen, Angebote und Rechnungsabgleich liefen per E-Mail und Excel. Wir haben die Eingänge mit einem lokalen Sprachmodell klassifiziert, die Abläufe in n8n automatisiert und die Freigabe in eine Android-App auf PocketBase-Basis verlegt.</p>
+      <ul class="mt-8 grid grid-cols-2 gap-4" aria-label="Kennzahlen"><li class="bg-mist p-6"><p class="text-3xl font-extrabold">−90 %</p><p class="mt-1 text-sm text-ink/70">manuelle Bearbeitung</p></li><li class="bg-mist p-6"><p class="text-3xl font-extrabold">4 Min.</p><p class="mt-1 text-sm text-ink/70">statt 45 Min. je Vorgang</p></li><li class="bg-mist p-6"><p class="text-3xl font-extrabold">6 Wochen</p><p class="mt-1 text-sm text-ink/70">bis zum Go-live</p></li><li class="bg-mist p-6"><p class="text-3xl font-extrabold">100 %</p><p class="mt-1 text-sm text-ink/70">Datenhaltung in der EU</p></li></ul></div>
+  </div>
+</section>
+
+<!-- Prozess -->
+<section id="prozess" class="scroll-mt-[76px] bg-mist py-20 md:py-28">
+  <div class="mx-auto max-w-[1400px] px-5 md:px-10">
+    <h2 class="big text-[clamp(2.4rem,5vw,4.2rem)]">Unser Prozess</h2>
+    <ol class="mt-14 grid gap-10 md:grid-cols-4">
+      <li class="border-l-2 border-gr pl-6"><p class="text-sm font-medium uppercase">Schritt 1</p><h3 class="mt-4 text-[1.7rem] font-extrabold leading-tight">Analyse &amp; Strategie</h3><p class="mt-4 text-ink/70">Wir erfassen Abläufe, Systeme und Datenlage und priorisieren, was sich zuerst rechnet.</p></li>
+      <li class="border-l-2 border-gr pl-6"><p class="text-sm font-medium uppercase">Schritt 2</p><h3 class="mt-4 text-[1.7rem] font-extrabold leading-tight">Architektur &amp; Entwicklung</h3><p class="mt-4 text-ink/70">Wir entwerfen die Zielarchitektur und liefern in kurzen Iterationen testbare Ergebnisse.</p></li>
+      <li class="border-l-2 border-gr pl-6"><p class="text-sm font-medium uppercase">Schritt 3</p><h3 class="mt-4 text-[1.7rem] font-extrabold leading-tight">Deployment &amp; Go-live</h3><p class="mt-4 text-ink/70">Rollout auf Ihrer EU-Infrastruktur, inklusive Schulung, Dokumentation und Übergabe.</p></li>
+      <li class="border-l-2 border-gr pl-6"><p class="text-sm font-medium uppercase">Schritt 4</p><h3 class="mt-4 text-[1.7rem] font-extrabold leading-tight">Wartung &amp; Optimierung</h3><p class="mt-4 text-ink/70">Wir überwachen, aktualisieren und erweitern das System, sobald sich Ihre Anforderungen ändern.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="scroll-mt-[76px] bg-white py-20 md:py-28">
+  <div class="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-[.7fr_1.3fr]">
+    <h2 class="big text-[clamp(2.4rem,5vw,4.2rem)]">Häufige Fragen</h2>
+    <div class="divide-y divide-ink/15 border-y border-ink/15" id="acc">
+      <div><button class="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-bold" aria-expanded="false" aria-controls="f1" id="b1">Lässt sich n8n in unsere bestehende Systemlandschaft integrieren?<i data-lucide="plus" class="h-6 w-6 shrink-0 text-tl transition-transform duration-300"></i></button><div id="f1" class="fa grid" role="region" aria-labelledby="b1"><div class="overflow-hidden"><p class="max-w-[44rem] pb-6 text-ink/75">In aller Regel ja. n8n bringt mehrere hundert Anbindungen mit. Was fehlt, schließen wir über REST-Schnittstellen, Webhooks oder direkten Datenbankzugriff an, etwa bei ERP, CRM, Ticketing oder E-Mail. Im Erstgespräch klären wir, welche Systeme betroffen sind.</p></div></div></div>
+      <div><button class="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-bold" aria-expanded="false" aria-controls="f2" id="b2">Kann PocketBase eine Android-App tragen?<i data-lucide="plus" class="h-6 w-6 shrink-0 text-tl transition-transform duration-300"></i></button><div id="f2" class="fa grid" role="region" aria-labelledby="b2"><div class="overflow-hidden"><p class="max-w-[44rem] pb-6 text-ink/75">Ja. PocketBase liefert Anmeldung, Datenbank, Dateiablage und Echtzeit-Updates über eine schlanke API; FlutterFlow baut darauf native Android- und Web-Oberflächen. Für Fach- und Workflow-Apps ist das ideal. Bei sehr hoher Last prüfen wir vorab, ob eine andere Datenbank sinnvoller ist.</p></div></div></div>
+      <div><button class="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-bold" aria-expanded="false" aria-controls="f3" id="b3">Brauchen wir technisches Vorwissen?<i data-lucide="plus" class="h-6 w-6 shrink-0 text-tl transition-transform duration-300"></i></button><div id="f3" class="fa grid" role="region" aria-labelledby="b3"><div class="overflow-hidden"><p class="max-w-[44rem] pb-6 text-ink/75">Nein. Sie beschreiben das Problem in Ihrer Fachsprache, wir übersetzen es in Technik. Zur Übergabe gehören Schulung und verständliche Dokumentation. Betrieb und Weiterentwicklung können Sie bei uns belassen oder intern übernehmen.</p></div></div></div>
+      <div><button class="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-bold" aria-expanded="false" aria-controls="f4" id="b4">Ist die Lösung DSGVO-konform?<i data-lucide="plus" class="h-6 w-6 shrink-0 text-tl transition-transform duration-300"></i></button><div id="f4" class="fa grid" role="region" aria-labelledby="b4"><div class="overflow-hidden"><p class="max-w-[44rem] pb-6 text-ink/75">Wir bauen auf EU-Hosting, Auftragsverarbeitungsverträge und lokale Modelle über Ollama, damit sensible Daten Ihre Infrastruktur nicht verlassen. Wo Cloud-Modelle wie OpenAI sinnvoll sind, setzen wir Pseudonymisierung ein und dokumentieren alle Datenflüsse. Die Bewertung im Einzelfall bleibt bei Ihrem Datenschutzbeauftragten; wir liefern die Grundlagen.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Kontakt -->
+<section id="kontakt" class="relative isolate scroll-mt-[76px] overflow-hidden bg-ink py-20 text-white md:py-28">
+  <video class="bgv absolute inset-0 -z-10 h-full w-full object-cover" style="--o:.75" data-src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260815_030633_1712fc71-4979-4e14-98f9-9f95702ab3da.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="absolute inset-0 -z-10" style="background:linear-gradient(90deg,rgba(20,32,42,.88),rgba(20,32,42,.35))"></div>
+  <div class="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-[.9fr_1.1fr]">
+    <div><h2 class="big text-[clamp(2.6rem,6vw,5rem)]">Kostenlose<br>Erstanalyse</h2><p class="mt-8 max-w-[28rem] text-xl font-light leading-snug">Schildern Sie uns Ihren Engpass. Wir melden uns mit einer ersten Einschätzung, <span class="hl">welche Prozesse sich automatisieren lassen</span>.</p>
+      <ul class="mt-8 grid gap-3 font-bold"><li class="flex gap-3"><i data-lucide="check" class="h-5 w-5 text-teal"></i>Unverbindlich und ohne Kosten</li><li class="flex gap-3"><i data-lucide="check" class="h-5 w-5 text-teal"></i>Konkrete Empfehlung statt Werbebroschüre</li><li class="flex gap-3"><i data-lucide="check" class="h-5 w-5 text-teal"></i>Vertrauliche Behandlung Ihrer Angaben</li></ul></div>
+    <form id="cf" class="grid gap-4 border border-white/20 p-6 backdrop-blur-md sm:grid-cols-2 md:p-9" style="background:rgba(20,32,42,.6)" novalidate>
+      <label class="grid gap-2 text-sm font-medium">Name<input class="inp" name="name" autocomplete="name" required placeholder="Vor- und Nachname"></label>
+      <label class="grid gap-2 text-sm font-medium">Unternehmen<input class="inp" name="firma" autocomplete="organization" placeholder="Firma GmbH"></label>
+      <label class="grid gap-2 text-sm font-medium">E-Mail<input class="inp" type="email" name="email" autocomplete="email" required placeholder="name@firma.de"></label>
+      <label class="grid gap-2 text-sm font-medium">Anliegen<select class="inp" name="thema"><option>Prozessautomatisierung (n8n)</option><option>App- &amp; Backend-Entwicklung</option><option>KI-Chatbot / Sprachassistent</option><option>Komplettsystem</option><option>Cloud &amp; DevOps</option></select></label>
+      <label class="grid gap-2 text-sm font-medium sm:col-span-2">Nachricht<textarea class="inp" name="nachricht" rows="4" required placeholder="Was kostet Sie heute am meisten Zeit?"></textarea></label>
+      <label class="flex items-start gap-3 text-sm text-white/80 sm:col-span-2"><input type="checkbox" required class="mt-1 h-5 w-5 accent-[#14DDD6]">Ich habe die <button type="button" data-open="m-dat" class="underline underline-offset-2 hover:text-teal">Datenschutzerklärung</button> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu.</label>
+      <div class="sm:col-span-2"><button class="btn !bg-teal !text-ink hover:!bg-white" type="submit">Anfrage senden <i data-lucide="send" class="h-4 w-4"></i></button><p id="fm" class="mt-4 text-sm" role="status" aria-live="polite"></p></div>
+    </form>
+  </div>
+</section>
+
+<a href="#kontakt" class="flex items-center justify-center gap-5 bg-teal px-5 py-10 text-center text-lg font-medium text-ink hover:bg-white"><i data-lucide="chevrons-right" class="h-6 w-6 shrink-0"></i>Treten Sie in Kontakt: Ihre kostenlose Erstanalyse wartet<i data-lucide="chevrons-right" class="h-6 w-6 shrink-0"></i></a>
+</main>
+
+<footer class="bg-ink text-white">
+  <div class="mx-auto grid max-w-[1400px] gap-12 px-5 py-16 md:grid-cols-3 md:px-10">
+    <div><p class="text-[2.4rem] font-extrabold leading-none tracking-tight">VISION IT</p><p class="mt-1 text-xs font-bold uppercase tracking-widest text-teal">Systems</p><p class="mt-6 max-w-[20rem] text-white/60">Enterprise-KI, Prozessautomatisierung und Individualsoftware, DSGVO-konform und EU-gehostet.</p></div>
+    <nav aria-label="Footer"><p class="text-lg text-yl">Quick navigation</p><ul class="mt-5 grid gap-3 text-white/85"><li><a class="hover:text-teal" href="#leistungen">Leistungen</a></li><li><a class="hover:text-teal" href="#apps">App- &amp; Backend-Entwicklung</a></li><li><a class="hover:text-teal" href="#komplettsystem">Komplettsystem</a></li><li><a class="hover:text-teal" href="#prozess">Prozess</a></li><li><a class="hover:text-teal" href="#faq">FAQ</a></li><li><button data-open="m-imp" class="hover:text-teal">Impressum</button></li><li><button data-open="m-dat" class="hover:text-teal">Datenschutz</button></li></ul></nav>
+    <div><p class="text-3xl text-yl">Sprechen wir!</p><a href="#kontakt" class="mt-6 flex max-w-[20rem] items-center justify-between gap-6 rounded-[44px] border-2 border-teal px-7 py-5 font-bold text-teal hover:bg-teal hover:text-ink">Kontaktieren<br>Sie uns<i data-lucide="chevron-right" class="h-6 w-6"></i></a></div>
+  </div>
+  <p class="mx-auto max-w-[1400px] px-5 pb-10 text-sm text-white/50 md:px-10">© <span id="yr">2026</span> Vision IT Systems. Alle Rechte vorbehalten.</p>
+</footer>
+
+<dialog id="m-imp" aria-labelledby="t-imp"><div class="p-8 md:p-10"><div class="flex items-start justify-between gap-4"><h2 id="t-imp" class="text-2xl font-extrabold">Impressum</h2><button data-close class="grid h-11 w-11 place-items-center border border-ink/20" aria-label="Schließen"><i data-lucide="x" class="h-5 w-5"></i></button></div>
+<div class="mt-6 space-y-4 text-[0.95rem] leading-relaxed text-ink/75"><p><b class="text-ink">Angaben gemäß § 5 DDG</b><br>Vision IT Systems [Rechtsform]<br>[Straße und Hausnummer]<br>[PLZ und Ort]</p><p><b class="text-ink">Vertreten durch</b><br>[Name der vertretungsberechtigten Person]</p><p><b class="text-ink">Kontakt</b><br>E-Mail: [E-Mail-Adresse]<br>Telefon: [Telefonnummer]</p><p><b class="text-ink">Registereintrag und Umsatzsteuer</b><br>Registergericht und -nummer: [Angabe]<br>USt-IdNr. gemäß § 27a UStG: [Angabe]</p><p><b class="text-ink">Verantwortlich für den Inhalt gemäß § 18 Abs. 2 MStV</b><br>[Name und Anschrift]</p></div></div></dialog>
+<dialog id="m-dat" aria-labelledby="t-dat"><div class="p-8 md:p-10"><div class="flex items-start justify-between gap-4"><h2 id="t-dat" class="text-2xl font-extrabold">Datenschutzerklärung</h2><button data-close class="grid h-11 w-11 place-items-center border border-ink/20" aria-label="Schließen"><i data-lucide="x" class="h-5 w-5"></i></button></div>
+<div class="mt-6 space-y-4 text-[0.95rem] leading-relaxed text-ink/75"><p><b class="text-ink">1. Verantwortlicher</b><br>Vision IT Systems, [Anschrift], [E-Mail-Adresse].</p><p><b class="text-ink">2. Kontaktformular</b><br>Wir verarbeiten Ihre Angaben (Name, Unternehmen, E-Mail, Nachricht) ausschließlich, um Ihre Anfrage zu beantworten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO. Die Daten werden gelöscht, sobald die Anfrage erledigt ist und keine Aufbewahrungspflichten entgegenstehen.</p><p><b class="text-ink">3. Hosting und Server-Logs</b><br>Beim Aufruf dieser Seite werden technisch notwendige Verbindungsdaten (u. a. IP-Adresse, Zeitpunkt) verarbeitet. [Hosting-Anbieter und Standort ergänzen.]</p><p><b class="text-ink">4. Ihre Rechte</b><br>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Zudem können Sie sich bei der zuständigen Datenschutz-Aufsichtsbehörde beschweren.</p><p class="text-sm">Hinweis: Platzhalter in eckigen Klammern sind vor Veröffentlichung zu ergänzen; der Text ist rechtlich zu prüfen.</p></div></div></dialog>
+
+<script>
+lucide.createIcons();
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const mm=$('#mm'),mb=$('#mb');
+const menu=o=>{mm.classList.toggle('hidden',!o);mb.setAttribute('aria-expanded',o)};
+mb.onclick=()=>menu(mm.classList.contains('hidden'));
+mm.querySelectorAll('a').forEach(a=>a.onclick=()=>menu(false));
+addEventListener('keydown',e=>e.key==='Escape'&&menu(false));
+addEventListener('resize',()=>innerWidth>=1280&&menu(false));
+$$('#acc button').forEach(b=>b.onclick=()=>{const p=$('#'+b.getAttribute('aria-controls')),o=p.dataset.o!=='1';p.dataset.o=o?'1':'0';b.setAttribute('aria-expanded',o);b.querySelector('svg').style.transform=o?'rotate(45deg)':''});
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const c=$('#cnt'),to=+c.dataset.to;
+if(!rm&&'IntersectionObserver' in window){new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting){ob.disconnect();const t0=performance.now();(function f(t){const k=Math.min((t-t0)/1600,1);c.textContent=Math.round(to*(1-Math.pow(1-k,3)));k<1&&requestAnimationFrame(f)})(t0)}},{threshold:.5}).observe(c)}
+$$('video[data-src]').forEach(v=>{if(rm)return;const go=()=>{v.src=v.dataset.src;v.addEventListener('loadeddata',()=>v.classList.add('on'),{once:true});v.play().catch(()=>{})};
+'IntersectionObserver' in window?new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();go()}},{rootMargin:'300px'}).observe(v):go()});
+$$('[data-open]').forEach(b=>b.onclick=()=>$('#'+b.dataset.open).showModal());
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
+const ENDPOINT=''; // z. B. n8n-Webhook-URL eintragen
+$('#cf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#fm');if(!f.checkValidity()){f.reportValidity();return}
+try{if(ENDPOINT){const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))});if(!r.ok)throw 0}
+m.textContent='Danke für Ihre Anfrage. Wir melden uns zeitnah mit einer ersten Einschätzung.';f.reset()}catch{m.textContent='Das Senden ist fehlgeschlagen. Bitte versuchen Sie es erneut.'}});
+$('#yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

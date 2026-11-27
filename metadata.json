@@ -1,0 +1,6 @@
+{
+  "name": "Vision IT Systems",
+  "description": "Enterprise-KI, Prozessautomatisierung und Individualsoftware – DSGVO-konform und in der EU gehostet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
