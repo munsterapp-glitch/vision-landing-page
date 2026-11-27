@@ -1,8 +1,17 @@
-import { useState } from 'react';
-import { ChevronRight, Code2 } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ChevronRight } from 'lucide-react';
 
 export function AppDevSection() {
-  const [imgError, setImgError] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
 
   return (
     <section
@@ -10,29 +19,28 @@ export function AppDevSection() {
       className="relative isolate scroll-mt-[72px] overflow-hidden bg-[#0E8F8A] py-20 text-white md:py-28"
       style={{ fontFamily: 'var(--font-montserrat)' }}
     >
-      {!imgError ? (
-        <img
-          src="/src/assets/images/alpine_horizon_contact_1795802200024.jpg"
-          alt=""
+      {!reducedMotion && (
+        <video
+          className={`absolute inset-0 -z-20 h-full w-full object-cover mix-blend-screen transition-opacity duration-700 ${
+            videoReady ? 'opacity-80' : 'opacity-0'
+          }`}
+          src="/assets/aistudio/218489_medium_ffc94152.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
           aria-hidden="true"
-          referrerPolicy="no-referrer"
-          onError={() => setImgError(true)}
-          className="absolute inset-0 -z-20 h-full w-full object-cover opacity-55 mix-blend-luminosity"
+          tabIndex={-1}
+          onLoadedData={() => setVideoReady(true)}
         />
-      ) : (
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 -z-20 flex items-center justify-center bg-[#0E8F8A]"
-        >
-          <Code2 className="h-24 w-24 text-white/10" />
-        </div>
       )}
 
       <div
         className="absolute inset-0 -z-10"
         style={{
           background:
-            'linear-gradient(90deg, rgba(10, 100, 105, 0.90) 0%, rgba(14, 143, 138, 0.72) 55%, rgba(28, 155, 145, 0.58) 100%)',
+            'linear-gradient(90deg, rgba(10, 100, 105, 0.80) 0%, rgba(14, 143, 138, 0.35) 100%)',
         }}
       />
 

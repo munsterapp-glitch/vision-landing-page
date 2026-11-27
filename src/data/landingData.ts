@@ -147,28 +147,28 @@ export const CASE_METRICS: CaseMetric[] = [
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
-    index: '01',
+    index: '1',
     title: 'Analyse & Strategie',
     description:
-      'Wir erfassen Abläufe, Systemlandschaft und Datenlage und priorisieren, welche Automatisierung sich zuerst rechnet.',
+      'Wir erfassen Abläufe, Systeme und Datenlage und priorisieren, was sich zuerst rechnet.',
   },
   {
-    index: '02',
+    index: '2',
     title: 'Architektur & Entwicklung',
     description:
-      'Wir entwerfen die Zielarchitektur und liefern in kurzen, planbaren Iterationen direkt testbare Ergebnisse.',
+      'Wir entwerfen die Zielarchitektur und liefern in kurzen Iterationen testbare Ergebnisse.',
   },
   {
-    index: '03',
+    index: '3',
     title: 'Deployment & Go-live',
     description:
-      'Sauberer Rollout auf Ihrer EU-Infrastruktur – inklusive Team-Schulung, technischer Dokumentation und Übergabe.',
+      'Rollout auf Ihrer EU-Infrastruktur, inklusive Schulung, Dokumentation und Übergabe.',
   },
   {
-    index: '04',
+    index: '4',
     title: 'Wartung & Optimierung',
     description:
-      'Wir überwachen, aktualisieren und erweitern das System laufend, sobald sich Ihre betrieblichen Anforderungen ändern.',
+      'Wir überwachen, aktualisieren und erweitern das System, sobald sich Ihre Anforderungen ändern.',
   },
 ];
 

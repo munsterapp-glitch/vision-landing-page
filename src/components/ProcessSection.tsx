@@ -2,27 +2,32 @@ import { PROCESS_STEPS } from '../data/landingData';
 
 export function ProcessSection() {
   return (
-    <section id="prozess" className="scroll-mt-[72px] bg-mist py-20 md:py-28">
+    <section
+      id="prozess"
+      className="scroll-mt-[72px] bg-[#E9EEF1] py-20 md:py-28"
+      style={{ fontFamily: 'var(--font-montserrat)' }}
+    >
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <div className="max-w-2xl">
-          <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-extrabold tracking-tight text-ink">
-            Unser Prozess
-          </h2>
-          <p className="mt-4 text-lg leading-relaxed text-ink/70">
-            In vier strukturierten Phasen von der ersten Bestandsaufnahme bis zum stabilen Produktivbetrieb.
-          </p>
-        </div>
+        <h2
+          className="text-[clamp(2.4rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.02em] text-[#1B2530]"
+          style={{ fontFamily: 'var(--font-montserrat)' }}
+        >
+          Unser Prozess
+        </h2>
 
-        <ol className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {PROCESS_STEPS.map((step) => (
-            <li key={step.index} className="border-t border-slate-300 pt-6">
-              <p className="font-mono text-xs font-medium text-teal-deep tabular-nums">
+            <li key={step.index} className="border-l-2 border-[#5BB52F] pl-6">
+              <p className="text-sm font-medium uppercase text-[#1B2530]">
                 Schritt {step.index}
               </p>
-              <h3 className="mt-3 text-xl font-bold leading-snug tracking-tight text-ink md:text-2xl">
+              <h3
+                className="mt-4 text-[1.7rem] font-extrabold leading-tight text-[#1B2530]"
+                style={{ fontFamily: 'var(--font-montserrat)' }}
+              >
                 {step.title}
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-ink/70">
+              <p className="mt-4 text-base leading-relaxed text-[#1B2530]/70">
                 {step.description}
               </p>
             </li>

@@ -1,5 +1,5 @@
-import { useState, type FormEvent } from 'react';
-import { Check, Mountain, Send } from 'lucide-react';
+import { useEffect, useState, type FormEvent } from 'react';
+import { Check, Send } from 'lucide-react';
 import type { LegalModalType } from './LegalModal';
 
 interface ContactSectionProps {
@@ -31,7 +31,16 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [imgError, setImgError] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReducedMotion(mq.matches);
+    const handler = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -91,28 +100,28 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
       id="kontakt"
       className="relative isolate scroll-mt-[72px] overflow-hidden bg-ink py-20 text-white md:py-28"
     >
-      {!imgError ? (
-        <img
-          src="/src/assets/images/alpine_horizon_contact_1795802200024.jpg"
-          alt="Weitblick über alpine Bergketten bei Morgendämmerung"
-          referrerPolicy="no-referrer"
-          onError={() => setImgError(true)}
-          className="absolute inset-0 -z-20 h-full w-full object-cover opacity-45"
-        />
-      ) : (
-        <div
+      {!reducedMotion && (
+        <video
+          className={`absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-700 ${
+            videoReady ? 'opacity-85' : 'opacity-0'
+          }`}
+          src="/assets/aistudio/video_sarene_oluje_f3d42b5e.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
           aria-hidden="true"
-          className="absolute inset-0 -z-20 flex items-center justify-center bg-gradient-to-br from-ink via-slate-surface to-teal-deep/35"
-        >
-          <Mountain className="h-24 w-24 text-teal/15" />
-        </div>
+          tabIndex={-1}
+          onLoadedData={() => setVideoReady(true)}
+        />
       )}
 
       <div
         className="absolute inset-0 -z-10"
         style={{
           background:
-            'linear-gradient(90deg, rgba(19, 27, 36, 0.92) 0%, rgba(19, 27, 36, 0.72) 100%)',
+            'linear-gradient(90deg, rgba(15, 21, 30, 0.86) 0%, rgba(15, 21, 30, 0.44) 100%)',
         }}
       />
 
