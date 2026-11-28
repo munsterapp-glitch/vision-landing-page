@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { HERO_PILLARS, TECH_STACK } from '../data/landingData';
+import { HERO_PILLARS } from '../data/landingData';
+import { TechStackCarousel } from './TechStackCarousel';
 
 export function Hero() {
   const [videoReady, setVideoReady] = useState(false);
@@ -97,18 +98,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Unboxed Stack Strip */}
-      <div className="border-b border-white/10 bg-ink text-sm text-white">
-        <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-4 gap-y-2 px-5 py-6 md:px-10">
-          <span className="font-medium text-teal whitespace-nowrap">Technologie-Stack</span>
-          <span className="text-white/30" aria-hidden="true">
-            /
-          </span>
-          <p className="font-mono text-xs leading-relaxed text-white/85 md:text-sm">
-            {TECH_STACK.join(' · ')}
-          </p>
-        </div>
-      </div>
+      {/* Infinite Left-Moving Technology Logo Carousel */}
+      <TechStackCarousel />
     </section>
   );
 }
