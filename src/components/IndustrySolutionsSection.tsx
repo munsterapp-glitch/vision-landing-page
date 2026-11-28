@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 
 interface SolutionCard {
   id: string;
@@ -7,6 +7,11 @@ interface SolutionCard {
   description: string;
   features: string[];
   href: string;
+  ctaLabel: string;
+  secondaryLink?: {
+    label: string;
+    href: string;
+  };
   badgeClass: string;
   iconClass: string;
   buttonClass: string;
@@ -24,7 +29,12 @@ const SOLUTIONS: SolutionCard[] = [
       'Automatisierte PDF-Berichte für Wohnungsübergabe, Reinigung & Aufgaben',
       'Digitale Arbeitszeiterfassung für Teams im Außendienst',
     ],
-    href: 'https://hausmeister.pro.vision-it-systems.de/',
+    href: 'https://demo.hausmeisterpro.vision-it-systems.de/',
+    ctaLabel: 'DETAILS & DEMO',
+    secondaryLink: {
+      label: 'App-Login',
+      href: 'https://hausmeister.pro.vision-it-systems.de/',
+    },
     badgeClass: 'bg-[#F0FDFA] text-[#0F766E]',
     iconClass: 'text-[#0F766E]',
     buttonClass: 'bg-[#0F766E] text-white hover:bg-[#0D625C]',
@@ -41,6 +51,7 @@ const SOLUTIONS: SolutionCard[] = [
       'Schneller PDF-Export für Bauherren, Architekten und Auftraggeber',
     ],
     href: 'https://bauapp.vision-it-systems.de/',
+    ctaLabel: 'MEHR ERFAHREN',
     badgeClass: 'bg-[#F0F9FF] text-[#0369A1]',
     iconClass: 'text-[#0369A1]',
     buttonClass: 'bg-[#0F172A] text-white hover:bg-[#1E293B]',
@@ -113,14 +124,24 @@ export function IndustrySolutionsSection() {
                 </ul>
               </div>
 
-              <div className="mt-10">
+              <div className="mt-10 flex flex-wrap items-center gap-6">
                 <a
                   href={solution.href}
                   className={`inline-flex min-h-[44px] items-center gap-2.5 rounded-full px-6 py-3 text-[0.8rem] font-bold uppercase tracking-wide transition-colors duration-200 whitespace-nowrap shrink-0 ${solution.buttonClass}`}
                 >
-                  <span>MEHR ERFAHREN</span>
+                  <span>{solution.ctaLabel}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </a>
+
+                {solution.secondaryLink && (
+                  <a
+                    href={solution.secondaryLink.href}
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#475569] underline-offset-4 transition-colors duration-150 hover:text-[#0F766E] hover:underline whitespace-nowrap shrink-0"
+                  >
+                    <span>{solution.secondaryLink.label}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </article>
           ))}
