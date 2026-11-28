@@ -16,15 +16,15 @@ export function Hero() {
   }, []);
 
   return (
-    <section id="top">
-      <div className="relative isolate flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-ink text-white">
-        {/* Background video with measured contrast scrim */}
+    <section id="top" style={{ fontFamily: 'var(--font-montserrat)' }}>
+      <div className="relative isolate flex min-h-[100dvh] flex-col justify-between overflow-hidden bg-[#0E8F8A] text-white">
+        {/* Background video with teal-tinted scrim */}
         {!reducedMotion && (
           <video
             className={`absolute inset-0 -z-20 h-full w-full object-cover transition-opacity duration-700 ${
               videoReady ? 'opacity-90' : 'opacity-0'
             }`}
-            src="/assets/aistudio/hero1.mp4_5239d0c0.mp4"
+            src="/assets/aistudio/video_planine_zelene_3781afbd.mp4"
             autoPlay
             muted
             loop
@@ -40,61 +40,53 @@ export function Hero() {
           className="absolute inset-0 -z-10"
           style={{
             background:
-              'linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(11, 74, 78, 0.48) 48%, rgba(15, 23, 42, 0.92) 100%)',
+              'linear-gradient(180deg, rgba(14, 143, 138, 0.72), rgba(10, 90, 100, 0.35) 55%, rgba(10, 60, 70, 0.70))',
           }}
         />
 
         {/* Main Hero Proposition */}
-        <div className="mx-auto w-full max-w-[1400px] px-5 pt-28 md:px-10 md:pt-36 lg:pt-40">
-          <p className="text-sm font-medium text-teal">
-            Enterprise-KI · Prozessautomatisierung · Individualsoftware
-          </p>
-
-          <h1 className="mt-4 max-w-4xl text-[clamp(2.75rem,7.2vw,6.25rem)] font-extrabold leading-[0.98] tracking-tight text-white">
-            Prozesse automatisieren.
+        <div className="mx-auto w-full max-w-[1400px] px-5 pt-28 md:px-10 md:pt-36">
+          <h1
+            className="text-[clamp(3rem,9.2vw,8.6rem)] font-extrabold leading-none tracking-[-0.02em] text-white"
+            style={{ fontFamily: 'var(--font-montserrat)' }}
+          >
+            Prozesse
+            <br />
+            automatisieren.
           </h1>
 
-          <p className="mt-6 max-w-[40rem] text-[clamp(1.125rem,1.75vw,1.375rem)] font-normal leading-relaxed text-white/90">
-            Wir machen Organisationen fit für Enterprise-KI, Workflow-Automatisierung und maßgeschneiderte Software – DSGVO-konform und in der EU gehostet.
+          <p className="mt-8 max-w-[44rem] text-[clamp(1.15rem,2vw,1.6rem)] font-light leading-snug text-white">
+            Wir machen Organisationen fit für Enterprise-KI, Prozessautomatisierung und Individualsoftware, DSGVO-konform und in der EU gehostet.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-5">
-            <a
-              href="#kontakt"
-              className="inline-flex min-h-[48px] items-center gap-2.5 rounded-md bg-teal px-6 py-3 text-sm font-bold text-ink transition-colors duration-150 hover:bg-white whitespace-nowrap shrink-0"
-            >
-              Kostenlose Erstanalyse buchen
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href="#case"
-              className="inline-flex min-h-[44px] items-center text-sm font-medium text-white/85 underline underline-offset-4 transition-colors duration-150 hover:text-teal whitespace-nowrap shrink-0"
-            >
-              Fallstudie ansehen (−90 % Aufwand)
-            </a>
-          </div>
+          <a
+            href="#kontakt"
+            className="mt-8 inline-flex min-h-[44px] items-center gap-2.5 rounded-full bg-white px-6 py-3 text-[0.8rem] font-bold uppercase tracking-wide text-[#1B2530] transition-colors duration-200 hover:bg-[#14DDD6] whitespace-nowrap shrink-0"
+          >
+            <span>Erstanalyse buchen</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
 
-        {/* Bottom 3-Pillar Strategic Anchor Grid */}
-        <div className="mx-auto mt-14 w-full max-w-[1400px] px-5 pb-12 md:px-10 md:pb-14">
-          <div className="grid gap-8 md:grid-cols-3">
-            {HERO_PILLARS.map((pillar) => (
-              <a
-                key={pillar.index}
-                href={pillar.href}
-                className="group block border-t border-white/25 pt-5 transition-colors duration-150 hover:border-teal"
+        {/* Bottom 3-Pillar Grid aligned right on desktop */}
+        <div className="mx-auto mt-16 grid w-full max-w-[1400px] gap-8 px-5 pb-14 md:grid-cols-3 md:px-10 lg:ml-auto lg:mr-0 lg:w-[72%] lg:pr-10">
+          {HERO_PILLARS.map((pillar) => (
+            <a
+              key={pillar.index}
+              href={pillar.href}
+              className="group block border-l-2 border-[#5BB52F] pl-5 transition-colors duration-200"
+            >
+              <p className="text-sm font-medium uppercase text-white">
+                {pillar.label}
+              </p>
+              <p
+                className="mt-3 text-[clamp(1.6rem,2.6vw,2.4rem)] font-extrabold leading-[1.08] text-white transition-colors duration-200 group-hover:text-[#14DDD6]"
+                style={{ fontFamily: 'var(--font-montserrat)' }}
               >
-                <div className="flex items-center gap-2 text-xs font-medium text-white/70">
-                  <span className="font-mono tabular-nums text-teal">{pillar.index}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{pillar.label}</span>
-                </div>
-                <p className="mt-2 font-display text-2xl font-bold tracking-tight text-white transition-colors duration-150 group-hover:text-teal md:text-[1.75rem]">
-                  {pillar.title}
-                </p>
-              </a>
-            ))}
-          </div>
+                {pillar.title}
+              </p>
+            </a>
+          ))}
         </div>
       </div>
 

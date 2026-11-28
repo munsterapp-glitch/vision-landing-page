@@ -177,15 +177,48 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
             </li>
           </ul>
 
-          <div className="mt-8 border-t border-white/15 pt-6">
-            <p className="text-xs font-medium text-white/65">Direkt per E-Mail</p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-1.5 inline-flex items-center gap-2.5 text-base font-semibold text-teal transition-colors hover:text-white"
-            >
-              <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{CONTACT_EMAIL}</span>
-            </a>
+          <div className="mt-8 grid gap-5 border-t border-white/15 pt-6 sm:grid-cols-2">
+            <div>
+              <p className="text-xs font-medium text-white/65">Direkt per E-Mail</p>
+              <div className="mt-1.5 flex flex-col gap-1.5">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="inline-flex w-fit items-center gap-2.5 text-base font-semibold text-teal transition-colors hover:text-white"
+                >
+                  <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{CONTACT_EMAIL}</span>
+                </a>
+                <a
+                  href="mailto:info@vision-it-systems.de"
+                  className="inline-flex w-fit items-center gap-2.5 text-base font-semibold text-white/85 transition-colors hover:text-teal"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
+                  <span>info@vision-it-systems.de</span>
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <p className="text-xs font-medium text-white/65">Standort</p>
+              <div className="mt-1.5">
+                <a
+                  href="https://maps.google.com/?q=An+der+Feuerwache,+48329"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Navigation starten"
+                  aria-label="An der Feuerwache, 48329 – Navigation starten"
+                  className="group relative inline-block text-base font-semibold text-white underline-offset-4 transition-colors hover:text-teal hover:underline"
+                >
+                  <span>An der Feuerwache, 48329</span>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-9 left-0 rounded bg-white px-2.5 py-1 text-xs font-semibold text-ink opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 whitespace-nowrap"
+                  >
+                    Navigation starten
+                  </span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 

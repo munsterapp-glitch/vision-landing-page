@@ -76,12 +76,38 @@ export function Footer({ onOpenLegal }: FooterProps) {
           <p className="mt-4 text-base text-white/80">
             Bereit für eine unverbindliche Einschätzung Ihrer Abläufe?
           </p>
-          <a
-            href="mailto:kontakt@vision-it-systems.de"
-            className="mt-3 inline-block text-sm font-medium text-white/85 underline underline-offset-4 transition-colors hover:text-teal"
-          >
-            kontakt@vision-it-systems.de
-          </a>
+          <div className="mt-3 flex flex-col gap-1.5 text-sm font-medium">
+            <a
+              href="mailto:kontakt@vision-it-systems.de"
+              className="w-fit text-white/85 underline underline-offset-4 transition-colors hover:text-teal"
+            >
+              kontakt@vision-it-systems.de
+            </a>
+            <a
+              href="mailto:info@vision-it-systems.de"
+              className="w-fit text-white/85 underline underline-offset-4 transition-colors hover:text-teal"
+            >
+              info@vision-it-systems.de
+            </a>
+          </div>
+          <div className="mt-3">
+            <a
+              href="https://maps.google.com/?q=An+der+Feuerwache,+48329"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Navigation starten"
+              aria-label="An der Feuerwache, 48329 – Navigation starten"
+              className="group relative inline-block text-sm text-white/80 underline-offset-4 transition-colors hover:text-teal hover:underline"
+            >
+              <span>An der Feuerwache, 48329</span>
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-9 left-0 rounded bg-white px-2.5 py-1 text-xs font-semibold text-ink opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 whitespace-nowrap"
+              >
+                Navigation starten
+              </span>
+            </a>
+          </div>
           <div>
             <a
               href="#kontakt"

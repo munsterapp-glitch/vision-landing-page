@@ -50,11 +50,11 @@ export function LegalModal({ activeModal, onClose }: LegalModalProps) {
             <p>
               <strong className="text-ink">Angaben gemäß § 5 DDG</strong>
               <br />
-              Vision IT Systems [Rechtsform]
+              Vision IT Systems
               <br />
-              [Straße und Hausnummer]
+              An der Feuerwache
               <br />
-              [PLZ und Ort]
+              48329
             </p>
             <p>
               <strong className="text-ink">Vertreten durch</strong>
@@ -64,7 +64,7 @@ export function LegalModal({ activeModal, onClose }: LegalModalProps) {
             <p>
               <strong className="text-ink">Kontakt</strong>
               <br />
-              E-Mail: kontakt@vision-it-systems.de
+              E-Mail: kontakt@vision-it-systems.de / info@vision-it-systems.de
               <br />
               Telefon: [Telefonnummer]
             </p>
@@ -86,7 +86,7 @@ export function LegalModal({ activeModal, onClose }: LegalModalProps) {
             <p>
               <strong className="text-ink">1. Verantwortlicher</strong>
               <br />
-              Vision IT Systems, [Anschrift], kontakt@vision-it-systems.de.
+              Vision IT Systems, An der Feuerwache, 48329, kontakt@vision-it-systems.de.
             </p>
             <p>
               <strong className="text-ink">2. Kontaktformular</strong>
