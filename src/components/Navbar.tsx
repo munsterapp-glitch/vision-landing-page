@@ -3,7 +3,7 @@ import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Leistungen', href: '#leistungen' },
-  { label: 'App-Entwicklung', href: '#apps' },
+  { label: 'App-Entwicklung', href: '#app-entwicklung' },
   { label: 'Komplettsystem', href: '#komplettsystem' },
   { label: 'Prozess', href: '#prozess' },
   { label: 'FAQ', href: '#faq' },
