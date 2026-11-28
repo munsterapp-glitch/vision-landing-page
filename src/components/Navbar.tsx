@@ -57,14 +57,14 @@ export function Navbar() {
               <img
                 src="/assets/aistudio/Screenshot_2026-11-14_110548-removebg-preview__1__c1c26b27.png"
                 alt="Vision IT Systems"
-                className="h-[55px] w-auto object-contain transform scale-[1.8] origin-left"
+                className="h-[64px] w-auto object-contain transform scale-[1.8] origin-left"
               />
             </>
           ) : (
             <img
               src="/assets/aistudio/Screenshot_2026-11-13_125037-removebg-preview-removebg-preview_c2768231.png"
               alt="Vision IT Systems"
-              className="h-[55px] w-auto object-contain"
+              className="h-[64px] w-auto object-contain"
             />
           )}
         </a>
@@ -78,7 +78,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className={`text-sm font-medium underline-offset-4 transition-colors duration-300 hover:underline whitespace-nowrap shrink-0 ${
+              className={`text-[13px] font-bold uppercase tracking-wide underline-offset-4 transition-colors duration-300 hover:underline whitespace-nowrap shrink-0 ${
                 isScrolled
                   ? 'text-slate-700 hover:text-slate-900'
                   : 'text-white hover:text-gray-200'
@@ -131,7 +131,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-3.5 text-base font-medium text-ink transition-colors hover:text-teal-deep"
+                className="py-3.5 text-sm font-bold uppercase tracking-wide text-ink transition-colors hover:text-teal-deep"
               >
                 {link.label}
               </a>
