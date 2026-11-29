@@ -11,13 +11,13 @@ export function Footer({ onOpenLegal }: FooterProps) {
   return (
     <footer className="border-t border-white/10 bg-ink text-white">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-16 md:grid-cols-3 md:px-10">
-        <div>
+        <div className="flex flex-col items-start">
           <img
             src="/assets/aistudio/Screenshot_2026-11-14_110548-removebg-preview__1__c1c26b27.png"
             alt="Vision IT Systems"
-            className="-ml-5 -mt-5 h-28 w-auto object-contain"
+            className="-ml-8 -mt-10 -mb-6 w-full max-w-[360px] h-auto object-contain"
           />
-          <p className="mt-1 max-w-[22rem] text-sm leading-relaxed text-white/65">
+          <p className="relative z-10 max-w-[22rem] text-sm leading-relaxed text-white/65">
             Enterprise-KI, Prozessautomatisierung und Individualsoftware – DSGVO-konform entwickelt und in Deutschland gehostet.
           </p>
         </div>

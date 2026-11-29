@@ -54,7 +54,7 @@ export function AppDevSection() {
           </h2>
 
           <p className="mt-10 max-w-[36rem] text-[clamp(1.3rem,2vw,1.7rem)] font-bold leading-snug text-white">
-            Web- und Android-Apps mit PocketBase und FlutterFlow: schnell gebaut, wartbar, in Ihrer Hand.
+            Maßgeschneiderte Web- und Mobile-Apps für Ihr Unternehmen: effizienter arbeiten, Kosten senken, volle Kontrolle behalten.
           </p>
 
           <a
@@ -72,11 +72,11 @@ export function AppDevSection() {
           </p>
 
           <p className="mt-8 text-[clamp(1.35rem,2.1vw,1.9rem)] font-light leading-snug text-white">
-            Mit PocketBase als Datenkern und FlutterFlow als Oberfläche entstehen{' '}
+            Wir ersetzen Excel-Chaos und starre Standard-Software durch{' '}
             <span className="text-[#F5C400]">
               individuelle Fach- und Workflow-Apps
-            </span>{' '}
-            in Wochen statt Quartalen, inklusive Benutzerverwaltung, Rollen, Echtzeit-Sync, Dateiablage und Backups auf Ihrem Server.
+            </span>
+            , die exakt zu Ihren Abläufen passen – inklusive klarer Benutzerrollen, Echtzeit-Datenabgleich und voller Datensouveränität auf Ihrem eigenen Server.
           </p>
         </div>
       </div>
