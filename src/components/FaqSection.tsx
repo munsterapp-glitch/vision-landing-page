@@ -13,7 +13,7 @@ export function FaqSection() {
     <section id="faq" className="scroll-mt-[72px] bg-white py-20 md:py-28">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-[0.75fr_1.25fr]">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
             Antworten
           </p>
           <h2 className="mt-2.5 text-[clamp(2rem,4vw,3.25rem)] font-extrabold tracking-[-0.03em] text-[#0F172A]">

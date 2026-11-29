@@ -76,7 +76,7 @@ export function DataFlowDiagram() {
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
               Echtzeit-Datenfluss &amp; Architektur
             </p>
             <h3 className="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#0F172A] md:text-3xl">

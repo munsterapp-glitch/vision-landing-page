@@ -193,7 +193,7 @@ export function TechStackCarousel() {
       aria-label="Technologie-Stack"
     >
       <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-5 md:flex-row md:items-center md:gap-8 md:px-10">
-        <span className="shrink-0 text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7] whitespace-nowrap">
+        <span className="shrink-0 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1] whitespace-nowrap">
           Technologie-Stack
         </span>
 

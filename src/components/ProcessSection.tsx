@@ -1,57 +1,21 @@
-import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { PROCESS_STEPS } from '../data/landingData';
+import { ProcessBackground } from './ProcessBackground';
 import { TiltCard } from './TiltCard';
 
 export function ProcessSection() {
-  const [videoReady, setVideoReady] = useState(false);
-  const [systemReducedMotion, setSystemReducedMotion] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setSystemReducedMotion(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setSystemReducedMotion(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
 
   return (
     <section
       id="prozess"
-      className="relative isolate scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 bg-[#F8FAFC] py-20 md:py-28"
+      className="relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 bg-[#F8FAFC] py-20 md:py-28"
       style={{ fontFamily: 'var(--font-display)' }}
     >
-      {/* Background Video */}
-      {!systemReducedMotion && !prefersReducedMotion && (
-        <video
-          className={`pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center transition-opacity duration-700 ${
-            videoReady ? 'opacity-100' : 'opacity-0'
-          }`}
-          src="/assets/aistudio/video_planine_zelene_3781afbd.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          tabIndex={-1}
-          onLoadedData={() => setVideoReady(true)}
-        />
-      )}
+      <ProcessBackground />
 
-      {/* Light-mode Readability Scrim */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            'linear-gradient(180deg, rgba(248, 250, 252, 0.68) 0%, rgba(255, 255, 255, 0.28) 42%, rgba(248, 250, 252, 0.18) 100%)',
-        }}
-      />
-
-      <div className="mx-auto max-w-[1400px] px-5 md:px-10">
-        <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+      <div className="relative z-10 mx-auto max-w-[1400px] px-5 md:px-10">
+        <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
           Methodik
         </p>
         <h2 className="mt-2.5 text-[clamp(2.4rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.03em] text-[#0F172A]">
@@ -59,7 +23,7 @@ export function ProcessSection() {
           <span
             className="bg-clip-text text-transparent"
             style={{
-              backgroundImage: 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)',
+              backgroundImage: 'linear-gradient(135deg, #0284C7 0%, #1D4ED8 100%)',
             }}
           >
             Prozess
@@ -77,23 +41,16 @@ export function ProcessSection() {
               className="h-full"
             >
               <TiltCard maxTilt={5} className="h-full">
-                <div
-                  className="h-full rounded-xl border border-white/80 p-6 shadow-[0_14px_34px_-14px_rgba(15,23,42,0.12)] transition-all duration-250 hover:border-[#0284C7]/45 hover:shadow-[0_20px_40px_-14px_rgba(2,132,199,0.2)]"
-                  style={{
-                    background: 'rgba(255, 255, 255, 0.84)',
-                    backdropFilter: 'blur(14px)',
-                    WebkitBackdropFilter: 'blur(14px)',
-                  }}
-                >
+                <div className="h-full rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md transition-all duration-250 hover:border-[#0284C7]/50 hover:bg-white hover:shadow-[0_20px_40px_-14px_rgba(2,132,199,0.2)]">
                   <div className="relative pl-4">
                     <span
                       aria-hidden="true"
                       className="absolute inset-y-0 left-0 w-[3px] rounded-full"
                       style={{
-                        backgroundImage: 'linear-gradient(180deg, #2563EB 0%, #06B6D4 100%)',
+                        backgroundImage: 'linear-gradient(180deg, #0284C7 0%, #1D4ED8 100%)',
                       }}
                     />
-                    <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+                    <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
                       Schritt {step.index}
                     </p>
                     <h3 className="mt-2.5 text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em] text-[#0F172A]">

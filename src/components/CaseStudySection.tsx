@@ -55,7 +55,7 @@ export function CaseStudySection() {
         className="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-2"
       >
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
             Fallstudie · Mittelständischer Dienstleister, anonymisiert
           </p>
           <p

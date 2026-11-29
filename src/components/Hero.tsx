@@ -99,10 +99,7 @@ export function Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
                 href="#kontakt"
-                className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-7 py-3 text-[0.8rem] font-bold uppercase tracking-wide text-white shadow-[0_10px_28px_-8px_rgba(37,99,235,0.48)] transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(37,99,235,0.55),0_6px_18px_-4px_rgba(6,182,212,0.45)] whitespace-nowrap shrink-0"
-                style={{
-                  backgroundImage: 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)',
-                }}
+                className="btn-enterprise-primary group inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-7 py-3 text-sm font-semibold tracking-normal shadow-[0_10px_28px_-8px_rgba(29,78,216,0.48)] transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(30,64,175,0.55)] whitespace-nowrap shrink-0"
               >
                 <span>Erstanalyse buchen</span>
                 <ArrowUpRight
@@ -135,7 +132,7 @@ export function Hero() {
                       backgroundImage: 'linear-gradient(180deg, #2563EB 0%, #06B6D4 100%)',
                     }}
                   />
-                  <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
                     {pillar.label}
                   </p>
                   <p className="mt-2.5 text-[clamp(1.35rem,2.1vw,1.85rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0F172A] transition-colors duration-200 group-hover:text-[#0284C7]">

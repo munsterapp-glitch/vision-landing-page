@@ -24,7 +24,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
         </div>
 
         <nav aria-label="Footer Navigation">
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Navigation</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Navigation</p>
           <ul className="mt-4 grid gap-2.5 text-sm font-medium text-[#475569]">
             <li>
               <a className="transition-colors hover:text-[#0284C7]" href="#leistungen">
@@ -73,7 +73,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
         </nav>
 
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Direkter Kontakt</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Direkter Kontakt</p>
           <p className="mt-4 text-base text-[#475569]">
             Bereit für eine unverbindliche Einschätzung Ihrer Abläufe?
           </p>
@@ -93,14 +93,14 @@ export function Footer({ onOpenLegal }: FooterProps) {
           </div>
           <div className="mt-3">
             <a
-              href="https://maps.google.com/?q=An+der+Feuerwache,+48329"
+              href="https://maps.google.com/?q=An+der+Feuerwache,+48329+Havixbeck"
               target="_blank"
               rel="noopener noreferrer"
               title="Navigation starten"
-              aria-label="An der Feuerwache, 48329 – Navigation starten"
-              className="group relative inline-block text-sm font-medium text-[#475569] underline-offset-4 transition-colors hover:text-[#0284C7] hover:underline"
+              aria-label="An der Feuerwache, 48329 Havixbeck – Navigation starten"
+              className="group relative inline-block text-sm font-medium text-[#475569] underline-offset-4 transition-colors hover:text-[#0369A1] hover:underline"
             >
-              <span>An der Feuerwache, 48329</span>
+              <span>An der Feuerwache, 48329 Havixbeck</span>
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -top-9 left-0 rounded bg-[#0F172A] px-2.5 py-1 text-xs font-semibold text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 whitespace-nowrap"
@@ -112,10 +112,7 @@ export function Footer({ onOpenLegal }: FooterProps) {
           <div>
             <a
               href="#kontakt"
-              className="group mt-6 inline-flex min-h-[48px] items-center justify-between gap-3 rounded-full px-7 py-3 text-xs font-bold uppercase tracking-wide text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-6px_rgba(6,182,212,0.5)] whitespace-nowrap"
-              style={{
-                backgroundImage: 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)',
-              }}
+              className="btn-enterprise-primary group mt-6 inline-flex min-h-[48px] items-center justify-between gap-3 rounded-full px-7 py-3 text-sm font-semibold tracking-normal shadow-[0_10px_24px_-8px_rgba(29,78,216,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-6px_rgba(30,64,175,0.5)] whitespace-nowrap"
             >
               <span>Erstanalyse anfragen</span>
               <ChevronRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />

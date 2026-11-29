@@ -74,7 +74,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[13px] font-bold uppercase tracking-[0.06em] text-[#475569] underline-offset-4 transition-colors duration-200 hover:text-[#0284C7] hover:underline whitespace-nowrap shrink-0"
+              className="text-sm font-semibold tracking-normal text-[#475569] underline-offset-4 transition-colors duration-200 hover:text-[#0369A1] hover:underline whitespace-nowrap shrink-0"
             >
               {link.label}
             </a>
@@ -85,10 +85,7 @@ export function Navbar() {
         <div className="flex items-center gap-3 shrink-0">
           <a
             href="#kontakt"
-            className="hidden min-h-[42px] items-center justify-center rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(6,182,212,0.5)] whitespace-nowrap shrink-0 sm:inline-flex"
-            style={{
-              backgroundImage: 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)',
-            }}
+            className="btn-enterprise-primary hidden min-h-[42px] items-center justify-center rounded-full px-5 py-2 text-sm font-semibold tracking-normal shadow-[0_8px_20px_-6px_rgba(29,78,216,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(30,64,175,0.5)] whitespace-nowrap shrink-0 sm:inline-flex"
           >
             Erstanalyse buchen
           </a>
@@ -118,7 +115,7 @@ export function Navbar() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="py-3.5 text-sm font-bold uppercase tracking-[0.06em] text-[#0F172A] transition-colors hover:text-[#0284C7]"
+                className="py-3.5 text-base font-semibold tracking-normal text-[#0F172A] transition-colors hover:text-[#0369A1]"
               >
                 {link.label}
               </a>
@@ -127,10 +124,7 @@ export function Navbar() {
           <a
             href="#kontakt"
             onClick={() => setMobileOpen(false)}
-            className="mt-4 flex min-h-[46px] w-full items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-[0_10px_24px_-6px_rgba(37,99,235,0.4)] transition-all"
-            style={{
-              backgroundImage: 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)',
-            }}
+            className="btn-enterprise-primary mt-4 flex min-h-[46px] w-full items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(29,78,216,0.4)] transition-all"
           >
             Erstanalyse buchen
           </a>

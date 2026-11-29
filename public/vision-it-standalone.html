@@ -66,6 +66,16 @@
         letter-spacing: -0.03em;
       }
 
+      .btn-enterprise-primary {
+        background-color: #1d4ed8;
+        background-image: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+        color: #ffffff;
+      }
+      .btn-enterprise-primary:hover {
+        background-color: #1e40af;
+        background-image: none;
+      }
+
       .hero-grid-bg {
         background-image:
           linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
@@ -175,10 +185,21 @@
       .bento-chart-line { stroke-dasharray: 320; animation: bento-chart-draw 4.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
       .service-card:hover .bento-chart-line { animation-duration: 2.4s; filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.85)); }
 
+      /* Process Section Kinetic Aurora & Light Sweep */
+      @keyframes process-drift-a { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(110px, 50px, 0) scale(1.14); } }
+      @keyframes process-drift-b { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-120px, -45px, 0) scale(1.12); } }
+      @keyframes process-drift-c { 0%, 100% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.65; } 50% { transform: translate3d(70px, -35px, 0) scale(1.15); opacity: 1; } }
+      @keyframes process-sweep-x { 0% { transform: translate3d(-110%, 0, 0); opacity: 0; } 20%, 80% { opacity: 0.85; } 100% { transform: translate3d(340%, 0, 0); opacity: 0; } }
+      .process-aurora-a { animation: process-drift-a 14s ease-in-out infinite; will-change: transform; }
+      .process-aurora-b { animation: process-drift-b 16s ease-in-out infinite; will-change: transform; }
+      .process-aurora-c { animation: process-drift-c 11s ease-in-out infinite; will-change: transform, opacity; }
+      .process-sweep-beam { animation: process-sweep-x 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; will-change: transform, opacity; }
+
       @media (prefers-reduced-motion: reduce) {
         .marquee-track { animation: none; flex-wrap: wrap; width: 100%; }
         [data-tilt-card] { transform: none !important; transition: none; }
         .contact-orb-a, .contact-orb-b, .contact-orb-c, .contact-beam-1, .contact-beam-2,
+        .process-aurora-a, .process-aurora-b, .process-aurora-c, .process-sweep-beam,
         .bento-dash-flow, .bento-n8n-pulse, .bento-row-refresh, .bento-laser-line,
         .bento-eq-bar, .bento-typing-dot, .bento-rag-node, .bento-chart-line { animation: none; }
       }
@@ -201,18 +222,17 @@
         </a>
 
         <nav class="hidden items-center gap-7 lg:flex" aria-label="Hauptnavigation">
-          <a href="#leistungen" class="text-[13px] font-bold uppercase tracking-[0.06em] text-[#475569] hover:text-[#0284C7] hover:underline underline-offset-4">Leistungen</a>
-          <a href="#app-entwicklung" class="text-[13px] font-bold uppercase tracking-[0.06em] text-[#475569] hover:text-[#0284C7] hover:underline underline-offset-4">App-Entwicklung</a>
-          <a href="#komplettsystem" class="text-[13px] font-bold uppercase tracking-[0.06em] text-[#475569] hover:text-[#0284C7] hover:underline underline-offset-4">Komplettsystem</a>
-          <a href="#prozess" class="text-[13px] font-bold uppercase tracking-[0.06em] text-[#475569] hover:text-[#0284C7] hover:underline underline-offset-4">Prozess</a>
-          <a href="#faq" class="text-[13px] font-bold uppercase tracking-[0.06em] text-[#475569] hover:text-[#0284C7] hover:underline underline-offset-4">FAQ</a>
+          <a href="#leistungen" class="text-sm font-semibold tracking-normal text-[#475569] hover:text-[#0369A1] hover:underline underline-offset-4">Leistungen</a>
+          <a href="#app-entwicklung" class="text-sm font-semibold tracking-normal text-[#475569] hover:text-[#0369A1] hover:underline underline-offset-4">App-Entwicklung</a>
+          <a href="#komplettsystem" class="text-sm font-semibold tracking-normal text-[#475569] hover:text-[#0369A1] hover:underline underline-offset-4">Komplettsystem</a>
+          <a href="#prozess" class="text-sm font-semibold tracking-normal text-[#475569] hover:text-[#0369A1] hover:underline underline-offset-4">Prozess</a>
+          <a href="#faq" class="text-sm font-semibold tracking-normal text-[#475569] hover:text-[#0369A1] hover:underline underline-offset-4">FAQ</a>
         </nav>
 
         <div class="flex shrink-0 items-center gap-3">
           <a
             href="#kontakt"
-            class="hidden min-h-[42px] items-center justify-center rounded-full px-5 py-2 text-xs font-bold uppercase tracking-wide text-white shadow-[0_8px_20px_-6px_rgba(37,99,235,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(6,182,212,0.5)] sm:inline-flex"
-            style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);"
+            class="btn-enterprise-primary hidden min-h-[42px] items-center justify-center rounded-full px-5 py-2 text-sm font-semibold tracking-normal shadow-[0_8px_20px_-6px_rgba(29,78,216,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_-6px_rgba(30,64,175,0.5)] sm:inline-flex"
           >
             Erstanalyse buchen
           </a>
@@ -232,16 +252,15 @@
 
       <div id="mobile-nav" class="hidden border-t border-slate-200 bg-white px-5 pb-6 pt-2 lg:hidden">
         <nav class="flex flex-col divide-y divide-slate-100">
-          <a href="#leistungen" class="mobile-nav-link py-3.5 text-sm font-bold uppercase tracking-[0.06em] text-[#0F172A] hover:text-[#0284C7]">Leistungen</a>
-          <a href="#app-entwicklung" class="mobile-nav-link py-3.5 text-sm font-bold uppercase tracking-[0.06em] text-[#0F172A] hover:text-[#0284C7]">App-Entwicklung</a>
-          <a href="#komplettsystem" class="mobile-nav-link py-3.5 text-sm font-bold uppercase tracking-[0.06em] text-[#0F172A] hover:text-[#0284C7]">Komplettsystem</a>
-          <a href="#prozess" class="mobile-nav-link py-3.5 text-sm font-bold uppercase tracking-[0.06em] text-[#0F172A] hover:text-[#0284C7]">Prozess</a>
-          <a href="#faq" class="mobile-nav-link py-3.5 text-sm font-bold uppercase tracking-[0.06em] text-[#0F172A] hover:text-[#0284C7]">FAQ</a>
+          <a href="#leistungen" class="mobile-nav-link py-3.5 text-base font-semibold tracking-normal text-[#0F172A] hover:text-[#0369A1]">Leistungen</a>
+          <a href="#app-entwicklung" class="mobile-nav-link py-3.5 text-base font-semibold tracking-normal text-[#0F172A] hover:text-[#0369A1]">App-Entwicklung</a>
+          <a href="#komplettsystem" class="mobile-nav-link py-3.5 text-base font-semibold tracking-normal text-[#0F172A] hover:text-[#0369A1]">Komplettsystem</a>
+          <a href="#prozess" class="mobile-nav-link py-3.5 text-base font-semibold tracking-normal text-[#0F172A] hover:text-[#0369A1]">Prozess</a>
+          <a href="#faq" class="mobile-nav-link py-3.5 text-base font-semibold tracking-normal text-[#0F172A] hover:text-[#0369A1]">FAQ</a>
         </nav>
         <a
           href="#kontakt"
-          class="mobile-nav-link mt-4 flex min-h-[46px] w-full items-center justify-center rounded-full px-5 py-2.5 text-sm font-bold text-white shadow-[0_10px_24px_-6px_rgba(37,99,235,0.4)]"
-          style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);"
+          class="btn-enterprise-primary mobile-nav-link mt-4 flex min-h-[46px] w-full items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold shadow-[0_10px_24px_-6px_rgba(29,78,216,0.4)]"
         >
           Erstanalyse buchen
         </a>
@@ -289,8 +308,7 @@
               <div class="mt-9">
                 <a
                   href="#kontakt"
-                  class="group inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-7 py-3 text-[0.8rem] font-bold uppercase tracking-wide text-white shadow-[0_10px_28px_-8px_rgba(37,99,235,0.48)] transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(37,99,235,0.55),0_6px_18px_-4px_rgba(6,182,212,0.45)]"
-                  style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);"
+                  class="btn-enterprise-primary group inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-7 py-3 text-sm font-semibold tracking-normal shadow-[0_10px_28px_-8px_rgba(29,78,216,0.48)] transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(30,64,175,0.55)]"
                 >
                   <span>Erstanalyse buchen</span>
                   <span aria-hidden="true">↗</span>
@@ -304,7 +322,7 @@
             <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] hover:border-[#0284C7]/45">
               <a href="#leistungen" class="group relative block pl-4">
                 <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #2563EB 0%, #06B6D4 100%);"></span>
-                <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Entdecken</p>
+                <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Entdecken</p>
                 <p class="mt-2.5 text-[clamp(1.35rem,2.1vw,1.85rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0F172A] group-hover:text-[#0284C7]">
                   Analyse &amp; Strategie
                 </p>
@@ -313,7 +331,7 @@
             <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] hover:border-[#0284C7]/45">
               <a href="#apps" class="group relative block pl-4">
                 <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #2563EB 0%, #06B6D4 100%);"></span>
-                <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Entwickeln</p>
+                <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Entwickeln</p>
                 <p class="mt-2.5 text-[clamp(1.35rem,2.1vw,1.85rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0F172A] group-hover:text-[#0284C7]">
                   Apps, Backend &amp; KI
                 </p>
@@ -322,7 +340,7 @@
             <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-5 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.08)] hover:border-[#0284C7]/45">
               <a href="#komplettsystem" class="group relative block pl-4">
                 <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #2563EB 0%, #06B6D4 100%);"></span>
-                <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Beschleunigen</p>
+                <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Beschleunigen</p>
                 <p class="mt-2.5 text-[clamp(1.35rem,2.1vw,1.85rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-[#0F172A] group-hover:text-[#0284C7]">
                   Betrieb &amp; Cloud
                 </p>
@@ -334,7 +352,7 @@
         <!-- TECH STACK CAROUSEL -->
         <div class="border-y border-slate-200/90 bg-[#F8FAFC] py-6 text-[#0F172A]" aria-label="Technologie-Stack">
           <div class="mx-auto flex max-w-[1400px] flex-col gap-4 px-5 md:flex-row md:items-center md:gap-8 md:px-10">
-            <span class="shrink-0 text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7] whitespace-nowrap">
+            <span class="shrink-0 text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1] whitespace-nowrap">
               Technologie-Stack
             </span>
             <div
@@ -351,7 +369,7 @@
           <div class="mx-auto max-w-[1400px] px-5 md:px-10">
             <div class="flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <div>
-                <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+                <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
                   Echtzeit-Datenfluss &amp; Architektur
                 </p>
                 <h2 class="mt-2 text-2xl font-extrabold tracking-[-0.03em] text-[#0F172A] md:text-3xl">
@@ -440,7 +458,7 @@
         <div class="mx-auto max-w-[1400px] px-5 md:px-10">
           <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div class="max-w-2xl">
-              <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+              <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
                 Kernkompetenzen
               </p>
               <h2 class="mt-2.5 text-[clamp(2rem,4vw,3.25rem)] font-extrabold tracking-[-0.03em] text-[#0F172A]">
@@ -452,9 +470,9 @@
             </div>
 
             <div class="inline-flex w-fit flex-wrap items-center gap-1 rounded-full border border-slate-200 bg-white p-1.5 shadow-xs" role="group" aria-label="Leistungen filtern">
-              <button type="button" data-filter="all" class="filter-btn min-h-[40px] rounded-full px-4 py-2 text-xs font-bold text-white shadow-[0_6px_16px_-4px_rgba(37,99,235,0.4)]" style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);">Alle Disziplinen</button>
-              <button type="button" data-filter="automation" class="filter-btn min-h-[40px] rounded-full px-4 py-2 text-xs font-bold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]">Automatisierung &amp; KI</button>
-              <button type="button" data-filter="platform" class="filter-btn min-h-[40px] rounded-full px-4 py-2 text-xs font-bold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]">Apps &amp; Cloud</button>
+              <button type="button" data-filter="all" class="btn-enterprise-primary filter-btn min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold shadow-[0_6px_16px_-4px_rgba(29,78,216,0.4)]">Alle Disziplinen</button>
+              <button type="button" data-filter="automation" class="filter-btn min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]">Automatisierung &amp; KI</button>
+              <button type="button" data-filter="platform" class="filter-btn min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]">Apps &amp; Cloud</button>
             </div>
           </div>
 
@@ -757,7 +775,7 @@
       <section id="apps" class="gsap-reveal hero-grid-bg scroll-mt-[72px] border-b border-slate-200/80 bg-white py-20 text-[#0F172A] md:py-28 font-display">
         <div class="mx-auto grid max-w-[1400px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[1.02fr_0.98fr]">
           <div>
-            <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Individualsoftware</p>
+            <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Individualsoftware</p>
             <h2
               class="mt-2.5 inline-block bg-clip-text text-[clamp(3rem,6.8vw,5.6rem)] font-extrabold leading-[1.02] tracking-[-0.03em] text-transparent"
               style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);"
@@ -770,8 +788,7 @@
             <div class="mt-9">
               <a
                 href="#kontakt"
-                class="group inline-flex min-h-[50px] items-center justify-between gap-4 rounded-full px-7 py-3.5 text-[0.8rem] font-bold uppercase tracking-wide text-white shadow-[0_10px_28px_-8px_rgba(37,99,235,0.48)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(37,99,235,0.55),0_6px_18px_-4px_rgba(6,182,212,0.45)]"
-                style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);"
+                class="btn-enterprise-primary group inline-flex min-h-[50px] items-center justify-between gap-4 rounded-full px-7 py-3.5 text-sm font-semibold tracking-normal shadow-[0_10px_28px_-8px_rgba(29,78,216,0.48)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(30,64,175,0.55)]"
               >
                 <span>App- &amp; Backend-Entwicklung</span>
                 <span aria-hidden="true">›</span>
@@ -792,7 +809,7 @@
 
           <div data-tilt-card class="rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-[0_20px_40px_-15px_rgba(15,23,42,0.08)] md:p-9">
             <div class="flex flex-wrap items-center justify-between gap-3">
-              <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">App- &amp; Backend-Entwicklung</p>
+              <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">App- &amp; Backend-Entwicklung</p>
               <div class="flex items-center gap-3 text-[11px] font-semibold text-[#475569]">
                 <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#06B6D4]"></span>Live Sync</span>
                 <span class="inline-flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-[#2563EB]"></span>EU-Server</span>
@@ -833,7 +850,7 @@
       <section id="app-entwicklung" class="gsap-reveal scroll-mt-[80px] border-b border-slate-200/80 bg-[#F8FAFC] py-20 md:py-28 font-display">
         <div class="mx-auto max-w-[1400px] px-5 md:px-10">
           <div class="max-w-3xl">
-            <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Eigene Software-Produkte</p>
+            <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Eigene Software-Produkte</p>
             <h2 class="mt-3 text-[clamp(2.25rem,4.8vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0F172A]">
               Fertige <span style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">Branchenlösungen.</span>
             </h2>
@@ -846,9 +863,9 @@
             <article data-tilt-card class="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-sm transition-shadow duration-300 hover:border-[#0284C7]/40 md:p-10">
               <div>
                 <div class="flex flex-wrap gap-2">
-                  <span class="rounded-full border border-sky-200/70 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0284C7]">FACILITY MANAGEMENT</span>
-                  <span class="rounded-full border border-sky-200/70 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0284C7]">ANDROID &amp; WEB</span>
-                  <span class="rounded-full border border-sky-200/70 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0284C7]">PDF-AUTOMATION</span>
+                  <span class="rounded-full border border-sky-200/80 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0369A1]">FACILITY MANAGEMENT</span>
+                  <span class="rounded-full border border-sky-200/80 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0369A1]">ANDROID &amp; WEB</span>
+                  <span class="rounded-full border border-sky-200/80 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0369A1]">PDF-AUTOMATION</span>
                 </div>
                 <h3 class="mt-8 text-3xl font-extrabold tracking-[-0.03em] text-[#0F172A] md:text-4xl">Hausmeister Pro</h3>
                 <p class="mt-4 text-base leading-relaxed text-[#475569] md:text-lg">
@@ -861,10 +878,10 @@
                 </ul>
               </div>
               <div class="mt-10 flex flex-wrap items-center gap-6">
-                <a href="https://demo.hausmeisterpro.vision-it-systems.de/" class="inline-flex min-h-[46px] items-center gap-2.5 rounded-full px-7 py-3 text-[0.8rem] font-bold uppercase tracking-wide text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.45)] transition-all hover:-translate-y-0.5" style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);">
-                  <span>DETAILS &amp; DEMO</span><span aria-hidden="true">↗</span>
+                <a href="https://demo.hausmeisterpro.vision-it-systems.de/" class="btn-enterprise-primary inline-flex min-h-[46px] items-center gap-2.5 rounded-full px-7 py-3 text-sm font-semibold tracking-normal shadow-[0_10px_24px_-8px_rgba(29,78,216,0.45)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-6px_rgba(30,64,175,0.5)]">
+                  <span>Details &amp; Demo</span><span aria-hidden="true">↗</span>
                 </a>
-                <a href="https://hausmeister.pro.vision-it-systems.de/" class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#475569] hover:text-[#0284C7] hover:underline underline-offset-4">
+                <a href="https://hausmeister.pro.vision-it-systems.de/" class="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#475569] hover:text-[#0369A1] hover:underline underline-offset-4">
                   <span>App-Login</span><span aria-hidden="true">→</span>
                 </a>
               </div>
@@ -873,9 +890,9 @@
             <article data-tilt-card class="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-sm transition-shadow duration-300 hover:border-[#0284C7]/40 md:p-10">
               <div>
                 <div class="flex flex-wrap gap-2">
-                  <span class="rounded-full border border-sky-200/70 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0284C7]">BAUWESEN &amp; HANDWERK</span>
-                  <span class="rounded-full border border-sky-200/70 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0284C7]">BAUTAGEBUCH</span>
-                  <span class="rounded-full border border-sky-200/70 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0284C7]">LIVE-DOKUMENTATION</span>
+                  <span class="rounded-full border border-sky-200/80 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0369A1]">BAUWESEN &amp; HANDWERK</span>
+                  <span class="rounded-full border border-sky-200/80 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0369A1]">BAUTAGEBUCH</span>
+                  <span class="rounded-full border border-sky-200/80 bg-[#F0F9FF] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#0369A1]">LIVE-DOKUMENTATION</span>
                 </div>
                 <h3 class="mt-8 text-3xl font-extrabold tracking-[-0.03em] text-[#0F172A] md:text-4xl">Baumeister App</h3>
                 <p class="mt-4 text-base leading-relaxed text-[#475569] md:text-lg">
@@ -888,8 +905,8 @@
                 </ul>
               </div>
               <div class="mt-10 flex flex-wrap items-center gap-6">
-                <a href="https://bauapp.vision-it-systems.de/" class="inline-flex min-h-[46px] items-center gap-2.5 rounded-full px-7 py-3 text-[0.8rem] font-bold uppercase tracking-wide text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.45)] transition-all hover:-translate-y-0.5" style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);">
-                  <span>MEHR ERFAHREN</span><span aria-hidden="true">↗</span>
+                <a href="https://bauapp.vision-it-systems.de/" class="btn-enterprise-primary inline-flex min-h-[46px] items-center gap-2.5 rounded-full px-7 py-3 text-sm font-semibold tracking-normal shadow-[0_10px_24px_-8px_rgba(29,78,216,0.45)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-6px_rgba(30,64,175,0.5)]">
+                  <span>Mehr erfahren</span><span aria-hidden="true">↗</span>
                 </a>
               </div>
             </article>
@@ -898,35 +915,29 @@
       </section>
 
       <!-- KOMPLETTSYSTEM -->
-      <section id="komplettsystem" class="gsap-reveal relative isolate scroll-mt-[72px] overflow-hidden bg-[#0F172A] py-20 text-white md:py-28 font-display">
-        <video
-          class="absolute inset-0 -z-20 h-full w-full object-cover opacity-65"
-          src="/assets/aistudio/video_camac_i_jezero_magla_763e065e.mp4"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          aria-hidden="true"
-          tabindex="-1"
-        ></video>
+      <section id="komplettsystem" class="gsap-reveal relative isolate scroll-mt-[72px] overflow-hidden bg-[#0B1120] py-20 text-[#F8FAFC] md:py-28 font-display">
         <div
-          class="absolute inset-0 -z-10"
-          style="background: linear-gradient(90deg, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.52) 100%);"
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 -z-20"
+          style="background-image: linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px); background-size: 64px 64px;"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 -z-10"
+          style="background: radial-gradient(ellipse 75% 65% at 68% 42%, rgba(2, 132, 199, 0.22) 0%, rgba(29, 78, 216, 0.1) 45%, rgba(11, 17, 32, 0) 76%);"
         ></div>
         <div class="mx-auto grid max-w-[1400px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#38BDF8]">Managed Infrastruktur</p>
-            <h2 class="mt-3 text-[clamp(2.6rem,6.2vw,5.4rem)] font-extrabold leading-none tracking-[-0.03em] text-white">
+            <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#38BDF8]">Managed Infrastruktur</p>
+            <h2 class="mt-3 text-[clamp(2.6rem,6.2vw,5.4rem)] font-extrabold leading-none tracking-[-0.03em] text-[#F8FAFC]">
               Komplettsystem
             </h2>
             <p class="mt-8 max-w-[36rem] text-[clamp(1.25rem,1.9vw,1.6rem)] font-semibold leading-snug text-slate-200">
-              Schlüsselfertig: Hosting, n8n-Backend und KI-Integration <strong class="font-bold text-white">aus einer Hand</strong>.
+              Schlüsselfertig: Hosting, n8n-Backend und KI-Integration <strong class="font-bold text-[#F8FAFC]">aus einer Hand</strong>.
             </p>
             <a
               href="#kontakt"
-              class="mt-10 inline-flex min-h-[52px] items-center justify-between gap-5 rounded-full px-8 py-3.5 text-sm font-bold uppercase tracking-wide text-white shadow-[0_12px_28px_-6px_rgba(37,99,235,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-6px_rgba(6,182,212,0.55)]"
-              style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);"
+              class="btn-enterprise-primary mt-10 inline-flex min-h-[52px] items-center justify-between gap-5 rounded-full px-8 py-3.5 text-sm font-semibold tracking-normal shadow-[0_12px_28px_-6px_rgba(2,132,199,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_-6px_rgba(30,64,175,0.55)]"
             >
               <span>Komplettsystem anfragen</span>
               <span aria-hidden="true">→</span>
@@ -934,13 +945,13 @@
           </div>
 
           <div class="lg:pt-4">
-            <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#38BDF8]">Schlüsselfertige Plattform</p>
+            <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#38BDF8]">Schlüsselfertige Plattform</p>
             <p class="mt-6 text-[clamp(1.35rem,2.1vw,1.9rem)] font-normal leading-snug text-slate-200">
               Wir liefern eine Plattform, die Ihre Abläufe ab dem ersten Tag trägt,
-              <span class="font-bold" style="background-image: linear-gradient(135deg, #38BDF8 0%, #06B6D4 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">betriebsbereit übergeben</span>
+              <span class="font-bold" style="background-image: linear-gradient(135deg, #38BDF8 0%, #60A5FA 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">betriebsbereit übergeben</span>
               und auf Wunsch von uns weiterbetrieben.
             </p>
-            <ul class="mt-8 grid gap-4 font-semibold text-white">
+            <ul class="mt-8 grid gap-4 font-semibold text-[#F8FAFC]">
               <li class="flex items-center gap-3"><span class="text-[#38BDF8]">●</span><span>Docker-Hosting auf Hetzner Cloud, EU-Standort</span></li>
               <li class="flex items-center gap-3"><span class="text-[#38BDF8]">●</span><span>n8n als zentrales Backend für Workflows</span></li>
               <li class="flex items-center gap-3"><span class="text-[#38BDF8]">●</span><span>KI lokal (Ollama) oder per OpenAI, je nach Datenlage</span></li>
@@ -953,7 +964,7 @@
       <section id="case" class="gsap-reveal scroll-mt-[72px] border-b border-slate-200/80 bg-white py-20 md:py-28 font-display">
         <div class="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-2">
           <div>
-            <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Fallstudie · Mittelständischer Dienstleister, anonymisiert</p>
+            <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Fallstudie · Mittelständischer Dienstleister, anonymisiert</p>
             <p id="case-counter" class="mt-4 inline-block text-[clamp(5.5rem,17vw,13rem)] font-extrabold leading-[0.88] tracking-[-0.03em] tabular-nums" style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">90 %</p>
             <h2 class="mt-6 text-[clamp(2rem,4vw,3.4rem)] font-extrabold leading-none tracking-[-0.03em] text-[#0F172A]">
               weniger manueller Aufwand.
@@ -975,57 +986,52 @@
       </section>
 
       <!-- PROZESS -->
-      <section id="prozess" class="gsap-reveal relative isolate scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 bg-[#F8FAFC] py-20 md:py-28 font-display">
-        <video
-          class="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-100"
-          src="/assets/aistudio/video_planine_zelene_3781afbd.mp4"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          aria-hidden="true"
-          tabindex="-1"
-        ></video>
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 -z-10"
-          style="background: linear-gradient(180deg, rgba(248, 250, 252, 0.68) 0%, rgba(255, 255, 255, 0.28) 42%, rgba(248, 250, 252, 0.18) 100%);"
-        ></div>
-        <div class="mx-auto max-w-[1400px] px-5 md:px-10">
-          <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Methodik</p>
+      <section id="prozess" class="gsap-reveal relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 bg-[#F8FAFC] py-20 md:py-28 font-display">
+        <div id="prozess-bg-wrap" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
+          <div class="absolute inset-0 opacity-65" style="background-image: linear-gradient(to right, rgba(2, 132, 199, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(2, 132, 199, 0.055) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 55%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 55%, transparent 100%);"></div>
+          <div class="process-aurora-a absolute -left-32 -top-24 h-[460px] w-[540px] rounded-full blur-[90px]" style="background: radial-gradient(circle at 40% 40%, rgba(2, 132, 199, 0.16), rgba(6, 182, 212, 0.09) 55%, transparent 75%);"></div>
+          <div class="process-aurora-b absolute -bottom-32 -right-24 h-[480px] w-[580px] rounded-full blur-[95px]" style="background: radial-gradient(circle at 60% 60%, rgba(29, 78, 216, 0.14), rgba(56, 189, 248, 0.1) 55%, transparent 75%);"></div>
+          <div class="process-aurora-c absolute left-1/3 top-1/4 h-[340px] w-[420px] rounded-full blur-[85px]" style="background: radial-gradient(circle, rgba(6, 182, 212, 0.12), rgba(129, 140, 248, 0.06) 60%, transparent 78%);"></div>
+          <canvas id="prozess-bg-canvas" class="absolute inset-0 h-full w-full"></canvas>
+          <div class="process-sweep-beam absolute inset-y-0 left-0 w-[38%] opacity-60" style="background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.07) 45%, rgba(2, 132, 199, 0.09) 50%, rgba(56, 189, 248, 0.05) 55%, transparent 100%);"></div>
+          <div class="absolute inset-x-0 top-0 h-20" style="background: linear-gradient(to bottom, #F8FAFC 0%, rgba(248, 250, 252, 0) 100%);"></div>
+          <div class="absolute inset-x-0 bottom-0 h-20" style="background: linear-gradient(to top, #F8FAFC 0%, rgba(248, 250, 252, 0) 100%);"></div>
+        </div>
+
+        <div class="relative z-10 mx-auto max-w-[1400px] px-5 md:px-10">
+          <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Methodik</p>
           <h2 class="mt-2.5 text-[clamp(2.4rem,5vw,4.2rem)] font-extrabold leading-none tracking-[-0.03em] text-[#0F172A]">
-            Unser <span style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">Prozess</span>
+            Unser <span style="background-image: linear-gradient(135deg, #0284C7 0%, #1D4ED8 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">Prozess</span>
           </h2>
           <ol class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <li data-tilt-card class="rounded-xl border border-white/80 p-6 shadow-[0_14px_34px_-14px_rgba(15,23,42,0.12)] hover:border-[#0284C7]/45" style="background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);">
+            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md hover:border-[#0284C7]/50 hover:bg-white">
               <div class="relative pl-4">
-                <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #2563EB 0%, #06B6D4 100%);"></span>
-                <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Schritt 1</p>
+                <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #0284C7 0%, #1D4ED8 100%);"></span>
+                <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Schritt 1</p>
                 <h3 class="mt-2.5 text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em] text-[#0F172A]">Analyse &amp; Strategie</h3>
               </div>
               <p class="mt-4 text-base leading-relaxed text-[#475569]">Wir erfassen Abläufe, Systeme und Datenlage und priorisieren, was sich zuerst rechnet.</p>
             </li>
-            <li data-tilt-card class="rounded-xl border border-white/80 p-6 shadow-[0_14px_34px_-14px_rgba(15,23,42,0.12)] hover:border-[#0284C7]/45" style="background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);">
+            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md hover:border-[#0284C7]/50 hover:bg-white">
               <div class="relative pl-4">
-                <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #2563EB 0%, #06B6D4 100%);"></span>
-                <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Schritt 2</p>
+                <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #0284C7 0%, #1D4ED8 100%);"></span>
+                <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Schritt 2</p>
                 <h3 class="mt-2.5 text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em] text-[#0F172A]">Architektur &amp; Entwicklung</h3>
               </div>
               <p class="mt-4 text-base leading-relaxed text-[#475569]">Wir entwerfen die Zielarchitektur und liefern in kurzen Iterationen testbare Ergebnisse.</p>
             </li>
-            <li data-tilt-card class="rounded-xl border border-white/80 p-6 shadow-[0_14px_34px_-14px_rgba(15,23,42,0.12)] hover:border-[#0284C7]/45" style="background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);">
+            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md hover:border-[#0284C7]/50 hover:bg-white">
               <div class="relative pl-4">
-                <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #2563EB 0%, #06B6D4 100%);"></span>
-                <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Schritt 3</p>
+                <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #0284C7 0%, #1D4ED8 100%);"></span>
+                <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Schritt 3</p>
                 <h3 class="mt-2.5 text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em] text-[#0F172A]">Deployment &amp; Go-live</h3>
               </div>
               <p class="mt-4 text-base leading-relaxed text-[#475569]">Rollout auf Ihrer EU-Infrastruktur, inklusive Schulung, Dokumentation und Übergabe.</p>
             </li>
-            <li data-tilt-card class="rounded-xl border border-white/80 p-6 shadow-[0_14px_34px_-14px_rgba(15,23,42,0.12)] hover:border-[#0284C7]/45" style="background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);">
+            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md hover:border-[#0284C7]/50 hover:bg-white">
               <div class="relative pl-4">
-                <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #2563EB 0%, #06B6D4 100%);"></span>
-                <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Schritt 4</p>
+                <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #0284C7 0%, #1D4ED8 100%);"></span>
+                <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Schritt 4</p>
                 <h3 class="mt-2.5 text-[1.5rem] font-extrabold leading-tight tracking-[-0.03em] text-[#0F172A]">Wartung &amp; Optimierung</h3>
               </div>
               <p class="mt-4 text-base leading-relaxed text-[#475569]">Wir überwachen, aktualisieren und erweitern das System, sobald sich Ihre Anforderungen ändern.</p>
@@ -1038,7 +1044,7 @@
       <section id="faq" class="gsap-reveal scroll-mt-[72px] bg-white py-20 md:py-28">
         <div class="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-[0.75fr_1.25fr]">
           <div>
-            <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Antworten</p>
+            <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Antworten</p>
             <h2 class="mt-2.5 text-[clamp(2rem,4vw,3.25rem)] font-extrabold tracking-[-0.03em] text-[#0F172A]">
               Häufige <span style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">Fragen</span>
             </h2>
@@ -1108,32 +1114,10 @@
       </section>
 
       <!-- KONTAKT -->
-      <section id="kontakt" class="gsap-reveal relative isolate scroll-mt-[88px] overflow-hidden border-t border-slate-200/80 bg-[#F8FAFC] py-20 text-[#0F172A] md:py-28">
-        <video
-          class="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center opacity-100"
-          src="/assets/aistudio/video_cliff_i_flowers_ba56ca48.mp4"
-          autoplay
-          muted
-          loop
-          playsinline
-          preload="metadata"
-          aria-hidden="true"
-          tabindex="-1"
-        ></video>
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 -z-10"
-          style="background: linear-gradient(95deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 45%, rgba(255, 255, 255, 0.08) 100%);"
-        ></div>
-        <div
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-12"
-          style="background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 100%);"
-        ></div>
-
+      <section id="kontakt" class="gsap-reveal scroll-mt-[88px] border-t border-slate-200/80 bg-[#F8FAFC] py-20 text-[#0F172A] md:py-28">
         <div class="mx-auto grid max-w-[1400px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div class="flex flex-col justify-center">
-            <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Erstgespräch</p>
+            <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Erstgespräch</p>
             <h2 class="mt-3 text-[clamp(2.35rem,5vw,4.1rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#0F172A] font-display">
               <span style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">Kostenlose</span><br />Erstanalyse
             </h2>
@@ -1151,21 +1135,21 @@
               <div>
                 <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#475569]">Direkt per E-Mail</p>
                 <div class="mt-2 flex flex-col gap-2">
-                  <a href="mailto:kontakt@vision-it-systems.de" class="w-fit text-base font-semibold text-[#0F172A] hover:text-[#0284C7]">kontakt@vision-it-systems.de</a>
-                  <a href="mailto:info@vision-it-systems.de" class="w-fit text-base font-semibold text-[#0F172A] hover:text-[#0284C7]">info@vision-it-systems.de</a>
+                  <a href="mailto:kontakt@vision-it-systems.de" class="w-fit text-base font-semibold text-[#0F172A] hover:text-[#0369A1]">kontakt@vision-it-systems.de</a>
+                  <a href="mailto:info@vision-it-systems.de" class="w-fit text-base font-semibold text-[#0F172A] hover:text-[#0369A1]">info@vision-it-systems.de</a>
                 </div>
               </div>
               <div>
                 <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#475569]">Standort</p>
                 <div class="mt-2">
                   <a
-                    href="https://maps.google.com/?q=An+der+Feuerwache,+48329"
+                    href="https://maps.google.com/?q=An+der+Feuerwache,+48329+Havixbeck"
                     target="_blank"
                     rel="noopener noreferrer"
                     title="Navigation starten"
-                    class="group relative inline-block text-base font-semibold text-[#0F172A] hover:text-[#0284C7] hover:underline"
+                    class="group relative inline-block text-base font-semibold text-[#0F172A] hover:text-[#0369A1] hover:underline"
                   >
-                    <span>An der Feuerwache, 48329</span>
+                    <span>An der Feuerwache, 48329 Havixbeck</span>
                     <span class="pointer-events-none absolute -top-9 left-0 rounded bg-[#0F172A] px-2.5 py-1 text-xs font-semibold text-white opacity-0 shadow-md transition-opacity group-hover:opacity-100 whitespace-nowrap">
                       Navigation starten
                     </span>
@@ -1178,8 +1162,7 @@
           <form
             id="contact-form"
             novalidate
-            class="grid gap-5 rounded-2xl border border-white/80 p-6 shadow-[0_24px_54px_-18px_rgba(15,23,42,0.16)] sm:grid-cols-2 md:p-9"
-            style="background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);"
+            class="grid gap-5 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_20px_48px_-16px_rgba(15,23,42,0.08)] sm:grid-cols-2 md:p-9"
           >
             <label class="grid gap-2 text-sm font-semibold text-[#0F172A]">
               <span>Name *</span>
@@ -1210,15 +1193,14 @@
             <label class="flex items-start gap-3 text-sm leading-relaxed text-[#475569] sm:col-span-2">
               <input type="checkbox" name="consent" class="mt-1 h-5 w-5 shrink-0 accent-[#0284C7]" />
               <span>
-                Ich habe die <button type="button" data-legal="datenschutz" class="font-semibold text-[#0F172A] underline hover:text-[#0284C7]">Datenschutzerklärung</button> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu.
+                Ich habe die <button type="button" data-legal="datenschutz" class="font-semibold text-[#0F172A] underline hover:text-[#0369A1]">Datenschutzerklärung</button> gelesen und stimme der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage zu.
               </span>
             </label>
             <div class="sm:col-span-2">
               <div class="flex flex-wrap items-center gap-4">
                 <button
                   type="submit"
-                  class="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-7 py-3 text-xs font-bold uppercase tracking-wide text-white shadow-[0_10px_28px_-8px_rgba(37,99,235,0.48)] transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(37,99,235,0.55),0_6px_18px_-4px_rgba(6,182,212,0.45)]"
-                  style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);"
+                  class="btn-enterprise-primary inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-7 py-3 text-sm font-semibold tracking-normal shadow-[0_10px_28px_-8px_rgba(29,78,216,0.48)] transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(30,64,175,0.55)]"
                 >
                   <span>Anfrage senden</span>
                 </button>
@@ -1246,31 +1228,31 @@
         </div>
 
         <nav aria-label="Footer Navigation">
-          <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Navigation</p>
+          <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Navigation</p>
           <ul class="mt-4 grid gap-2.5 text-sm font-medium text-[#475569]">
-            <li><a class="hover:text-[#0284C7]" href="#leistungen">Leistungen</a></li>
-            <li><a class="hover:text-[#0284C7]" href="#apps">App- &amp; Backend-Entwicklung</a></li>
-            <li><a class="hover:text-[#0284C7]" href="#komplettsystem">Komplettsystem</a></li>
-            <li><a class="hover:text-[#0284C7]" href="#prozess">Prozess</a></li>
-            <li><a class="hover:text-[#0284C7]" href="#faq">FAQ</a></li>
-            <li class="pt-2"><button type="button" data-legal="impressum" class="hover:text-[#0284C7]">Impressum</button></li>
-            <li><button type="button" data-legal="datenschutz" class="hover:text-[#0284C7]">Datenschutz</button></li>
+            <li><a class="hover:text-[#0369A1]" href="#leistungen">Leistungen</a></li>
+            <li><a class="hover:text-[#0369A1]" href="#apps">App- &amp; Backend-Entwicklung</a></li>
+            <li><a class="hover:text-[#0369A1]" href="#komplettsystem">Komplettsystem</a></li>
+            <li><a class="hover:text-[#0369A1]" href="#prozess">Prozess</a></li>
+            <li><a class="hover:text-[#0369A1]" href="#faq">FAQ</a></li>
+            <li class="pt-2"><button type="button" data-legal="impressum" class="hover:text-[#0369A1]">Impressum</button></li>
+            <li><button type="button" data-legal="datenschutz" class="hover:text-[#0369A1]">Datenschutz</button></li>
           </ul>
         </nav>
 
         <div>
-          <p class="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">Direkter Kontakt</p>
+          <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Direkter Kontakt</p>
           <p class="mt-4 text-base text-[#475569]">Bereit für eine unverbindliche Einschätzung Ihrer Abläufe?</p>
           <div class="mt-3 flex flex-col gap-1.5 text-sm font-semibold">
-            <a href="mailto:kontakt@vision-it-systems.de" class="w-fit text-[#0F172A] underline hover:text-[#0284C7]">kontakt@vision-it-systems.de</a>
-            <a href="mailto:info@vision-it-systems.de" class="w-fit text-[#0F172A] underline hover:text-[#0284C7]">info@vision-it-systems.de</a>
+            <a href="mailto:kontakt@vision-it-systems.de" class="w-fit text-[#0F172A] underline hover:text-[#0369A1]">kontakt@vision-it-systems.de</a>
+            <a href="mailto:info@vision-it-systems.de" class="w-fit text-[#0F172A] underline hover:text-[#0369A1]">info@vision-it-systems.de</a>
           </div>
           <div class="mt-3">
-            <a href="https://maps.google.com/?q=An+der+Feuerwache,+48329" target="_blank" rel="noopener noreferrer" title="Navigation starten" class="text-sm font-medium text-[#475569] hover:text-[#0284C7] hover:underline">
-              An der Feuerwache, 48329
+            <a href="https://maps.google.com/?q=An+der+Feuerwache,+48329+Havixbeck" target="_blank" rel="noopener noreferrer" title="Navigation starten" class="text-sm font-medium text-[#475569] hover:text-[#0369A1] hover:underline">
+              An der Feuerwache, 48329 Havixbeck
             </a>
           </div>
-          <a href="#kontakt" class="mt-6 inline-flex min-h-[48px] items-center gap-3 rounded-full px-7 py-3 text-xs font-bold uppercase tracking-wide text-white shadow-[0_10px_24px_-8px_rgba(37,99,235,0.45)] transition-all hover:-translate-y-0.5" style="background-image: linear-gradient(135deg, #2563EB 0%, #06B6D4 100%);">
+          <a href="#kontakt" class="btn-enterprise-primary mt-6 inline-flex min-h-[48px] items-center gap-3 rounded-full px-7 py-3 text-sm font-semibold tracking-normal shadow-[0_10px_24px_-8px_rgba(29,78,216,0.45)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-6px_rgba(30,64,175,0.5)]">
             <span>Erstanalyse anfragen</span><span aria-hidden="true">→</span>
           </a>
         </div>
@@ -1497,9 +1479,8 @@
             filterBtns.forEach((b) => {
               const active = b === btn;
               b.className = active
-                ? 'filter-btn min-h-[40px] rounded-full px-4 py-2 text-xs font-bold text-white shadow-[0_6px_16px_-4px_rgba(37,99,235,0.4)]'
-                : 'filter-btn min-h-[40px] rounded-full px-4 py-2 text-xs font-bold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]';
-              b.style.backgroundImage = active ? 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)' : '';
+                ? 'btn-enterprise-primary filter-btn min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold shadow-[0_6px_16px_-4px_rgba(29,78,216,0.4)]'
+                : 'filter-btn min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]';
             });
             serviceCards.forEach((card) => {
               const show = cat === 'all' || card.dataset.category === cat;
@@ -1527,11 +1508,11 @@
         const legalCopy = {
           impressum: {
             title: 'Impressum',
-            html: '<p><strong>Angaben gemäß § 5 DDG</strong><br>Vision IT Systems<br>An der Feuerwache<br>48329</p><p><strong>Kontakt</strong><br>E-Mail: kontakt@vision-it-systems.de / info@vision-it-systems.de</p>',
+            html: '<p><strong>Angaben gemäß § 5 DDG</strong><br>Vision IT Systems<br>An der Feuerwache<br>48329 Havixbeck</p><p><strong>Kontakt</strong><br>E-Mail: kontakt@vision-it-systems.de / info@vision-it-systems.de</p>',
           },
           datenschutz: {
             title: 'Datenschutzerklärung',
-            html: '<p><strong>1. Verantwortlicher</strong><br>Vision IT Systems, An der Feuerwache, 48329, kontakt@vision-it-systems.de.</p><p><strong>2. Kontaktformular</strong><br>Wir verarbeiten Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage gemäß Art. 6 Abs. 1 DSGVO.</p><p><strong>3. Hosting</strong><br>Betrieb auf EU-Infrastruktur nach DSGVO.</p>',
+            html: '<p><strong>1. Verantwortlicher</strong><br>Vision IT Systems, An der Feuerwache, 48329 Havixbeck, kontakt@vision-it-systems.de.</p><p><strong>2. Kontaktformular</strong><br>Wir verarbeiten Ihre Angaben ausschließlich zur Bearbeitung Ihrer Anfrage gemäß Art. 6 Abs. 1 DSGVO.</p><p><strong>3. Hosting</strong><br>Betrieb auf EU-Infrastruktur nach DSGVO.</p>',
           },
         };
         document.querySelectorAll('[data-legal]').forEach((trigger) => {
@@ -1575,13 +1556,260 @@
           feedback.textContent = 'Danke für Ihre Anfrage an kontakt@vision-it-systems.de. Wir melden uns zeitnah mit einer ersten Einschätzung.';
           form.reset();
         });
+
+        // Localized German Chat Button
+        const chatBtn = document.getElementById('vision-chat-launcher');
+        if (chatBtn) {
+          chatBtn.addEventListener('click', () => {
+            if (window.Tawk_API && typeof window.Tawk_API.showWidget === 'function' && typeof window.Tawk_API.maximize === 'function') {
+              window.Tawk_API.showWidget();
+              window.Tawk_API.maximize();
+            } else {
+              document.getElementById('kontakt')?.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        }
+
+        // Process Section Kinetic Flow & Constellation Background Canvas
+        const pWrap = document.getElementById('prozess-bg-wrap');
+        const pCanvas = document.getElementById('prozess-bg-canvas');
+        const pSection = document.getElementById('prozess');
+        if (pWrap && pCanvas && pSection) {
+          const pCtx = pCanvas.getContext('2d');
+          if (pCtx) {
+            const pReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let pw = Math.max(pWrap.clientWidth, 1);
+            let ph = Math.max(pWrap.clientHeight, 1);
+            const resizeProcessCanvas = () => {
+              pw = Math.max(pWrap.clientWidth, 1);
+              ph = Math.max(pWrap.clientHeight, 1);
+              const dpr = Math.min(window.devicePixelRatio || 1, 2);
+              pCanvas.width = Math.floor(pw * dpr);
+              pCanvas.height = Math.floor(ph * dpr);
+              pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            };
+            resizeProcessCanvas();
+
+            const ribbons = [
+              { yRatio: 0.24, amp1: 44, amp2: 20, freq1: 0.0022, freq2: 0.0048, speed: 0.55, phase: 0.0, width: 1.8, stops: ['rgba(2, 132, 199, 0.04)', 'rgba(2, 132, 199, 0.34)', 'rgba(6, 182, 212, 0.28)', 'rgba(2, 132, 199, 0.04)'] },
+              { yRatio: 0.36, amp1: 56, amp2: 24, freq1: 0.0018, freq2: 0.0039, speed: 0.42, phase: 1.4, width: 2.2, stops: ['rgba(29, 78, 216, 0.04)', 'rgba(29, 78, 216, 0.28)', 'rgba(2, 132, 199, 0.36)', 'rgba(29, 78, 216, 0.04)'] },
+              { yRatio: 0.50, amp1: 62, amp2: 26, freq1: 0.0020, freq2: 0.0044, speed: 0.68, phase: 2.7, width: 2.4, stops: ['rgba(6, 182, 212, 0.05)', 'rgba(6, 182, 212, 0.38)', 'rgba(37, 99, 235, 0.32)', 'rgba(6, 182, 212, 0.05)'] },
+              { yRatio: 0.64, amp1: 48, amp2: 18, freq1: 0.0024, freq2: 0.0052, speed: 0.50, phase: 3.9, width: 1.7, stops: ['rgba(37, 99, 235, 0.04)', 'rgba(56, 189, 248, 0.34)', 'rgba(29, 78, 216, 0.24)', 'rgba(37, 99, 235, 0.04)'] },
+              { yRatio: 0.78, amp1: 40, amp2: 16, freq1: 0.0019, freq2: 0.0041, speed: 0.38, phase: 5.1, width: 1.5, stops: ['rgba(2, 132, 199, 0.03)', 'rgba(2, 132, 199, 0.25)', 'rgba(6, 182, 212, 0.24)', 'rgba(2, 132, 199, 0.03)'] },
+            ];
+            const packets = Array.from({ length: 18 }, (_, i) => ({
+              t: i / 18 + Math.random() * 0.04,
+              speed: 0.075 + (i % 5) * 0.018,
+              ribbonIndex: i % ribbons.length,
+              size: 2.6 + (i % 3) * 0.9,
+              trail: 0.07 + (i % 4) * 0.02,
+              color: i % 3 === 0 ? '#06B6D4' : i % 3 === 1 ? '#0284C7' : '#1D4ED8',
+              glow: i % 3 === 0 ? 'rgba(6, 182, 212, 0.55)' : 'rgba(2, 132, 199, 0.5)',
+            }));
+            const pPal = ['rgba(2, 132, 199, 0.42)', 'rgba(29, 78, 216, 0.36)', 'rgba(6, 182, 212, 0.44)', 'rgba(56, 189, 248, 0.42)'];
+            const pNodes = Array.from({ length: 34 }, (_, i) => ({
+              bx: (i + 0.5) / 34 + (Math.random() - 0.5) * 0.03,
+              by: 0.1 + ((i * 37) % 100) / 125,
+              vx: (Math.random() - 0.5) * 0.018,
+              phase: i * 0.65,
+              r: i % 4 === 0 ? 3.2 : 2.1,
+              color: pPal[i % pPal.length],
+            }));
+            const ptr = { x: pw * 0.5, y: ph * 0.5, sx: pw * 0.5, sy: ph * 0.5, active: false };
+            pSection.addEventListener('pointermove', (e) => {
+              const r = pWrap.getBoundingClientRect();
+              ptr.x = e.clientX - r.left;
+              ptr.y = e.clientY - r.top;
+              ptr.active = true;
+            }, { passive: true });
+            pSection.addEventListener('pointerleave', () => { ptr.active = false; }, { passive: true });
+
+            const ribbonY = (x, t, cfg) => {
+              const baseY = ph * cfg.yRatio;
+              const w1 = Math.sin(x * cfg.freq1 + t * cfg.speed + cfg.phase) * cfg.amp1;
+              const w2 = Math.cos(x * cfg.freq2 - t * cfg.speed * 0.72 + cfg.phase * 1.3) * cfg.amp2;
+              let pull = 0;
+              if (ptr.active) {
+                const dx = x - ptr.sx;
+                pull = (ptr.sy - baseY) * 0.16 * Math.exp(-(dx * dx) / (2 * 220 * 220));
+              }
+              return baseY + w1 + w2 + pull;
+            };
+
+            let pTime = 0, pLast = performance.now(), pRaf = 0, pVis = true;
+            const drawProcessFrame = (dt) => {
+              pTime += dt;
+              if (ptr.active) {
+                ptr.sx += (ptr.x - ptr.sx) * Math.min(1, dt * 8);
+                ptr.sy += (ptr.y - ptr.sy) * Math.min(1, dt * 8);
+              }
+              pCtx.clearRect(0, 0, pw, ph);
+
+              ribbons.forEach((cfg, idx) => {
+                const g = pCtx.createLinearGradient(0, 0, pw, 0);
+                g.addColorStop(0, cfg.stops[0]);
+                g.addColorStop(0.32, cfg.stops[1]);
+                g.addColorStop(0.68, cfg.stops[2]);
+                g.addColorStop(1, cfg.stops[3]);
+                pCtx.save();
+                pCtx.beginPath();
+                const step = Math.max(18, Math.floor(pw / 48));
+                pCtx.moveTo(0, ribbonY(0, pTime, cfg));
+                for (let x = step; x <= pw + step; x += step) pCtx.lineTo(x, ribbonY(x, pTime, cfg));
+                pCtx.strokeStyle = g;
+                pCtx.lineWidth = cfg.width;
+                pCtx.stroke();
+                if (idx === 1 || idx === 2) {
+                  pCtx.lineTo(pw + step, ph);
+                  pCtx.lineTo(0, ph);
+                  pCtx.closePath();
+                  const fg = pCtx.createLinearGradient(0, ph * cfg.yRatio - 80, 0, ph);
+                  fg.addColorStop(0, idx === 2 ? 'rgba(6, 182, 212, 0.045)' : 'rgba(2, 132, 199, 0.04)');
+                  fg.addColorStop(1, 'rgba(248, 250, 252, 0)');
+                  pCtx.fillStyle = fg;
+                  pCtx.fill();
+                }
+                pCtx.restore();
+              });
+
+              const pts = pNodes.map((n) => {
+                const nx = ((n.bx + Math.sin(pTime * 0.28 + n.phase) * 0.022 + pTime * n.vx * 0.25) % 1 + 1) % 1;
+                const ny = 0.08 + (((n.by - 0.08 + Math.cos(pTime * 0.34 + n.phase) * 0.035) % 0.84 + 0.84) % 0.84);
+                let px = nx * pw, py = ny * ph;
+                if (ptr.active) {
+                  const dx = px - ptr.sx, dy = py - ptr.sy, d = Math.hypot(dx, dy);
+                  if (d < 190 && d > 1) {
+                    const push = (1 - d / 190) * 20;
+                    px += (dx / d) * push;
+                    py += (dy / d) * push;
+                  }
+                }
+                return { x: px, y: py, r: n.r, color: n.color };
+              });
+
+              const maxDist = Math.min(210, Math.max(135, pw * 0.16));
+              pCtx.lineWidth = 1;
+              for (let i = 0; i < pts.length; i++) {
+                for (let j = i + 1; j < pts.length; j++) {
+                  const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+                  if (d < maxDist) {
+                    pCtx.strokeStyle = 'rgba(2, 132, 199, ' + ((1 - d / maxDist) * 0.22).toFixed(3) + ')';
+                    pCtx.beginPath();
+                    pCtx.moveTo(pts[i].x, pts[i].y);
+                    pCtx.lineTo(pts[j].x, pts[j].y);
+                    pCtx.stroke();
+                  }
+                }
+              }
+              pts.forEach((pt, idx) => {
+                pCtx.beginPath();
+                pCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+                pCtx.fillStyle = pt.color;
+                pCtx.fill();
+                if (idx % 4 === 0) {
+                  pCtx.beginPath();
+                  pCtx.arc(pt.x, pt.y, pt.r + 3.5 + Math.sin(pTime * 2.2 + idx) * 1.5, 0, Math.PI * 2);
+                  pCtx.strokeStyle = 'rgba(6, 182, 212, 0.22)';
+                  pCtx.stroke();
+                }
+              });
+
+              packets.forEach((pk) => {
+                pk.t = (pk.t + dt * pk.speed) % 1.12;
+                const cfg = ribbons[pk.ribbonIndex];
+                const hx = (pk.t - 0.06) * pw;
+                const tx = (pk.t - 0.06 - pk.trail) * pw;
+                const hy = ribbonY(hx, pTime, cfg);
+                pCtx.save();
+                pCtx.beginPath();
+                for (let s = 0; s <= 10; s++) {
+                  const sx = tx + ((hx - tx) * s) / 10;
+                  const sy = ribbonY(sx, pTime, cfg);
+                  if (s === 0) pCtx.moveTo(sx, sy); else pCtx.lineTo(sx, sy);
+                }
+                const tg = pCtx.createLinearGradient(tx, hy, hx, hy);
+                tg.addColorStop(0, 'rgba(6, 182, 212, 0)');
+                tg.addColorStop(0.65, pk.glow);
+                tg.addColorStop(1, pk.color);
+                pCtx.strokeStyle = tg;
+                pCtx.lineWidth = pk.size * 0.9;
+                pCtx.lineCap = 'round';
+                pCtx.stroke();
+
+                const halo = pCtx.createRadialGradient(hx, hy, 0, hx, hy, pk.size * 4.2);
+                halo.addColorStop(0, pk.color);
+                halo.addColorStop(0.4, pk.glow);
+                halo.addColorStop(1, 'rgba(2, 132, 199, 0)');
+                pCtx.fillStyle = halo;
+                pCtx.beginPath();
+                pCtx.arc(hx, hy, pk.size * 4.2, 0, Math.PI * 2);
+                pCtx.fill();
+
+                pCtx.fillStyle = '#FFFFFF';
+                pCtx.beginPath();
+                pCtx.arc(hx, hy, pk.size * 0.65, 0, Math.PI * 2);
+                pCtx.fill();
+                pCtx.restore();
+              });
+            };
+
+            const pLoop = (now) => {
+              if (!pVis || pReduced) { pRaf = 0; return; }
+              const dt = Math.min((now - pLast) / 1000, 0.05);
+              pLast = now;
+              drawProcessFrame(dt);
+              pRaf = requestAnimationFrame(pLoop);
+            };
+            window.addEventListener('resize', resizeProcessCanvas);
+            if ('IntersectionObserver' in window) {
+              new IntersectionObserver((entries) => {
+                pVis = Boolean(entries[0]?.isIntersecting);
+                if (pVis && !pRaf && !pReduced) { pLast = performance.now(); pRaf = requestAnimationFrame(pLoop); }
+              }, { rootMargin: '120px 0px' }).observe(pWrap);
+            }
+            if (pReduced) drawProcessFrame(0);
+            else pRaf = requestAnimationFrame(pLoop);
+          }
+        }
       });
     </script>
+
+    <!-- Localized German Floating Chat Widget Button -->
+    <div class="fixed bottom-5 right-5 z-40">
+      <button
+        id="vision-chat-launcher"
+        type="button"
+        aria-label="Live-Chat öffnen – Fragen? Schreiben Sie uns!"
+        class="group flex items-center gap-2.5 rounded-full border border-[#0369A1]/20 bg-[#0284C7] py-2.5 pl-4 pr-3 text-sm font-semibold text-white shadow-[0_12px_28px_-6px_rgba(2,132,199,0.5)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1E40AF] hover:shadow-[0_16px_32px_-6px_rgba(30,64,175,0.55)]"
+      >
+        <span class="hidden sm:inline">Fragen? Schreiben Sie uns!</span>
+        <span class="grid h-8 w-8 place-items-center rounded-full bg-white/15 transition-transform duration-200 group-hover:scale-105">
+          <svg class="h-4 w-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      </button>
+    </div>
 
     <!--Start of Tawk.to Script-->
     <script type="text/javascript">
       var Tawk_API = Tawk_API || {},
         Tawk_LoadStart = new Date();
+      Tawk_API.onLoad = function () {
+        if (typeof Tawk_API.hideWidget === 'function') {
+          Tawk_API.hideWidget();
+        }
+      };
+      Tawk_API.onChatMinimized = function () {
+        if (typeof Tawk_API.hideWidget === 'function') {
+          Tawk_API.hideWidget();
+        }
+      };
+      Tawk_API.onChatEnded = function () {
+        if (typeof Tawk_API.hideWidget === 'function') {
+          Tawk_API.hideWidget();
+        }
+      };
       (function () {
         var s1 = document.createElement('script'),
           s0 = document.getElementsByTagName('script')[0];

@@ -50,6 +50,17 @@
   }
 }
 
+.btn-enterprise-primary {
+  background-color: #1d4ed8;
+  background-image: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+  color: #ffffff;
+}
+
+.btn-enterprise-primary:hover {
+  background-color: #1e40af;
+  background-image: none;
+}
+
 .accordion-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -331,6 +342,76 @@
   filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.85));
 }
 
+/* Process Section Kinetic Aurora & Light Sweep */
+@keyframes process-drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(110px, 50px, 0) scale(1.14);
+  }
+}
+
+@keyframes process-drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-120px, -45px, 0) scale(1.12);
+  }
+}
+
+@keyframes process-drift-c {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(70px, -35px, 0) scale(1.15);
+    opacity: 1;
+  }
+}
+
+@keyframes process-sweep-x {
+  0% {
+    transform: translate3d(-110%, 0, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(340%, 0, 0);
+    opacity: 0;
+  }
+}
+
+.process-aurora-a {
+  animation: process-drift-a 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.process-aurora-b {
+  animation: process-drift-b 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.process-aurora-c {
+  animation: process-drift-c 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.process-sweep-beam {
+  animation: process-sweep-x 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -348,6 +429,10 @@
   .contact-orb-c,
   .contact-beam-1,
   .contact-beam-2,
+  .process-aurora-a,
+  .process-aurora-b,
+  .process-aurora-c,
+  .process-sweep-beam,
   .bento-dash-flow,
   .bento-n8n-pulse,
   .bento-row-refresh,

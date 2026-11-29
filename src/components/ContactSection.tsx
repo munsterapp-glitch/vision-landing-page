@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { Send } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import type { LegalModalType } from './LegalModal';
@@ -94,17 +94,7 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submittedPayload, setSubmittedPayload] = useState<Omit<FormState, 'consent'> | null>(null);
-  const [videoReady, setVideoReady] = useState(false);
-  const [systemReducedMotion, setSystemReducedMotion] = useState(false);
   const prefersReducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setSystemReducedMotion(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setSystemReducedMotion(e.matches);
-    mq.addEventListener('change', handler);
-    return () => mq.removeEventListener('change', handler);
-  }, []);
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -181,43 +171,8 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
   return (
     <section
       id="kontakt"
-      className="relative isolate scroll-mt-[88px] overflow-hidden border-t border-slate-200/80 bg-[#F8FAFC] py-20 text-[#0F172A] md:py-28"
+      className="scroll-mt-[88px] border-t border-slate-200/80 bg-[#F8FAFC] py-20 text-[#0F172A] md:py-28"
     >
-      {/* Background Video */}
-      {!systemReducedMotion && !prefersReducedMotion && (
-        <video
-          className={`pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center transition-opacity duration-700 ${
-            videoReady ? 'opacity-100' : 'opacity-0'
-          }`}
-          src="/assets/aistudio/video_cliff_i_flowers_ba56ca48.mp4"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-hidden="true"
-          tabIndex={-1}
-          onLoadedData={() => setVideoReady(true)}
-        />
-      )}
-
-      {/* Light-mode Readability Scrim (keeps text crisp while letting the video shine) */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
-        style={{
-          background:
-            'linear-gradient(95deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.42) 45%, rgba(255, 255, 255, 0.08) 100%)',
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-12"
-        style={{
-          background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 100%)',
-        }}
-      />
-
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -227,7 +182,7 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
       >
         {/* Calm Corporate Left Side */}
         <div className="flex flex-col justify-center">
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
             Erstgespräch
           </p>
 
@@ -299,14 +254,14 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
               </p>
               <div className="mt-2">
                 <a
-                  href="https://maps.google.com/?q=An+der+Feuerwache,+48329"
+                  href="https://maps.google.com/?q=An+der+Feuerwache,+48329+Havixbeck"
                   target="_blank"
                   rel="noopener noreferrer"
                   title="Navigation starten"
-                  aria-label="An der Feuerwache, 48329 – Navigation starten"
-                  className="group relative inline-block text-base font-semibold text-[#0F172A] underline-offset-4 transition-colors hover:text-[#0284C7] hover:underline"
+                  aria-label="An der Feuerwache, 48329 Havixbeck – Navigation starten"
+                  className="group relative inline-block text-base font-semibold text-[#0F172A] underline-offset-4 transition-colors hover:text-[#0369A1] hover:underline"
                 >
-                  <span>An der Feuerwache, 48329</span>
+                  <span>An der Feuerwache, 48329 Havixbeck</span>
                   <span
                     aria-hidden="true"
                     className="pointer-events-none absolute -top-9 left-0 rounded bg-[#0F172A] px-2.5 py-1 text-xs font-semibold text-white opacity-0 shadow-md transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 whitespace-nowrap"
@@ -319,16 +274,11 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
           </div>
         </div>
 
-        {/* Pure-White Frosted Glass Contact Form Card over Video */}
+        {/* Clean Crisp White Contact Form Card */}
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="grid gap-5 rounded-2xl border border-white/80 p-6 shadow-[0_24px_54px_-18px_rgba(15,23,42,0.16)] sm:grid-cols-2 md:p-9"
-          style={{
-            background: 'rgba(255, 255, 255, 0.84)',
-            backdropFilter: 'blur(16px)',
-            WebkitBackdropFilter: 'blur(16px)',
-          }}
+          className="grid gap-5 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_20px_48px_-16px_rgba(15,23,42,0.08)] sm:grid-cols-2 md:p-9"
         >
           <label className="grid gap-2 text-sm font-semibold text-[#0F172A]">
             <span>Name *</span>
@@ -434,11 +384,7 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-7 py-3 text-xs font-bold uppercase tracking-wide text-white shadow-[0_10px_28px_-8px_rgba(37,99,235,0.48)] transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(37,99,235,0.55),0_6px_18px_-4px_rgba(6,182,212,0.45)] disabled:opacity-60 whitespace-nowrap"
-                style={{
-                  backgroundImage:
-                    'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)',
-                }}
+                className="btn-enterprise-primary inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-full px-7 py-3 text-sm font-semibold tracking-normal shadow-[0_10px_28px_-8px_rgba(29,78,216,0.48)] transition-all duration-250 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(30,64,175,0.55)] disabled:opacity-60 whitespace-nowrap"
               >
                 <span>{submitting ? 'Wird gesendet …' : 'Anfrage senden'}</span>
                 <Send className="h-4 w-4" aria-hidden="true" />

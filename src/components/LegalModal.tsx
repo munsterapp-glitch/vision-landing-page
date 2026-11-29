@@ -54,7 +54,7 @@ export function LegalModal({ activeModal, onClose }: LegalModalProps) {
               <br />
               An der Feuerwache
               <br />
-              48329
+              48329 Havixbeck
             </p>
             <p>
               <strong className="font-bold text-[#0F172A]">Vertreten durch</strong>
@@ -86,7 +86,7 @@ export function LegalModal({ activeModal, onClose }: LegalModalProps) {
             <p>
               <strong className="font-bold text-[#0F172A]">1. Verantwortlicher</strong>
               <br />
-              Vision IT Systems, An der Feuerwache, 48329, kontakt@vision-it-systems.de.
+              Vision IT Systems, An der Feuerwache, 48329 Havixbeck, kontakt@vision-it-systems.de.
             </p>
             <p>
               <strong className="font-bold text-[#0F172A]">2. Kontaktformular</strong>

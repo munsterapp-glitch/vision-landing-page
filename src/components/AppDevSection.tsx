@@ -47,7 +47,7 @@ export function AppDevSection() {
       >
         {/* Left Column: Focus & Action */}
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
             Individualsoftware
           </p>
           <h2
@@ -67,10 +67,7 @@ export function AppDevSection() {
           <div className="mt-9">
             <a
               href="#kontakt"
-              className="group inline-flex min-h-[50px] items-center justify-between gap-4 rounded-full px-7 py-3.5 text-[0.8rem] font-bold uppercase tracking-wide text-white shadow-[0_10px_28px_-8px_rgba(37,99,235,0.48)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(37,99,235,0.55),0_6px_18px_-4px_rgba(6,182,212,0.45)]"
-              style={{
-                backgroundImage: 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)',
-              }}
+              className="btn-enterprise-primary group inline-flex min-h-[50px] items-center justify-between gap-4 rounded-full px-7 py-3.5 text-sm font-semibold tracking-normal shadow-[0_10px_28px_-8px_rgba(29,78,216,0.48)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-6px_rgba(30,64,175,0.55)]"
             >
               <span>App- &amp; Backend-Entwicklung</span>
               <ChevronRight
@@ -101,7 +98,7 @@ export function AppDevSection() {
         <TiltCard maxTilt={3.5}>
           <div className="rounded-2xl border border-[#E2E8F0] bg-white p-7 shadow-[0_20px_40px_-15px_rgba(15,23,42,0.08)] md:p-9">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+              <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
                 App- &amp; Backend-Entwicklung
               </p>
               <div className="flex items-center gap-3 text-[11px] font-semibold text-[#475569]">

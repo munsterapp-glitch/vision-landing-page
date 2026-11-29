@@ -32,12 +32,12 @@ const SOLUTIONS: SolutionCard[] = [
       'Digitale Arbeitszeiterfassung für Teams im Außendienst',
     ],
     href: 'https://demo.hausmeisterpro.vision-it-systems.de/',
-    ctaLabel: 'DETAILS & DEMO',
+    ctaLabel: 'Details & Demo',
     secondaryLink: {
       label: 'App-Login',
       href: 'https://hausmeister.pro.vision-it-systems.de/',
     },
-    badgeClass: 'bg-[#F0F9FF] text-[#0284C7] border border-sky-200/70',
+    badgeClass: 'bg-[#F0F9FF] text-[#0369A1] border border-sky-200/80',
     iconClass: 'text-[#0284C7]',
     buttonClass: 'text-white',
   },
@@ -53,8 +53,8 @@ const SOLUTIONS: SolutionCard[] = [
       'Schneller PDF-Export für Bauherren, Architekten und Auftraggeber',
     ],
     href: 'https://bauapp.vision-it-systems.de/',
-    ctaLabel: 'MEHR ERFAHREN',
-    badgeClass: 'bg-[#F0F9FF] text-[#0284C7] border border-sky-200/70',
+    ctaLabel: 'Mehr erfahren',
+    badgeClass: 'bg-[#F0F9FF] text-[#0369A1] border border-sky-200/80',
     iconClass: 'text-[#0284C7]',
     buttonClass: 'text-white',
   },
@@ -71,7 +71,7 @@ export function IndustrySolutionsSection() {
     >
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+          <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
             Eigene Software-Produkte
           </p>
           <h2 className="mt-3 text-[clamp(2.25rem,4.8vw,4rem)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#0F172A]">
@@ -142,10 +142,7 @@ export function IndustrySolutionsSection() {
                   <div className="mt-10 flex flex-wrap items-center gap-6">
                     <a
                       href={solution.href}
-                      className={`group inline-flex min-h-[46px] items-center gap-2.5 rounded-full px-7 py-3 text-[0.8rem] font-bold uppercase tracking-wide shadow-[0_10px_24px_-8px_rgba(37,99,235,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-6px_rgba(6,182,212,0.5)] whitespace-nowrap shrink-0 ${solution.buttonClass}`}
-                      style={{
-                        backgroundImage: 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)',
-                      }}
+                      className={`btn-enterprise-primary group inline-flex min-h-[46px] items-center gap-2.5 rounded-full px-7 py-3 text-sm font-semibold tracking-normal shadow-[0_10px_24px_-8px_rgba(29,78,216,0.45)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-6px_rgba(30,64,175,0.5)] whitespace-nowrap shrink-0 ${solution.buttonClass}`}
                     >
                       <span>{solution.ctaLabel}</span>
                       <ArrowUpRight

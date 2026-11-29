@@ -11,6 +11,7 @@ import { FaqSection } from './components/FaqSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { LegalModal, type LegalModalType } from './components/LegalModal';
+import { ChatWidgetButton } from './components/ChatWidgetButton';
 
 function getLegalModalFromLocation(): LegalModalType {
   const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
@@ -68,6 +69,7 @@ export default function App() {
       </main>
       <Footer onOpenLegal={openLegal} />
       <LegalModal activeModal={legalModal} onClose={closeLegal} />
+      <ChatWidgetButton />
     </div>
   );
 }

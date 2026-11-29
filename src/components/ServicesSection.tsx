@@ -22,7 +22,7 @@ export function ServicesSection() {
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+            <p className="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">
               Kernkompetenzen
             </p>
             <h2 className="mt-2.5 text-[clamp(2rem,4vw,3.25rem)] font-extrabold tracking-[-0.03em] text-[#0F172A]">
@@ -47,16 +47,11 @@ export function ServicesSection() {
                   key={tab.id}
                   type="button"
                   onClick={() => setFilter(tab.id)}
-                  className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-bold transition-all duration-200 whitespace-nowrap shrink-0 ${
+                  className={`min-h-[40px] rounded-full px-4 py-2 text-xs font-semibold transition-all duration-200 whitespace-nowrap shrink-0 ${
                     active
-                      ? 'text-white shadow-[0_6px_16px_-4px_rgba(37,99,235,0.4)]'
+                      ? 'btn-enterprise-primary shadow-[0_6px_16px_-4px_rgba(29,78,216,0.4)]'
                       : 'text-[#475569] hover:bg-[#F8FAFC] hover:text-[#0F172A]'
                   }`}
-                  style={
-                    active
-                      ? { backgroundImage: 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)' }
-                      : undefined
-                  }
                 >
                   {tab.label}
                 </button>
