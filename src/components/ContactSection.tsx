@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Send } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import { ContactWireframeMesh } from './ContactWireframeMesh';
 import type { LegalModalType } from './LegalModal';
 
 const CONTACT_EMAIL = 'kontakt@vision-it-systems.de';
@@ -171,14 +172,16 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
   return (
     <section
       id="kontakt"
-      className="scroll-mt-[88px] border-t border-slate-200/80 bg-[#F8FAFC] py-20 text-[#0F172A] md:py-28"
+      className="relative scroll-mt-[88px] overflow-hidden border-t border-slate-200/80 bg-[#F8FAFC] py-20 text-[#0F172A] md:py-28"
     >
+      <ContactWireframeMesh />
+
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="mx-auto grid max-w-[1400px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr]"
+        className="relative z-10 mx-auto grid max-w-[1400px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr]"
       >
         {/* Calm Corporate Left Side */}
         <div className="flex flex-col justify-center">
@@ -278,7 +281,7 @@ export function ContactSection({ onOpenLegal }: ContactSectionProps) {
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="grid gap-5 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_20px_48px_-16px_rgba(15,23,42,0.08)] sm:grid-cols-2 md:p-9"
+          className="grid gap-5 rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_20px_48px_-16px_rgba(15,23,42,0.08)] backdrop-blur-sm sm:grid-cols-2 md:p-9"
         >
           <label className="grid gap-2 text-sm font-semibold text-[#0F172A]">
             <span>Name *</span>
