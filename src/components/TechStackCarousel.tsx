@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 
 interface StackLogoItem {
   id: string;
@@ -187,9 +187,28 @@ function LogoCard({ item }: { item: StackLogoItem }) {
 }
 
 export function TechStackCarousel() {
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const [isInView, setIsInView] = useState(true);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        setIsInView(Boolean(entries[0]?.isIntersecting));
+      },
+      { rootMargin: '100px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
   return (
     <div
-      className="border-y border-slate-200/90 bg-[#F8FAFC] py-6 text-[#0F172A]"
+      ref={wrapRef}
+      className={`border-y border-slate-200/90 bg-[#F8FAFC] py-6 text-[#0F172A] ${
+        !isInView ? 'offscreen-pause' : ''
+      }`}
       aria-label="Technologie-Stack"
     >
       <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-5 md:flex-row md:items-center md:gap-8 md:px-10">

@@ -25,17 +25,25 @@ export function TiltCard({ children, className = '', maxTilt = 5 }: TiltCardProp
     cardRef.current.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
   };
 
+  const handlePointerEnter = () => {
+    if (!prefersReducedMotion && cardRef.current) {
+      cardRef.current.style.willChange = 'transform';
+    }
+  };
+
   const handlePointerLeave = () => {
     if (!cardRef.current) return;
     cardRef.current.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    cardRef.current.style.willChange = 'auto';
   };
 
   return (
     <div
       ref={cardRef}
+      onPointerEnter={handlePointerEnter}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className={`transition-transform duration-300 ease-out will-change-transform ${className}`}
+      className={`transition-transform duration-300 ease-out ${className}`}
     >
       {children}
     </div>

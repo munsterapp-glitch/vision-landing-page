@@ -61,6 +61,10 @@ export function Navbar() {
           <img
             src="/assets/aistudio/Screenshot_2026-11-13_125037-removebg-preview-removebg-preview_c2768231.png"
             alt="Vision IT Systems"
+            width={357}
+            height={185}
+            loading="eager"
+            fetchPriority="high"
             className="h-[64px] w-auto object-contain"
           />
         </a>

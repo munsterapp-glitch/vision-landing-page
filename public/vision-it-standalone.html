@@ -90,7 +90,6 @@
 
       [data-tilt-card] {
         transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s ease;
-        will-change: transform;
       }
 
       @keyframes marquee-left {
@@ -100,6 +99,7 @@
       .marquee-track {
         display: flex;
         width: max-content;
+        will-change: transform;
         animation: marquee-left 34s linear infinite;
       }
       .marquee-wrapper:hover .marquee-track {
@@ -115,54 +115,37 @@
         grid-template-rows: 1fr;
       }
 
-      @keyframes float-orb-a {
-        0%, 100% { transform: translate3d(0, 0, 0) scale(1); border-radius: 52% 48% 55% 45% / 48% 52% 48% 52%; }
-        33% { transform: translate3d(90px, 45px, 0) scale(1.12); border-radius: 62% 38% 46% 54% / 58% 42% 58% 42%; }
-        66% { transform: translate3d(35px, -55px, 0) scale(0.95); border-radius: 44% 56% 60% 40% / 42% 58% 44% 56%; }
+      .offscreen-pause, .offscreen-pause * {
+        animation-play-state: paused !important;
       }
-      @keyframes float-orb-b {
-        0%, 100% { transform: translate3d(0, 0, 0) scale(1); border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%; }
-        33% { transform: translate3d(-85px, 60px, 0) scale(1.1); border-radius: 58% 42% 56% 44% / 45% 55% 45% 55%; }
-        66% { transform: translate3d(-40px, -45px, 0) scale(0.94); border-radius: 42% 58% 48% 52% / 60% 40% 52% 48%; }
-      }
-      @keyframes float-orb-c {
-        0%, 100% { transform: translate3d(0, 0, 0) scale(1); border-radius: 55% 45% 50% 50% / 45% 55% 50% 50%; }
-        33% { transform: translate3d(-65px, -55px, 0) scale(1.14); border-radius: 45% 55% 62% 38% / 54% 46% 42% 58%; }
-        66% { transform: translate3d(70px, -25px, 0) scale(0.96); border-radius: 60% 40% 46% 54% / 44% 56% 60% 40%; }
-      }
-      .contact-orb-a { animation: float-orb-a 12s ease-in-out infinite; }
-      .contact-orb-b { animation: float-orb-b 15s ease-in-out infinite; }
-      .contact-orb-c { animation: float-orb-c 17s ease-in-out infinite; }
-      .contact-beam-1 { animation: beam-slide-x 7s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
-      .contact-beam-2 { animation: beam-slide-x 9.5s cubic-bezier(0.4, 0, 0.2, 1) 2.5s infinite; }
 
-      /* Bento Service Cards Micro-Animations */
+      /* Bento Service Cards Micro-Animations (GPU-composited transform & opacity only) */
       @keyframes bento-dash-flow { to { stroke-dashoffset: -24; } }
       @keyframes bento-node-pulse {
-        0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.35), 0 8px 20px -6px rgba(15, 23, 42, 0.35); }
-        45%, 55% { transform: scale(1.07); box-shadow: 0 0 0 8px rgba(34, 211, 238, 0), 0 0 20px rgba(34, 211, 238, 0.55); }
+        0%, 100% { transform: scale3d(1, 1, 1); opacity: 0.9; }
+        45%, 55% { transform: scale3d(1.07, 1.07, 1); opacity: 1; }
       }
       @keyframes bento-row-shimmer {
-        0%, 100% { background-color: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.14); }
-        45%, 55% { background-color: rgba(52, 211, 153, 0.2); border-color: rgba(52, 211, 153, 0.5); }
+        0%, 100% { transform: scale3d(1, 1, 1); opacity: 0.72; }
+        45%, 55% { transform: scale3d(1.015, 1.015, 1); opacity: 1; }
       }
       @keyframes bento-scan-sweep {
-        0% { transform: translateY(-10px); opacity: 0; }
+        0% { transform: translate3d(0, -10px, 0); opacity: 0; }
         15%, 85% { opacity: 1; }
-        50% { transform: translateY(72px); }
-        100% { transform: translateY(-10px); opacity: 0; }
+        50% { transform: translate3d(0, 72px, 0); }
+        100% { transform: translate3d(0, -10px, 0); opacity: 0; }
       }
       @keyframes bento-eq-wave {
         0%, 100% { transform: scaleY(0.32); opacity: 0.65; }
         50% { transform: scaleY(1); opacity: 1; }
       }
       @keyframes bento-typing-bounce {
-        0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
-        30% { transform: translateY(-3px); opacity: 1; }
+        0%, 60%, 100% { transform: translate3d(0, 0, 0); opacity: 0.45; }
+        30% { transform: translate3d(0, -3px, 0); opacity: 1; }
       }
       @keyframes bento-rag-glow {
-        0%, 100% { opacity: 0.55; transform: scale(0.96); box-shadow: 0 0 0 rgba(56, 189, 248, 0); }
-        50% { opacity: 1; transform: scale(1.06); box-shadow: 0 0 14px rgba(56, 189, 248, 0.6); }
+        0%, 100% { opacity: 0.62; transform: scale3d(0.96, 0.96, 1); }
+        50% { opacity: 1; transform: scale3d(1.05, 1.05, 1); }
       }
       @keyframes bento-chart-draw {
         0% { stroke-dashoffset: 320; opacity: 0.35; }
@@ -176,9 +159,9 @@
       .service-card:hover .bento-n8n-pulse { animation-duration: 1.8s; }
       .bento-row-refresh { animation: bento-row-shimmer 3.2s ease-in-out infinite; }
       .service-card:hover .bento-row-refresh { animation-duration: 1.8s; }
-      .bento-laser-line { animation: bento-scan-sweep 3.4s ease-in-out infinite; will-change: transform, opacity; }
+      .bento-laser-line { animation: bento-scan-sweep 3.4s ease-in-out infinite; }
       .service-card:hover .bento-laser-line { animation-duration: 2s; box-shadow: 0 0 14px 2px rgba(34, 211, 238, 0.95); }
-      .bento-eq-bar { transform-origin: center; animation: bento-eq-wave 1.2s ease-in-out infinite; will-change: transform, opacity; }
+      .bento-eq-bar { transform-origin: center; animation: bento-eq-wave 1.2s ease-in-out infinite; }
       .service-card:hover .bento-eq-bar { filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.65)); }
       .bento-typing-dot { animation: bento-typing-bounce 1.3s ease-in-out infinite; }
       .bento-rag-node { animation: bento-rag-glow 3.4s ease-in-out infinite; }
@@ -190,15 +173,14 @@
       @keyframes process-drift-b { 0%, 100% { transform: translate3d(0, 0, 0) scale(1); } 50% { transform: translate3d(-120px, -45px, 0) scale(1.12); } }
       @keyframes process-drift-c { 0%, 100% { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.65; } 50% { transform: translate3d(70px, -35px, 0) scale(1.15); opacity: 1; } }
       @keyframes process-sweep-x { 0% { transform: translate3d(-110%, 0, 0); opacity: 0; } 20%, 80% { opacity: 0.85; } 100% { transform: translate3d(340%, 0, 0); opacity: 0; } }
-      .process-aurora-a { animation: process-drift-a 14s ease-in-out infinite; will-change: transform; }
-      .process-aurora-b { animation: process-drift-b 16s ease-in-out infinite; will-change: transform; }
-      .process-aurora-c { animation: process-drift-c 11s ease-in-out infinite; will-change: transform, opacity; }
-      .process-sweep-beam { animation: process-sweep-x 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; will-change: transform, opacity; }
+      .process-aurora-a { animation: process-drift-a 14s ease-in-out infinite; }
+      .process-aurora-b { animation: process-drift-b 16s ease-in-out infinite; }
+      .process-aurora-c { animation: process-drift-c 11s ease-in-out infinite; }
+      .process-sweep-beam { animation: process-sweep-x 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
       @media (prefers-reduced-motion: reduce) {
         .marquee-track { animation: none; flex-wrap: wrap; width: 100%; }
         [data-tilt-card] { transform: none !important; transition: none; }
-        .contact-orb-a, .contact-orb-b, .contact-orb-c, .contact-beam-1, .contact-beam-2,
         .process-aurora-a, .process-aurora-b, .process-aurora-c, .process-sweep-beam,
         .bento-dash-flow, .bento-n8n-pulse, .bento-row-refresh, .bento-laser-line,
         .bento-eq-bar, .bento-typing-dot, .bento-rag-node, .bento-chart-line { animation: none; }
@@ -217,6 +199,10 @@
           <img
             src="/assets/aistudio/Screenshot_2026-11-13_125037-removebg-preview-removebg-preview_c2768231.png"
             alt="Vision IT Systems"
+            width="357"
+            height="185"
+            loading="eager"
+            fetchpriority="high"
             class="h-[64px] w-auto object-contain"
           />
         </a>
@@ -422,27 +408,27 @@
               </svg>
 
               <div class="relative z-10 grid gap-4 sm:grid-cols-2 lg:-mt-28 lg:grid-cols-5">
-                <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-5 shadow-xs backdrop-blur-md">
+                <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
                   <span class="inline-block rounded-md bg-[#F0F9FF] px-2.5 py-1 text-xs font-bold text-[#0284C7]">Mobile &amp; Web</span>
                   <p class="mt-3 text-base font-bold text-[#0F172A]">Flutter</p>
                   <p class="mt-0.5 text-xs text-[#475569]">Cross-Platform UI</p>
                 </div>
-                <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-5 shadow-xs backdrop-blur-md">
+                <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
                   <span class="inline-block rounded-md bg-[#EFF6FF] px-2.5 py-1 text-xs font-bold text-[#2563EB]">PostgreSQL</span>
                   <p class="mt-3 text-base font-bold text-[#0F172A]">Supabase</p>
                   <p class="mt-0.5 text-xs text-[#475569]">Auth &amp; Daten</p>
                 </div>
-                <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-5 shadow-xs backdrop-blur-md">
+                <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
                   <span class="inline-block rounded-md bg-[#ECFEFF] px-2.5 py-1 text-xs font-bold text-[#0891B2]">Orchestrierung</span>
                   <p class="mt-3 text-base font-bold text-[#0F172A]">n8n Engine</p>
                   <p class="mt-0.5 text-xs text-[#475569]">Workflows &amp; APIs</p>
                 </div>
-                <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-5 shadow-xs backdrop-blur-md">
+                <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
                   <span class="inline-block rounded-md bg-[#F8FAFC] px-2.5 py-1 text-xs font-bold text-[#0F172A]">Echtzeit</span>
                   <p class="mt-3 text-base font-bold text-[#0F172A]">PocketBase</p>
                   <p class="mt-0.5 text-xs text-[#475569]">Sync &amp; Backend</p>
                 </div>
-                <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-5 shadow-xs backdrop-blur-md">
+                <div data-tilt-card class="rounded-xl border border-slate-200/90 bg-white p-5 shadow-xs">
                   <span class="inline-block rounded-md bg-[#F0F9FF] px-2.5 py-1 text-xs font-bold text-[#0284C7]">Automatisierung</span>
                   <p class="mt-3 text-base font-bold text-[#0F172A]">KI-Bots</p>
                   <p class="mt-0.5 text-xs text-[#475569]">Ollama &amp; Voice AI</p>
@@ -509,18 +495,18 @@
                         <animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M 44 38 L 256 38 C 234 74, 66 74, 44 38 Z" />
                       </circle>
                     </svg>
-                    <div class="relative z-10 flex flex-col items-center gap-1 rounded-xl border border-white/25 bg-white/10 px-3 py-2 backdrop-blur-md transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/60 group-hover:bg-white/20">
+                    <div class="relative z-10 flex flex-col items-center gap-1 rounded-xl border border-white/25 bg-slate-900/55 px-3 py-2 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/60 group-hover:bg-slate-900/70">
                       <span class="h-1.5 w-1.5 rounded-full bg-sky-300"></span>
                       <span class="text-[11px] font-bold tracking-wide text-white">CRM</span>
                     </div>
-                    <div class="bento-n8n-pulse relative z-10 flex items-center gap-1.5 rounded-xl border border-cyan-300/55 bg-white/20 px-3.5 py-2.5 backdrop-blur-md transition-all duration-300 group-hover:border-cyan-200 group-hover:bg-white/30">
+                    <div class="bento-n8n-pulse relative z-10 flex items-center gap-1.5 rounded-xl border border-cyan-300/55 bg-slate-900/70 px-3.5 py-2.5 transition-all duration-300 group-hover:border-cyan-200 group-hover:bg-slate-900/85">
                       <svg class="h-3.5 w-3.5 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <circle cx="6" cy="6" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="12" cy="18" r="2.5" />
                         <path d="M8.2 7.5 11 15.8M15.8 7.5 13 15.8M8.5 6h7" stroke-linecap="round" />
                       </svg>
                       <span class="text-xs font-extrabold tracking-tight text-white">n8n</span>
                     </div>
-                    <div class="relative z-10 flex flex-col items-center gap-1 rounded-xl border border-white/25 bg-white/10 px-3 py-2 backdrop-blur-md transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/60 group-hover:bg-white/20">
+                    <div class="relative z-10 flex flex-col items-center gap-1 rounded-xl border border-white/25 bg-slate-900/55 px-3 py-2 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/60 group-hover:bg-slate-900/70">
                       <span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>
                       <span class="text-[11px] font-bold tracking-wide text-white">ERP</span>
                     </div>
@@ -547,7 +533,7 @@
 
                 <div aria-hidden="true" class="relative flex flex-1 items-center justify-center py-1">
                   <div class="relative w-full max-w-[285px]">
-                    <div class="w-[84%] rounded-xl border border-white/25 bg-slate-950/30 p-2.5 backdrop-blur-md shadow-[0_12px_28px_-10px_rgba(15,23,42,0.45)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white/45 group-hover:bg-slate-950/40">
+                    <div class="w-[84%] rounded-xl border border-white/25 bg-slate-950/55 p-2.5 shadow-[0_12px_28px_-10px_rgba(15,23,42,0.45)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white/45 group-hover:bg-slate-950/65">
                       <div class="flex items-center justify-between border-b border-white/15 pb-1.5">
                         <div class="flex items-center gap-1">
                           <span class="h-1.5 w-1.5 rounded-full bg-white/45"></span>
@@ -570,7 +556,7 @@
                           </div>
                           <span class="h-1.5 w-4 rounded-full bg-cyan-300/70"></span>
                         </div>
-                        <div class="bento-row-refresh flex items-center justify-between rounded-md border px-2 py-1">
+                        <div class="bento-row-refresh flex items-center justify-between rounded-md border border-emerald-300/45 bg-emerald-400/18 px-2 py-1">
                           <div class="flex items-center gap-1.5">
                             <span class="h-1.5 w-10 rounded-full bg-white/85"></span>
                             <span class="h-1.5 w-5 rounded-full bg-emerald-200/75"></span>
@@ -586,7 +572,7 @@
                         </div>
                       </div>
                     </div>
-                    <div class="absolute -bottom-1.5 right-0 w-[76px] rounded-xl border border-white/35 bg-slate-900/75 p-2 backdrop-blur-lg shadow-[0_14px_26px_-8px_rgba(15,23,42,0.65)] transition-all duration-300 group-hover:-translate-y-2 group-hover:translate-x-0.5 group-hover:border-cyan-200/65">
+                    <div class="absolute -bottom-1.5 right-0 w-[76px] rounded-xl border border-white/35 bg-slate-900/90 p-2 shadow-[0_14px_26px_-8px_rgba(15,23,42,0.65)] transition-all duration-300 group-hover:-translate-y-2 group-hover:translate-x-0.5 group-hover:border-cyan-200/65">
                       <div class="mx-auto mb-1.5 h-1 w-6 rounded-full bg-white/30"></div>
                       <div class="space-y-1.5">
                         <div class="rounded-md bg-gradient-to-r from-cyan-400/35 to-blue-500/35 p-1.5">
@@ -621,7 +607,7 @@
                 <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-20 transition-opacity duration-300 group-hover:opacity-35" style="background-image: radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px); background-size: 18px 18px;"></div>
 
                 <div aria-hidden="true" class="relative flex flex-1 flex-col items-center justify-center gap-3 py-1">
-                  <div class="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/15 px-3.5 py-1.5 backdrop-blur-md shadow-[0_10px_24px_-8px_rgba(15,23,42,0.3)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white/55 group-hover:bg-white/25">
+                  <div class="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-sky-950/45 px-3.5 py-1.5 shadow-[0_10px_24px_-8px_rgba(15,23,42,0.3)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white/55 group-hover:bg-sky-950/60">
                     <span class="grid h-5 w-5 place-items-center rounded-full bg-white/20 text-white">
                       <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                         <rect x="9" y="2" width="6" height="11" rx="3" />
@@ -666,14 +652,14 @@
                 <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-20 transition-opacity duration-300 group-hover:opacity-35" style="background-image: radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px); background-size: 18px 18px;"></div>
 
                 <div aria-hidden="true" class="relative flex flex-1 items-center justify-between gap-4 py-1">
-                  <span class="absolute right-0 top-0 inline-flex items-center gap-1.5 rounded-full border border-cyan-200/35 bg-white/15 px-2.5 py-1 text-[10px] font-bold tracking-wide text-cyan-100 backdrop-blur-md transition-colors duration-300 group-hover:border-cyan-200/60 group-hover:bg-white/20">
+                  <span class="absolute right-0 top-0 inline-flex items-center gap-1.5 rounded-full border border-cyan-200/35 bg-slate-900/65 px-2.5 py-1 text-[10px] font-bold tracking-wide text-cyan-100 transition-colors duration-300 group-hover:border-cyan-200/60 group-hover:bg-slate-900/80">
                     <svg class="h-3 w-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                       <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round" />
                     </svg>
                     DSGVO / EU-Server
                   </span>
                   <div class="relative mt-3 flex w-full max-w-[390px] items-center justify-between gap-3">
-                    <div class="relative h-[86px] w-[108px] shrink-0 overflow-hidden rounded-xl border border-white/25 bg-white/15 p-3 backdrop-blur-md transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/50">
+                    <div class="relative h-[86px] w-[108px] shrink-0 overflow-hidden rounded-xl border border-white/25 bg-slate-900/55 p-3 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/50">
                       <div class="flex items-center gap-1.5">
                         <span class="h-2.5 w-2.5 rounded-sm bg-cyan-300/80"></span>
                         <span class="h-1.5 w-11 rounded-full bg-white/80"></span>
@@ -692,13 +678,13 @@
                       <path d="M 2 38 C 34 38, 42 62, 86 62" stroke="rgba(125,211,252,0.45)" stroke-width="1.4" class="bento-dash-flow" />
                     </svg>
                     <div class="flex shrink-0 flex-col gap-2">
-                      <div class="bento-rag-node flex items-center gap-1.5 rounded-lg border border-cyan-200/35 bg-white/15 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md" style="animation-delay: 0.2s;">
+                      <div class="bento-rag-node flex items-center gap-1.5 rounded-lg border border-cyan-200/35 bg-slate-900/55 px-2.5 py-1 text-[10px] font-bold text-white" style="animation-delay: 0.2s;">
                         <span class="h-1.5 w-1.5 rounded-full bg-cyan-300"></span>Chunks
                       </div>
-                      <div class="bento-rag-node flex items-center gap-1.5 rounded-lg border border-sky-200/45 bg-white/20 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md" style="animation-delay: 1s;">
+                      <div class="bento-rag-node flex items-center gap-1.5 rounded-lg border border-sky-200/45 bg-slate-900/65 px-2.5 py-1 text-[10px] font-bold text-white" style="animation-delay: 1s;">
                         <span class="h-1.5 w-1.5 rounded-full bg-sky-300"></span>Vektoren
                       </div>
-                      <div class="bento-rag-node flex items-center gap-1.5 rounded-lg border border-cyan-200/35 bg-white/15 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md" style="animation-delay: 1.8s;">
+                      <div class="bento-rag-node flex items-center gap-1.5 rounded-lg border border-cyan-200/35 bg-slate-900/55 px-2.5 py-1 text-[10px] font-bold text-white" style="animation-delay: 1.8s;">
                         <span class="h-1.5 w-1.5 rounded-full bg-emerald-300"></span>Ollama RAG
                       </div>
                     </div>
@@ -724,7 +710,7 @@
                 <div aria-hidden="true" class="pointer-events-none absolute inset-0 opacity-20 transition-opacity duration-300 group-hover:opacity-35" style="background-image: radial-gradient(rgba(255,255,255,0.45) 1px, transparent 1px); background-size: 18px 18px;"></div>
 
                 <div aria-hidden="true" class="relative flex flex-1 flex-col justify-center py-1">
-                  <div class="w-full max-w-[400px] rounded-xl border border-white/25 bg-slate-950/30 p-3 backdrop-blur-md shadow-[0_12px_28px_-10px_rgba(15,23,42,0.4)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-white/45 group-hover:bg-slate-950/40">
+                  <div class="w-full max-w-[400px] rounded-xl border border-white/25 bg-slate-950/55 p-3 shadow-[0_12px_28px_-10px_rgba(15,23,42,0.4)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-white/45 group-hover:bg-slate-950/65">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-sky-100/85">System-Monitor · EU-West</span>
                       <span class="inline-flex items-center gap-1.5 rounded-full border border-cyan-300/45 bg-cyan-400/20 px-2.5 py-0.5 text-[10px] font-bold text-white transition-all duration-300 group-hover:border-cyan-200/80 group-hover:bg-cyan-400/30">
@@ -989,9 +975,9 @@
       <section id="prozess" class="gsap-reveal relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 bg-[#F8FAFC] py-20 md:py-28 font-display">
         <div id="prozess-bg-wrap" aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden">
           <div class="absolute inset-0 opacity-65" style="background-image: linear-gradient(to right, rgba(2, 132, 199, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(2, 132, 199, 0.055) 1px, transparent 1px); background-size: 64px 64px; mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 55%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, #000 55%, transparent 100%);"></div>
-          <div class="process-aurora-a absolute -left-32 -top-24 h-[460px] w-[540px] rounded-full blur-[90px]" style="background: radial-gradient(circle at 40% 40%, rgba(2, 132, 199, 0.16), rgba(6, 182, 212, 0.09) 55%, transparent 75%);"></div>
-          <div class="process-aurora-b absolute -bottom-32 -right-24 h-[480px] w-[580px] rounded-full blur-[95px]" style="background: radial-gradient(circle at 60% 60%, rgba(29, 78, 216, 0.14), rgba(56, 189, 248, 0.1) 55%, transparent 75%);"></div>
-          <div class="process-aurora-c absolute left-1/3 top-1/4 h-[340px] w-[420px] rounded-full blur-[85px]" style="background: radial-gradient(circle, rgba(6, 182, 212, 0.12), rgba(129, 140, 248, 0.06) 60%, transparent 78%);"></div>
+          <div class="process-aurora-a absolute -left-32 -top-24 h-[520px] w-[600px] rounded-full" style="background: radial-gradient(circle at 45% 45%, rgba(2, 132, 199, 0.14) 0%, rgba(6, 182, 212, 0.07) 40%, rgba(248, 250, 252, 0) 72%);"></div>
+          <div class="process-aurora-b absolute -bottom-32 -right-24 h-[540px] w-[640px] rounded-full" style="background: radial-gradient(circle at 55% 55%, rgba(29, 78, 216, 0.12) 0%, rgba(56, 189, 248, 0.08) 42%, rgba(248, 250, 252, 0) 72%);"></div>
+          <div class="process-aurora-c absolute left-1/3 top-1/4 h-[400px] w-[480px] rounded-full" style="background: radial-gradient(circle, rgba(6, 182, 212, 0.10) 0%, rgba(129, 140, 248, 0.05) 45%, rgba(248, 250, 252, 0) 74%);"></div>
           <canvas id="prozess-bg-canvas" class="absolute inset-0 h-full w-full"></canvas>
           <div class="process-sweep-beam absolute inset-y-0 left-0 w-[38%] opacity-60" style="background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.07) 45%, rgba(2, 132, 199, 0.09) 50%, rgba(56, 189, 248, 0.05) 55%, transparent 100%);"></div>
           <div class="absolute inset-x-0 top-0 h-20" style="background: linear-gradient(to bottom, #F8FAFC 0%, rgba(248, 250, 252, 0) 100%);"></div>
@@ -1004,7 +990,7 @@
             Unser <span style="background-image: linear-gradient(135deg, #0284C7 0%, #1D4ED8 100%); -webkit-background-clip: text; background-clip: text; color: transparent;">Prozess</span>
           </h2>
           <ol class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md hover:border-[#0284C7]/50 hover:bg-white">
+            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] hover:border-[#0284C7]/50 hover:bg-white">
               <div class="relative pl-4">
                 <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #0284C7 0%, #1D4ED8 100%);"></span>
                 <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Schritt 1</p>
@@ -1012,7 +998,7 @@
               </div>
               <p class="mt-4 text-base leading-relaxed text-[#475569]">Wir erfassen Abläufe, Systeme und Datenlage und priorisieren, was sich zuerst rechnet.</p>
             </li>
-            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md hover:border-[#0284C7]/50 hover:bg-white">
+            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] hover:border-[#0284C7]/50 hover:bg-white">
               <div class="relative pl-4">
                 <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #0284C7 0%, #1D4ED8 100%);"></span>
                 <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Schritt 2</p>
@@ -1020,7 +1006,7 @@
               </div>
               <p class="mt-4 text-base leading-relaxed text-[#475569]">Wir entwerfen die Zielarchitektur und liefern in kurzen Iterationen testbare Ergebnisse.</p>
             </li>
-            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md hover:border-[#0284C7]/50 hover:bg-white">
+            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] hover:border-[#0284C7]/50 hover:bg-white">
               <div class="relative pl-4">
                 <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #0284C7 0%, #1D4ED8 100%);"></span>
                 <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Schritt 3</p>
@@ -1028,7 +1014,7 @@
               </div>
               <p class="mt-4 text-base leading-relaxed text-[#475569]">Rollout auf Ihrer EU-Infrastruktur, inklusive Schulung, Dokumentation und Übergabe.</p>
             </li>
-            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md hover:border-[#0284C7]/50 hover:bg-white">
+            <li data-tilt-card class="rounded-xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] hover:border-[#0284C7]/50 hover:bg-white">
               <div class="relative pl-4">
                 <span aria-hidden="true" class="absolute inset-y-0 left-0 w-[3px] rounded-full" style="background-image: linear-gradient(180deg, #0284C7 0%, #1D4ED8 100%);"></span>
                 <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Schritt 4</p>
@@ -1113,20 +1099,23 @@
         </div>
       </section>
 
-      <!-- KONTAKT -->
-      <section id="kontakt" class="gsap-reveal relative scroll-mt-[88px] overflow-hidden border-t border-slate-200/80 bg-[#F8FAFC] py-20 text-[#0F172A] md:py-28">
-        <div
-          id="kontakt-wireframe-wrap"
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] overflow-hidden"
-          style="mask-image: radial-gradient(ellipse 92% 84% at 50% 64%, #000 35%, rgba(0, 0, 0, 0.5) 68%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 92% 84% at 50% 64%, #000 35%, rgba(0, 0, 0, 0.5) 68%, transparent 100%);"
-        >
-          <canvas id="kontakt-wireframe-canvas" class="h-full w-full"></canvas>
-          <div class="absolute inset-x-0 top-0 h-24" style="background: linear-gradient(to bottom, #F8FAFC 0%, rgba(248, 250, 252, 0) 100%);"></div>
-          <div class="absolute inset-x-0 bottom-0 h-16" style="background: linear-gradient(to top, #F8FAFC 0%, rgba(248, 250, 252, 0) 100%);"></div>
-        </div>
+    </main>
 
-        <div class="relative z-10 mx-auto grid max-w-[1400px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr]">
+    <!-- UNIFIED KONTAKT + FOOTER WITH CONTINUOUS 3D WIREFRAME GRID -->
+    <div id="kontakt-footer-zone" class="relative overflow-hidden border-t border-slate-200/80 bg-[#F8FAFC]">
+      <div
+        id="kontakt-wireframe-wrap"
+        aria-hidden="true"
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-[68%] overflow-hidden"
+        style="mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.92) 22%, #000 52%, rgba(0, 0, 0, 0.65) 86%, rgba(0, 0, 0, 0.35) 100%); -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.92) 22%, #000 52%, rgba(0, 0, 0, 0.65) 86%, rgba(0, 0, 0, 0.35) 100%);"
+      >
+        <canvas id="kontakt-wireframe-canvas" class="h-full w-full"></canvas>
+        <div class="absolute inset-x-0 top-0 h-24" style="background: linear-gradient(to bottom, #F8FAFC 0%, rgba(248, 250, 252, 0) 100%);"></div>
+      </div>
+
+      <!-- KONTAKT -->
+      <section id="kontakt" class="gsap-reveal relative z-10 scroll-mt-[88px] py-20 text-[#0F172A] md:py-24">
+        <div class="mx-auto grid max-w-[1400px] items-center gap-12 px-5 md:px-10 lg:grid-cols-[0.9fr_1.1fr]">
           <div class="flex flex-col justify-center">
             <p class="text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0369A1]">Erstgespräch</p>
             <h2 class="mt-3 text-[clamp(2.35rem,5vw,4.1rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#0F172A] font-display">
@@ -1173,7 +1162,7 @@
           <form
             id="contact-form"
             novalidate
-            class="grid gap-5 rounded-2xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_20px_48px_-16px_rgba(15,23,42,0.08)] backdrop-blur-sm sm:grid-cols-2 md:p-9"
+            class="grid gap-5 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_20px_48px_-16px_rgba(15,23,42,0.08)] sm:grid-cols-2 md:p-9"
           >
             <label class="grid gap-2 text-sm font-semibold text-[#0F172A]">
               <span>Name *</span>
@@ -1222,15 +1211,18 @@
           </form>
         </div>
       </section>
-    </main>
 
-    <!-- FOOTER (LIGHT MODE) -->
-    <footer class="border-t border-slate-200 bg-[#F8FAFC] text-[#0F172A]">
-      <div class="mx-auto grid max-w-[1400px] gap-12 px-5 py-16 md:grid-cols-3 md:px-10">
+      <!-- FOOTER (LIGHT MODE) -->
+      <footer class="relative z-10 text-[#0F172A]">
+        <div class="mx-auto grid max-w-[1400px] gap-12 px-5 pb-14 pt-10 md:grid-cols-3 md:px-10 md:pt-14">
         <div class="flex flex-col items-start">
           <img
             src="/assets/aistudio/Screenshot_2026-11-13_125037-removebg-preview-removebg-preview_c2768231.png"
             alt="Vision IT Systems"
+            width="357"
+            height="185"
+            loading="lazy"
+            decoding="async"
             class="h-[84px] w-auto object-contain"
           />
           <p class="mt-4 max-w-[22rem] text-sm leading-relaxed text-[#475569]">
@@ -1268,12 +1260,13 @@
           </a>
         </div>
       </div>
-      <div class="border-t border-slate-200">
+      <div class="border-t border-slate-200/70">
         <p class="mx-auto max-w-[1400px] px-5 py-6 text-xs text-[#475569] md:px-10">
           © <span id="year-now"></span> Vision IT Systems. Alle Rechte vorbehalten.
         </p>
       </div>
     </footer>
+    </div>
 
     <!-- LEGAL MODAL -->
     <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 p-4 backdrop-blur-sm" role="dialog" aria-modal="true">
@@ -1324,7 +1317,7 @@
         const heroStage = document.getElementById('hero-stage');
         if (window.THREE && canvas) {
           const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
           renderer.setClearColor(0x000000, 0);
 
           const scene = new THREE.Scene();
@@ -1437,8 +1430,13 @@
           heroStage.addEventListener('pointerleave', () => { mx = 0; my = 0; });
 
           const clock = new THREE.Clock();
+          let heroRaf = 0;
+          let heroVisible = true;
           const animate3D = () => {
-            requestAnimationFrame(animate3D);
+            if (!heroVisible || document.hidden) {
+              heroRaf = 0;
+              return;
+            }
             const t = clock.getElapsedTime();
             cx += (mx - cx) * 0.06;
             cy += (my - cy) * 0.06;
@@ -1448,12 +1446,39 @@
             innerPrism.rotation.y = -t * 0.35;
             camera.lookAt(0.35, 0, 0);
             renderer.render(scene, camera);
+            heroRaf = requestAnimationFrame(animate3D);
           };
-          animate3D();
+          const startHeroLoop = () => {
+            if (!heroRaf && heroVisible && !document.hidden) {
+              clock.getDelta();
+              heroRaf = requestAnimationFrame(animate3D);
+            }
+          };
+          const stopHeroLoop = () => {
+            if (heroRaf) {
+              cancelAnimationFrame(heroRaf);
+              heroRaf = 0;
+            }
+          };
+          if ('IntersectionObserver' in window) {
+            new IntersectionObserver((entries) => {
+              heroVisible = Boolean(entries[0]?.isIntersecting);
+              if (heroVisible) startHeroLoop();
+              else stopHeroLoop();
+            }, { rootMargin: '100px 0px' }).observe(heroStage);
+          }
+          document.addEventListener('visibilitychange', () => {
+            if (document.hidden) stopHeroLoop();
+            else startHeroLoop();
+          });
+          startHeroLoop();
         }
 
         // 2. 3D TILT CARDS
         document.querySelectorAll('[data-tilt-card]').forEach((card) => {
+          card.addEventListener('pointerenter', () => {
+            card.style.willChange = 'transform';
+          }, { passive: true });
           card.addEventListener('pointermove', (e) => {
             const r = card.getBoundingClientRect();
             const px = (e.clientX - r.left) / r.width - 0.5;
@@ -1461,6 +1486,7 @@
             card.style.transform = `perspective(1000px) rotateX(${(-py * 8).toFixed(2)}deg) rotateY(${(px * 8).toFixed(2)}deg) translateY(-4px)`;
           });
           card.addEventListener('pointerleave', () => {
+            card.style.willChange = 'auto';
             card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
           });
         });
@@ -1602,7 +1628,7 @@
             const resizeProcessCanvas = () => {
               pw = Math.max(pWrap.clientWidth, 1);
               ph = Math.max(pWrap.clientHeight, 1);
-              const dpr = Math.min(window.devicePixelRatio || 1, 2);
+              const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
               pCanvas.width = Math.floor(pw * dpr);
               pCanvas.height = Math.floor(ph * dpr);
               pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1791,9 +1817,10 @@
           }
         }
 
-        // Contact Section Subtle 3D Curved Wireframe Grid
+        // Contact + Footer Unified Interactive 3D Curved Wireframe Grid
         const kWrap = document.getElementById('kontakt-wireframe-wrap');
         const kCanvas = document.getElementById('kontakt-wireframe-canvas');
+        const kZone = document.getElementById('kontakt-footer-zone');
         if (kWrap && kCanvas) {
           const kCtx = kCanvas.getContext('2d');
           if (kCtx) {
@@ -1803,34 +1830,81 @@
             const resizeWireframe = () => {
               kw = Math.max(kWrap.clientWidth, 1);
               kh = Math.max(kWrap.clientHeight, 1);
-              const dpr = Math.min(window.devicePixelRatio || 1, 2);
+              const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
               kCanvas.width = Math.floor(kw * dpr);
               kCanvas.height = Math.floor(kh * dpr);
               kCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
             };
             resizeWireframe();
 
-            const cols = 38, rows = 18;
+            const kTarget = { x: kw * 0.5, y: kh * 0.42, active: false };
+            const kSpring = { x: kw * 0.5, y: kh * 0.42, vx: 0, vy: 0, strength: 0, vStrength: 0 };
+            if (kZone) {
+              kZone.addEventListener('pointermove', (e) => {
+                const r = kWrap.getBoundingClientRect();
+                kTarget.x = e.clientX - r.left;
+                kTarget.y = e.clientY - r.top;
+                kTarget.active = true;
+              }, { passive: true });
+              kZone.addEventListener('pointerleave', () => { kTarget.active = false; }, { passive: true });
+            }
+
+            const cols = 40, rows = 22;
             const projectPt = (ix, iz, t) => {
               const u = (ix / cols) * 2 - 1;
               const v = iz / rows;
-              const worldX = u * 2.55;
-              const worldZ = 1.15 + (1 - v) * 3.1;
-              const saddleDip = u * u * 0.24 - 0.14;
-              const waveA = Math.sin(u * 2.6 + t * 0.35 + v * 2.2) * 0.11;
-              const waveB = Math.cos(v * 3.4 - t * 0.25 + u * 1.4) * 0.065;
-              const horizonBend = -Math.pow(1 - v, 1.6) * 0.22;
-              const worldY = 0.72 + saddleDip + waveA + waveB + horizonBend;
+              const worldX = u * 2.65;
+              const worldZ = 1.15 + (1 - v) * 3.15;
+              const saddleDip = u * u * 0.22 - 0.12;
+              const waveA = Math.sin(u * 2.4 + t * 0.24 + v * 2.0) * 0.085;
+              const waveB = Math.cos(v * 3.1 - t * 0.18 + u * 1.3) * 0.05;
+              const horizonBend = -Math.pow(1 - v, 1.55) * 0.2;
+              const worldY = 0.62 + saddleDip + waveA + waveB + horizonBend;
               const scale = 1.55 / worldZ;
-              return {
-                x: kw * 0.5 + worldX * scale * Math.max(kw * 0.42, 340),
-                y: kh * 0.22 + worldY * scale * Math.max(kh * 0.68, 280),
-              };
+              let sx = kw * 0.5 + worldX * scale * Math.max(kw * 0.43, 360);
+              let sy = kh * 0.18 + worldY * scale * Math.max(kh * 0.72, 340);
+
+              if (kSpring.strength > 0.002) {
+                const dx = sx - kSpring.x;
+                const dy = sy - kSpring.y;
+                const distSq = dx * dx + dy * dy;
+                const sigma = Math.min(Math.max(kw * 0.14, 130), 225);
+                const falloff = Math.exp(-distSq / (2 * sigma * sigma)) * kSpring.strength;
+                const dist = Math.sqrt(distSq) || 1;
+                sy += falloff * 44 * (0.48 + 0.52 * v);
+                sx -= (dx / dist) * falloff * 15 * (1 - falloff * 0.35);
+              }
+              return { x: sx, y: sy };
+            };
+
+            const getRowOpacity = (v) => {
+              if (v <= 0.38) {
+                const t = v / 0.38;
+                return 0.145 * Math.pow(Math.sin((t * Math.PI) / 2), 1.35);
+              }
+              const t = (v - 0.38) / 0.62;
+              return 0.145 * (1 - t) + 0.036 * t;
             };
 
             let kTime = 0, kLast = performance.now(), kRaf = 0, kVis = true;
             const drawWireframe = (dt) => {
               kTime += dt;
+              const stepDt = Math.min(dt, 0.033);
+              if (stepDt > 0) {
+                const posK = 120, posDamp = 15;
+                const ax = (kTarget.x - kSpring.x) * posK - kSpring.vx * posDamp;
+                const ay = (kTarget.y - kSpring.y) * posK - kSpring.vy * posDamp;
+                kSpring.vx += ax * stepDt;
+                kSpring.vy += ay * stepDt;
+                kSpring.x += kSpring.vx * stepDt;
+                kSpring.y += kSpring.vy * stepDt;
+
+                const tStr = kTarget.active ? 1 : 0;
+                const aStr = (tStr - kSpring.strength) * 85 - kSpring.vStrength * 13;
+                kSpring.vStrength += aStr * stepDt;
+                kSpring.strength = Math.max(0, Math.min(1.15, kSpring.strength + kSpring.vStrength * stepDt));
+              }
+
               kCtx.clearRect(0, 0, kw, kh);
               const grid = [];
               for (let r = 0; r <= rows; r++) {
@@ -1842,7 +1916,8 @@
 
               for (let r = 0; r <= rows; r++) {
                 const v = r / rows;
-                const alpha = 0.06 + Math.sin(v * Math.PI) * 0.09;
+                const alpha = getRowOpacity(v);
+                if (alpha < 0.005) continue;
                 kCtx.beginPath();
                 for (let c = 0; c <= cols; c++) {
                   const p = grid[r][c];
@@ -1856,9 +1931,9 @@
                 kCtx.lineTo(last.x, last.y);
                 const g = kCtx.createLinearGradient(0, 0, kw, 0);
                 g.addColorStop(0, 'rgba(2, 132, 199, 0)');
-                g.addColorStop(0.18, 'rgba(2, 132, 199, ' + alpha.toFixed(3) + ')');
-                g.addColorStop(0.5, 'rgba(2, 132, 199, ' + (alpha * 1.05).toFixed(3) + ')');
-                g.addColorStop(0.82, 'rgba(2, 132, 199, ' + alpha.toFixed(3) + ')');
+                g.addColorStop(0.14, 'rgba(2, 132, 199, ' + alpha.toFixed(3) + ')');
+                g.addColorStop(0.5, 'rgba(2, 132, 199, ' + Math.min(0.15, alpha * 1.03).toFixed(3) + ')');
+                g.addColorStop(0.86, 'rgba(2, 132, 199, ' + alpha.toFixed(3) + ')');
                 g.addColorStop(1, 'rgba(2, 132, 199, 0)');
                 kCtx.strokeStyle = g;
                 kCtx.stroke();
@@ -1866,8 +1941,8 @@
 
               for (let c = 0; c <= cols; c++) {
                 const uNorm = Math.abs((c / cols) * 2 - 1);
-                const alpha = Math.max(0, 1 - Math.pow(uNorm, 1.8)) * 0.135;
-                if (alpha < 0.01) continue;
+                const peakAlpha = Math.max(0, 1 - Math.pow(uNorm, 1.85)) * 0.14;
+                if (peakAlpha < 0.01) continue;
                 kCtx.beginPath();
                 for (let r = 0; r <= rows; r++) {
                   const p = grid[r][c];
@@ -1881,9 +1956,10 @@
                 kCtx.lineTo(botPt.x, botPt.y);
                 const vg = kCtx.createLinearGradient(topPt.x, topPt.y, botPt.x, botPt.y);
                 vg.addColorStop(0, 'rgba(2, 132, 199, 0)');
-                vg.addColorStop(0.28, 'rgba(2, 132, 199, ' + alpha.toFixed(3) + ')');
-                vg.addColorStop(0.78, 'rgba(2, 132, 199, ' + (alpha * 0.92).toFixed(3) + ')');
-                vg.addColorStop(1, 'rgba(2, 132, 199, 0)');
+                vg.addColorStop(0.22, 'rgba(2, 132, 199, ' + (peakAlpha * 0.78).toFixed(3) + ')');
+                vg.addColorStop(0.4, 'rgba(2, 132, 199, ' + peakAlpha.toFixed(3) + ')');
+                vg.addColorStop(0.75, 'rgba(2, 132, 199, ' + (peakAlpha * 0.42).toFixed(3) + ')');
+                vg.addColorStop(1, 'rgba(2, 132, 199, ' + (peakAlpha * 0.25).toFixed(3) + ')');
                 kCtx.strokeStyle = vg;
                 kCtx.stroke();
               }
@@ -1906,6 +1982,28 @@
             if (kReduced) drawWireframe(0);
             else kRaf = requestAnimationFrame(kLoop);
           }
+        }
+
+        // Pause offscreen CSS & SVG infinite animations
+        if ('IntersectionObserver' in window) {
+          const animObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+              const target = entry.target;
+              const visible = Boolean(entry.isIntersecting);
+              target.classList.toggle('offscreen-pause', !visible);
+              target.querySelectorAll('svg').forEach((svg) => {
+                if (typeof svg.pauseAnimations === 'function' && typeof svg.unpauseAnimations === 'function') {
+                  if (visible) svg.unpauseAnimations();
+                  else svg.pauseAnimations();
+                }
+              });
+            });
+          }, { rootMargin: '120px 0px' });
+
+          ['.marquee-wrapper', '.dot-grid-bg', '#leistungen', '#prozess'].forEach((sel) => {
+            const el = document.querySelector(sel);
+            if (el) animObserver.observe(el);
+          });
         }
       });
     </script>

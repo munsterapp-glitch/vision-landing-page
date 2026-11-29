@@ -55,7 +55,7 @@ export function HeroScene3D({ pointerRef }: HeroScene3DProps) {
       return;
     }
 
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.06;
@@ -308,18 +308,39 @@ export function HeroScene3D({ pointerRef }: HeroScene3DProps) {
     let elapsed = 0;
     let pointerOffsetX = 0;
     let pointerOffsetY = 0;
+    let isInViewport = true;
+    let isTabVisible = !document.hidden;
+    let isRunning = false;
 
     const gl = renderer.getContext();
     const hasFenceSync = !!(gl && 'fenceSync' in gl);
 
+    const stopLoop = () => {
+      isRunning = false;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+        timeoutId = null;
+      }
+    };
+
     const scheduleNext = (cb: () => void) => {
-      if (disposed) return;
+      if (disposed || !isInViewport || !isTabVisible) {
+        isRunning = false;
+        return;
+      }
       if (isSoftwareGl && hasFenceSync) {
         const gl2 = gl as WebGL2RenderingContext;
         const sync = gl2.fenceSync(gl2.SYNC_GPU_COMMANDS_COMPLETE, 0);
         gl2.flush();
         const poll = () => {
-          if (disposed) return;
+          if (disposed || !isInViewport || !isTabVisible) {
+            isRunning = false;
+            return;
+          }
           if (!sync || gl2.getSyncParameter(sync, gl2.SYNC_STATUS) === gl2.SIGNALED) {
             if (sync) gl2.deleteSync(sync);
             timeoutId = setTimeout(cb, 80);
@@ -336,7 +357,10 @@ export function HeroScene3D({ pointerRef }: HeroScene3DProps) {
     };
 
     const tick = () => {
-      if (disposed) return;
+      if (disposed || !isInViewport || !isTabVisible) {
+        isRunning = false;
+        return;
+      }
 
       const now = performance.now();
       const dt = Math.min((now - lastTime) / 1000, 0.1);
@@ -380,7 +404,16 @@ export function HeroScene3D({ pointerRef }: HeroScene3DProps) {
 
       if (!prefersReducedMotion) {
         scheduleNext(tick);
+      } else {
+        isRunning = false;
       }
+    };
+
+    const startLoop = () => {
+      if (disposed || prefersReducedMotion || !isInViewport || !isTabVisible || isRunning) return;
+      isRunning = true;
+      lastTime = performance.now();
+      tick();
     };
 
     for (let i = 0; i < beads.length; i++) {
@@ -392,17 +425,42 @@ export function HeroScene3D({ pointerRef }: HeroScene3DProps) {
       );
     }
 
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        isInViewport = Boolean(entry?.isIntersecting);
+        if (isInViewport && isTabVisible) {
+          startLoop();
+        } else {
+          stopLoop();
+        }
+      },
+      { rootMargin: '100px 0px' }
+    );
+    io.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isInViewport && isTabVisible) {
+        startLoop();
+      } else {
+        stopLoop();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
     if (prefersReducedMotion) {
       camera.lookAt(0.4, 0, 0);
       renderer.render(scene, camera);
     } else {
-      tick();
+      startLoop();
     }
 
     return () => {
       disposed = true;
-      if (rafId) cancelAnimationFrame(rafId);
-      if (timeoutId) clearTimeout(timeoutId);
+      stopLoop();
+      io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       resizeObserver.disconnect();
       disposables.forEach((d) => d.dispose());
       envTarget.dispose();

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { SERVICES, type ServiceCategory } from '../data/landingData';
 import { ServiceCardAnimation } from './ServiceCardAnimation';
@@ -12,13 +12,34 @@ const FILTERS: { id: ServiceCategory; label: string }[] = [
 
 export function ServicesSection() {
   const [filter, setFilter] = useState<ServiceCategory>('all');
+  const [isInView, setIsInView] = useState(true);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        setIsInView(Boolean(entries[0]?.isIntersecting));
+      },
+      { rootMargin: '120px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const visibleServices =
     filter === 'all' ? SERVICES : SERVICES.filter((item) => item.category === filter);
 
   return (
-    <section id="leistungen" className="scroll-mt-[72px] border-b border-slate-200/80 bg-[#F8FAFC] py-20 md:py-28">
+    <section
+      ref={sectionRef}
+      id="leistungen"
+      className={`scroll-mt-[72px] border-b border-slate-200/80 bg-[#F8FAFC] py-20 md:py-28 ${
+        !isInView ? 'offscreen-pause' : ''
+      }`}
+    >
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
@@ -94,6 +115,7 @@ export function ServicesSection() {
                       <ServiceCardAnimation
                         id={service.id}
                         reducedMotion={Boolean(prefersReducedMotion)}
+                        inView={isInView}
                       />
 
                       <div className="relative z-10 flex flex-wrap gap-2">

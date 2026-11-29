@@ -1,17 +1,46 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { ServicesSection } from './components/ServicesSection';
-import { AppDevSection } from './components/AppDevSection';
-import { IndustrySolutionsSection } from './components/IndustrySolutionsSection';
-import { TurnkeySection } from './components/TurnkeySection';
-import { CaseStudySection } from './components/CaseStudySection';
-import { ProcessSection } from './components/ProcessSection';
-import { FaqSection } from './components/FaqSection';
-import { ContactSection } from './components/ContactSection';
-import { Footer } from './components/Footer';
-import { LegalModal, type LegalModalType } from './components/LegalModal';
 import { ChatWidgetButton } from './components/ChatWidgetButton';
+import type { LegalModalType } from './components/LegalModal';
+
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
+);
+const AppDevSection = lazy(() =>
+  import('./components/AppDevSection').then((m) => ({ default: m.AppDevSection }))
+);
+const IndustrySolutionsSection = lazy(() =>
+  import('./components/IndustrySolutionsSection').then((m) => ({
+    default: m.IndustrySolutionsSection,
+  }))
+);
+const TurnkeySection = lazy(() =>
+  import('./components/TurnkeySection').then((m) => ({ default: m.TurnkeySection }))
+);
+const CaseStudySection = lazy(() =>
+  import('./components/CaseStudySection').then((m) => ({ default: m.CaseStudySection }))
+);
+const ProcessSection = lazy(() =>
+  import('./components/ProcessSection').then((m) => ({ default: m.ProcessSection }))
+);
+const FaqSection = lazy(() =>
+  import('./components/FaqSection').then((m) => ({ default: m.FaqSection }))
+);
+const ContactWireframeMesh = lazy(() =>
+  import('./components/ContactWireframeMesh').then((m) => ({
+    default: m.ContactWireframeMesh,
+  }))
+);
+const ContactSection = lazy(() =>
+  import('./components/ContactSection').then((m) => ({ default: m.ContactSection }))
+);
+const Footer = lazy(() =>
+  import('./components/Footer').then((m) => ({ default: m.Footer }))
+);
+const LegalModal = lazy(() =>
+  import('./components/LegalModal').then((m) => ({ default: m.LegalModal }))
+);
 
 function getLegalModalFromLocation(): LegalModalType {
   const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
@@ -58,17 +87,28 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <ServicesSection />
-        <AppDevSection />
-        <IndustrySolutionsSection />
-        <TurnkeySection />
-        <CaseStudySection />
-        <ProcessSection />
-        <FaqSection />
-        <ContactSection onOpenLegal={openLegal} />
+        <Suspense fallback={<div className="min-h-[420px] bg-white" aria-hidden="true" />}>
+          <ServicesSection />
+          <AppDevSection />
+          <IndustrySolutionsSection />
+          <TurnkeySection />
+          <CaseStudySection />
+          <ProcessSection />
+          <FaqSection />
+        </Suspense>
       </main>
-      <Footer onOpenLegal={openLegal} />
-      <LegalModal activeModal={legalModal} onClose={closeLegal} />
+      <div className="relative overflow-hidden border-t border-slate-200/80 bg-[#F8FAFC]">
+        <Suspense fallback={<div className="min-h-[540px] bg-[#F8FAFC]" aria-hidden="true" />}>
+          <ContactWireframeMesh />
+          <ContactSection onOpenLegal={openLegal} />
+          <Footer onOpenLegal={openLegal} />
+        </Suspense>
+      </div>
+      {legalModal && (
+        <Suspense fallback={null}>
+          <LegalModal activeModal={legalModal} onClose={closeLegal} />
+        </Suspense>
+      )}
       <ChatWidgetButton />
     </div>
   );

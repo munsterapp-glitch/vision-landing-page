@@ -37,13 +37,13 @@ export function ProcessBackground() {
 
     let width = Math.max(container.clientWidth, 1);
     let height = Math.max(container.clientHeight, 1);
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resize = () => {
       if (!container || !canvas) return;
       width = Math.max(container.clientWidth, 1);
       height = Math.max(container.clientHeight, 1);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -168,6 +168,7 @@ export function ProcessBackground() {
     let lastTs = performance.now();
     let rafId = 0;
     let isVisible = true;
+    let isTabVisible = !document.hidden;
 
     const drawFrame = (dt: number) => {
       time += dt;
@@ -326,7 +327,7 @@ export function ProcessBackground() {
     };
 
     const loop = (now: number) => {
-      if (!isVisible || prefersReduced) {
+      if (!isVisible || !isTabVisible || prefersReduced) {
         rafId = 0;
         return;
       }
@@ -341,7 +342,7 @@ export function ProcessBackground() {
         drawFrame(0);
         return;
       }
-      if (!rafId && isVisible) {
+      if (!rafId && isVisible && isTabVisible) {
         lastTs = performance.now();
         rafId = requestAnimationFrame(loop);
       }
@@ -361,12 +362,19 @@ export function ProcessBackground() {
       (entries) => {
         const entry = entries[0];
         isVisible = Boolean(entry?.isIntersecting);
-        if (isVisible) startLoop();
+        if (isVisible && isTabVisible) startLoop();
         else stopLoop();
       },
       { rootMargin: '120px 0px' }
     );
     io.observe(container);
+
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden;
+      if (isVisible && isTabVisible) startLoop();
+      else stopLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     const onMotionChange = (e: MediaQueryListEvent) => {
       prefersReduced = e.matches;
@@ -385,6 +393,7 @@ export function ProcessBackground() {
       stopLoop();
       resizeObserver.disconnect();
       io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       reducedMotionQuery.removeEventListener('change', onMotionChange);
       if (sectionEl) {
         sectionEl.removeEventListener('pointermove', onPointerMove);
@@ -411,26 +420,26 @@ export function ProcessBackground() {
         }}
       />
 
-      {/* Ambient Kinetic Aurora Mesh in Brand Blue / Cyan / Cobalt */}
+      {/* Ambient Kinetic Aurora Mesh in Brand Blue / Cyan / Cobalt (soft radial falloffs without expensive CSS blur filters) */}
       <div
-        className="process-aurora-a absolute -left-32 -top-24 h-[460px] w-[540px] rounded-full blur-[90px]"
+        className="process-aurora-a absolute -left-32 -top-24 h-[460px] w-[540px] rounded-full"
         style={{
           background:
-            'radial-gradient(circle at 40% 40%, rgba(2, 132, 199, 0.16), rgba(6, 182, 212, 0.09) 55%, transparent 75%)',
+            'radial-gradient(circle at 45% 45%, rgba(2, 132, 199, 0.14), rgba(6, 182, 212, 0.07) 48%, transparent 72%)',
         }}
       />
       <div
-        className="process-aurora-b absolute -bottom-32 -right-24 h-[480px] w-[580px] rounded-full blur-[95px]"
+        className="process-aurora-b absolute -bottom-32 -right-24 h-[480px] w-[580px] rounded-full"
         style={{
           background:
-            'radial-gradient(circle at 60% 60%, rgba(29, 78, 216, 0.14), rgba(56, 189, 248, 0.1) 55%, transparent 75%)',
+            'radial-gradient(circle at 55% 55%, rgba(29, 78, 216, 0.12), rgba(56, 189, 248, 0.07) 48%, transparent 72%)',
         }}
       />
       <div
-        className="process-aurora-c absolute left-1/3 top-1/4 h-[340px] w-[420px] rounded-full blur-[85px]"
+        className="process-aurora-c absolute left-1/3 top-1/4 h-[340px] w-[420px] rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(6, 182, 212, 0.12), rgba(129, 140, 248, 0.06) 60%, transparent 78%)',
+            'radial-gradient(circle, rgba(6, 182, 212, 0.1), rgba(129, 140, 248, 0.04) 52%, transparent 74%)',
         }}
       />
 

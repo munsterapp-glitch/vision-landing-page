@@ -91,80 +91,12 @@
   animation-play-state: paused;
 }
 
-@keyframes float-orb-a {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    border-radius: 52% 48% 55% 45% / 48% 52% 48% 52%;
-  }
-  33% {
-    transform: translate3d(90px, 45px, 0) scale(1.12);
-    border-radius: 62% 38% 46% 54% / 58% 42% 58% 42%;
-  }
-  66% {
-    transform: translate3d(35px, -55px, 0) scale(0.95);
-    border-radius: 44% 56% 60% 40% / 42% 58% 44% 56%;
-  }
+.offscreen-pause,
+.offscreen-pause * {
+  animation-play-state: paused !important;
 }
 
-@keyframes float-orb-b {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    border-radius: 48% 52% 44% 56% / 55% 45% 55% 45%;
-  }
-  33% {
-    transform: translate3d(-85px, 60px, 0) scale(1.1);
-    border-radius: 58% 42% 56% 44% / 45% 55% 45% 55%;
-  }
-  66% {
-    transform: translate3d(-40px, -45px, 0) scale(0.94);
-    border-radius: 42% 58% 48% 52% / 60% 40% 52% 48%;
-  }
-}
-
-@keyframes float-orb-c {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    border-radius: 55% 45% 50% 50% / 45% 55% 50% 50%;
-  }
-  33% {
-    transform: translate3d(-65px, -55px, 0) scale(1.14);
-    border-radius: 45% 55% 62% 38% / 54% 46% 42% 58%;
-  }
-  66% {
-    transform: translate3d(70px, -25px, 0) scale(0.96);
-    border-radius: 60% 40% 46% 54% / 44% 56% 60% 40%;
-  }
-}
-
-.contact-orb-a {
-  animation: float-orb-a 12s ease-in-out infinite;
-  will-change: transform, border-radius;
-}
-
-.contact-orb-b {
-  animation: float-orb-b 15s ease-in-out infinite;
-  will-change: transform, border-radius;
-}
-
-.contact-orb-c {
-  animation: float-orb-c 17s ease-in-out infinite;
-  will-change: transform, border-radius;
-}
-
-.contact-beam-1 {
-  animation: beam-slide-x 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  will-change: transform, opacity;
-}
-
-.contact-beam-2 {
-  animation: beam-slide-x 9.5s cubic-bezier(0.4, 0, 0.2, 1) 2.5s infinite;
-  will-change: transform, opacity;
-}
-
-/* Bento Service Cards Micro-Animations */
+/* Bento Service Cards Micro-Animations (GPU-composited transform & opacity only) */
 @keyframes bento-dash-flow {
   to {
     stroke-dashoffset: -24;
@@ -174,32 +106,32 @@
 @keyframes bento-node-pulse {
   0%,
   100% {
-    transform: scale(1);
-    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.35), 0 8px 20px -6px rgba(15, 23, 42, 0.35);
+    transform: scale3d(1, 1, 1);
+    opacity: 0.9;
   }
   45%,
   55% {
-    transform: scale(1.07);
-    box-shadow: 0 0 0 8px rgba(34, 211, 238, 0), 0 0 20px rgba(34, 211, 238, 0.55);
+    transform: scale3d(1.07, 1.07, 1);
+    opacity: 1;
   }
 }
 
 @keyframes bento-row-shimmer {
   0%,
   100% {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.14);
+    transform: scale3d(1, 1, 1);
+    opacity: 0.72;
   }
   45%,
   55% {
-    background-color: rgba(52, 211, 153, 0.2);
-    border-color: rgba(52, 211, 153, 0.5);
+    transform: scale3d(1.015, 1.015, 1);
+    opacity: 1;
   }
 }
 
 @keyframes bento-scan-sweep {
   0% {
-    transform: translateY(-10px);
+    transform: translate3d(0, -10px, 0);
     opacity: 0;
   }
   15%,
@@ -207,10 +139,10 @@
     opacity: 1;
   }
   50% {
-    transform: translateY(72px);
+    transform: translate3d(0, 72px, 0);
   }
   100% {
-    transform: translateY(-10px);
+    transform: translate3d(0, -10px, 0);
     opacity: 0;
   }
 }
@@ -231,11 +163,11 @@
   0%,
   60%,
   100% {
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
     opacity: 0.45;
   }
   30% {
-    transform: translateY(-3px);
+    transform: translate3d(0, -3px, 0);
     opacity: 1;
   }
 }
@@ -243,14 +175,12 @@
 @keyframes bento-rag-glow {
   0%,
   100% {
-    opacity: 0.55;
-    transform: scale(0.96);
-    box-shadow: 0 0 0 rgba(56, 189, 248, 0);
+    opacity: 0.62;
+    transform: scale3d(0.96, 0.96, 1);
   }
   50% {
     opacity: 1;
-    transform: scale(1.06);
-    box-shadow: 0 0 14px rgba(56, 189, 248, 0.6);
+    transform: scale3d(1.05, 1.05, 1);
   }
 }
 
@@ -303,7 +233,6 @@
 
 .bento-laser-line {
   animation: bento-scan-sweep 3.4s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .group:hover .bento-laser-line,
@@ -315,7 +244,6 @@
 .bento-eq-bar {
   transform-origin: center;
   animation: bento-eq-wave 1.2s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .group:hover .bento-eq-bar,
@@ -394,22 +322,18 @@
 
 .process-aurora-a {
   animation: process-drift-a 14s ease-in-out infinite;
-  will-change: transform;
 }
 
 .process-aurora-b {
   animation: process-drift-b 16s ease-in-out infinite;
-  will-change: transform;
 }
 
 .process-aurora-c {
   animation: process-drift-c 11s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
 .process-sweep-beam {
   animation: process-sweep-x 8.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-  will-change: transform, opacity;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -424,11 +348,6 @@
     flex-wrap: wrap;
     width: 100%;
   }
-  .contact-orb-a,
-  .contact-orb-b,
-  .contact-orb-c,
-  .contact-beam-1,
-  .contact-beam-2,
   .process-aurora-a,
   .process-aurora-b,
   .process-aurora-c,

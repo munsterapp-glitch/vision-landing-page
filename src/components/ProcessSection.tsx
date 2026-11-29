@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { PROCESS_STEPS } from '../data/landingData';
 import { ProcessBackground } from './ProcessBackground';
@@ -5,11 +6,29 @@ import { TiltCard } from './TiltCard';
 
 export function ProcessSection() {
   const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [isInView, setIsInView] = useState(true);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        setIsInView(Boolean(entries[0]?.isIntersecting));
+      },
+      { rootMargin: '120px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
     <section
+      ref={sectionRef}
       id="prozess"
-      className="relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 bg-[#F8FAFC] py-20 md:py-28"
+      className={`relative scroll-mt-[72px] overflow-hidden border-b border-slate-200/80 bg-[#F8FAFC] py-20 md:py-28 ${
+        !isInView ? 'offscreen-pause' : ''
+      }`}
       style={{ fontFamily: 'var(--font-display)' }}
     >
       <ProcessBackground />
@@ -41,7 +60,7 @@ export function ProcessSection() {
               className="h-full"
             >
               <TiltCard maxTilt={5} className="h-full">
-                <div className="h-full rounded-xl border border-slate-200/90 bg-white/90 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] backdrop-blur-md transition-all duration-250 hover:border-[#0284C7]/50 hover:bg-white hover:shadow-[0_20px_40px_-14px_rgba(2,132,199,0.2)]">
+                <div className="h-full rounded-xl border border-slate-200/90 bg-white/95 p-6 shadow-[0_14px_34px_-16px_rgba(15,23,42,0.12)] transition-all duration-250 hover:border-[#0284C7]/50 hover:bg-white hover:shadow-[0_20px_40px_-14px_rgba(2,132,199,0.2)]">
                   <div className="relative pl-4">
                     <span
                       aria-hidden="true"

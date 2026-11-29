@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Bot, Database, Layers, Smartphone, Workflow } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
@@ -70,9 +71,30 @@ function NodeIcon({ icon, color }: { icon: FlowNode['icon']; color: string }) {
 
 export function DataFlowDiagram() {
   const prefersReducedMotion = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const svgRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    const svg = svgRef.current;
+    if (!el || !svg) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        const visible = Boolean(entries[0]?.isIntersecting);
+        if (visible && !prefersReducedMotion) {
+          svg.unpauseAnimations?.();
+        } else {
+          svg.pauseAnimations?.();
+        }
+      },
+      { rootMargin: '120px 0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [prefersReducedMotion]);
 
   return (
-    <div className="border-b border-slate-200/80 bg-white py-14 md:py-16">
+    <div ref={containerRef} className="border-b border-slate-200/80 bg-white py-14 md:py-16">
       <div className="mx-auto max-w-[1400px] px-5 md:px-10">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -110,6 +132,7 @@ export function DataFlowDiagram() {
 
           {/* SVG Connecting Lines + Traveling Glowing Data Packets (Desktop) */}
           <svg
+            ref={svgRef}
             viewBox="0 0 1200 180"
             className="pointer-events-none relative z-0 hidden h-44 w-full lg:block"
             fill="none"
@@ -207,7 +230,7 @@ export function DataFlowDiagram() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="group relative flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white/95 p-5 shadow-xs backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#0284C7]/40 hover:shadow-[0_14px_30px_-12px_rgba(2,132,199,0.16)]"
+                className="group relative flex flex-col justify-between rounded-xl border border-slate-200/90 bg-white/95 p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#0284C7]/40 hover:shadow-[0_14px_30px_-12px_rgba(2,132,199,0.16)]"
               >
                 <div className="flex items-center justify-between gap-3">
                   <div

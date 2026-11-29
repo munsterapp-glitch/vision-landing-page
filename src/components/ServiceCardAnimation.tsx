@@ -1,11 +1,29 @@
+import { useEffect, useRef } from 'react';
 import type { ServiceItem } from '../data/landingData';
 
 interface ServiceCardAnimationProps {
   id: ServiceItem['id'];
   reducedMotion?: boolean;
+  inView?: boolean;
 }
 
-export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardAnimationProps) {
+export function ServiceCardAnimation({
+  id,
+  reducedMotion = false,
+  inView = true,
+}: ServiceCardAnimationProps) {
+  const svgRef = useRef<SVGSVGElement | null>(null);
+
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg) return;
+    if (inView && !reducedMotion) {
+      svg.unpauseAnimations?.();
+    } else {
+      svg.pauseAnimations?.();
+    }
+  }, [inView, reducedMotion]);
+
   switch (id) {
     /* 1. Systemintegration & Automatisierung - n8n workflow */
     case 'integration':
@@ -17,6 +35,7 @@ export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardA
           <div className="relative flex w-full max-w-[300px] items-center justify-between px-1">
             {/* Background SVG connector paths & traveling glowing data packets */}
             <svg
+              ref={svgRef}
               viewBox="0 0 300 84"
               className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
               fill="none"
@@ -78,13 +97,13 @@ export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardA
             </svg>
 
             {/* Left Node: CRM */}
-            <div className="relative z-10 flex flex-col items-center gap-1 rounded-xl border border-white/25 bg-white/12 px-3 py-2 backdrop-blur-md shadow-xs transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/60 group-hover:bg-white/18">
+            <div className="relative z-10 flex flex-col items-center gap-1 rounded-xl border border-white/25 bg-white/15 px-3 py-2 shadow-xs transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/60 group-hover:bg-white/20">
               <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
               <span className="text-[11px] font-bold tracking-wide text-white">CRM</span>
             </div>
 
             {/* Center Node: n8n (pulses as packet passes) */}
-            <div className="bento-n8n-pulse relative z-10 flex items-center gap-1.5 rounded-xl border border-cyan-300/55 bg-white/20 px-3.5 py-2.5 backdrop-blur-md transition-all duration-300 group-hover:border-cyan-200 group-hover:bg-white/28">
+            <div className="bento-n8n-pulse relative z-10 flex items-center gap-1.5 rounded-xl border border-cyan-300/55 bg-slate-900/70 px-3.5 py-2.5 shadow-[0_0_16px_rgba(34,211,238,0.28)] transition-colors duration-300 group-hover:border-cyan-200 group-hover:bg-slate-900/85">
               <svg className="h-3.5 w-3.5 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <circle cx="6" cy="6" r="2.5" />
                 <circle cx="18" cy="6" r="2.5" />
@@ -95,7 +114,7 @@ export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardA
             </div>
 
             {/* Right Node: ERP */}
-            <div className="relative z-10 flex flex-col items-center gap-1 rounded-xl border border-white/25 bg-white/12 px-3 py-2 backdrop-blur-md shadow-xs transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/60 group-hover:bg-white/18">
+            <div className="relative z-10 flex flex-col items-center gap-1 rounded-xl border border-white/25 bg-white/15 px-3 py-2 shadow-xs transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/60 group-hover:bg-white/20">
               <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
               <span className="text-[11px] font-bold tracking-wide text-white">ERP</span>
             </div>
@@ -112,7 +131,7 @@ export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardA
         >
           <div className="relative w-full max-w-[285px]">
             {/* Mini Web App Window */}
-            <div className="w-[84%] rounded-xl border border-white/25 bg-slate-950/30 p-2.5 backdrop-blur-md shadow-[0_12px_28px_-10px_rgba(15,23,42,0.45)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white/45 group-hover:bg-slate-950/38">
+            <div className="w-[84%] rounded-xl border border-white/25 bg-slate-950/38 p-2.5 shadow-[0_12px_28px_-10px_rgba(15,23,42,0.45)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white/45 group-hover:bg-slate-950/48">
               <div className="flex items-center justify-between border-b border-white/15 pb-1.5">
                 <div className="flex items-center gap-1">
                   <span className="h-1.5 w-1.5 rounded-full bg-white/45" />
@@ -139,7 +158,7 @@ export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardA
                 </div>
 
                 {/* Live refreshing row */}
-                <div className="bento-row-refresh flex items-center justify-between rounded-md border px-2 py-1">
+                <div className="bento-row-refresh flex items-center justify-between rounded-md border border-emerald-300/45 bg-emerald-400/18 px-2 py-1">
                   <div className="flex items-center gap-1.5">
                     <span className="h-1.5 w-10 rounded-full bg-white/85" />
                     <span className="h-1.5 w-5 rounded-full bg-emerald-200/75" />
@@ -160,7 +179,7 @@ export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardA
             </div>
 
             {/* Overlapping Mobile App Mockup */}
-            <div className="absolute -bottom-1.5 right-0 w-[76px] rounded-xl border border-white/35 bg-slate-900/70 p-2 backdrop-blur-lg shadow-[0_14px_26px_-8px_rgba(15,23,42,0.65)] transition-all duration-300 group-hover:-translate-y-2 group-hover:translate-x-0.5 group-hover:border-cyan-200/65">
+            <div className="absolute -bottom-1.5 right-0 w-[76px] rounded-xl border border-white/35 bg-slate-900/88 p-2 shadow-[0_14px_26px_-8px_rgba(15,23,42,0.65)] transition-all duration-300 group-hover:-translate-y-2 group-hover:translate-x-0.5 group-hover:border-cyan-200/65">
               <div className="mx-auto mb-1.5 h-1 w-6 rounded-full bg-white/30" />
               <div className="space-y-1.5">
                 <div className="rounded-md bg-gradient-to-r from-cyan-400/35 to-blue-500/35 p-1.5">
@@ -185,7 +204,7 @@ export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardA
           className="relative flex flex-1 flex-col items-center justify-center gap-3 py-1"
         >
           {/* Floating Glass Speech Bubble with Mic & Animated Typing Dots */}
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/16 px-3.5 py-1.5 backdrop-blur-md shadow-[0_10px_24px_-8px_rgba(15,23,42,0.3)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white/55 group-hover:bg-white/24">
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-white/30 bg-white/20 px-3.5 py-1.5 shadow-[0_10px_24px_-8px_rgba(15,23,42,0.3)] transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white/55 group-hover:bg-white/28">
             <span className="grid h-5 w-5 place-items-center rounded-full bg-white/20 text-white">
               <svg className="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <rect x="9" y="2" width="6" height="11" rx="3" />
@@ -234,7 +253,7 @@ export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardA
           className="relative flex flex-1 items-center justify-between gap-4 py-1"
         >
           {/* Top-right DSGVO / EU-Server badge */}
-          <span className="absolute right-0 top-0 inline-flex items-center gap-1.5 rounded-full border border-cyan-200/35 bg-white/12 px-2.5 py-1 text-[10px] font-bold tracking-wide text-cyan-100 backdrop-blur-md transition-colors duration-300 group-hover:border-cyan-200/60 group-hover:bg-white/18">
+          <span className="absolute right-0 top-0 inline-flex items-center gap-1.5 rounded-full border border-cyan-200/35 bg-white/16 px-2.5 py-1 text-[10px] font-bold tracking-wide text-cyan-100 transition-colors duration-300 group-hover:border-cyan-200/60 group-hover:bg-white/22">
             <svg className="h-3 w-3 text-cyan-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -243,7 +262,7 @@ export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardA
 
           <div className="relative mt-3 flex w-full max-w-[390px] items-center justify-between gap-3">
             {/* Glass Document with Laser Scanner Line */}
-            <div className="relative h-[86px] w-[108px] shrink-0 overflow-hidden rounded-xl border border-white/25 bg-white/12 p-3 backdrop-blur-md shadow-xs transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/50">
+            <div className="relative h-[86px] w-[108px] shrink-0 overflow-hidden rounded-xl border border-white/25 bg-white/16 p-3 shadow-xs transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan-200/50">
               <div className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-sm bg-cyan-300/80" />
                 <span className="h-1.5 w-11 rounded-full bg-white/80" />
@@ -274,21 +293,21 @@ export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardA
             {/* Structured Glowing Knowledge Nodes */}
             <div className="flex shrink-0 flex-col gap-2">
               <div
-                className="bento-rag-node flex items-center gap-1.5 rounded-lg border border-cyan-200/35 bg-white/14 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md"
+                className="bento-rag-node flex items-center gap-1.5 rounded-lg border border-cyan-200/35 bg-white/18 px-2.5 py-1 text-[10px] font-bold text-white"
                 style={{ animationDelay: '0.2s' }}
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-cyan-300" />
                 Chunks
               </div>
               <div
-                className="bento-rag-node flex items-center gap-1.5 rounded-lg border border-sky-200/45 bg-white/20 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md"
+                className="bento-rag-node flex items-center gap-1.5 rounded-lg border border-sky-200/45 bg-white/24 px-2.5 py-1 text-[10px] font-bold text-white"
                 style={{ animationDelay: '1.0s' }}
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-sky-300" />
                 Vektoren
               </div>
               <div
-                className="bento-rag-node flex items-center gap-1.5 rounded-lg border border-cyan-200/35 bg-white/14 px-2.5 py-1 text-[10px] font-bold text-white backdrop-blur-md"
+                className="bento-rag-node flex items-center gap-1.5 rounded-lg border border-cyan-200/35 bg-white/18 px-2.5 py-1 text-[10px] font-bold text-white"
                 style={{ animationDelay: '1.8s' }}
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
@@ -306,7 +325,7 @@ export function ServiceCardAnimation({ id, reducedMotion = false }: ServiceCardA
           aria-hidden="true"
           className="relative flex flex-1 flex-col justify-center py-1"
         >
-          <div className="w-full max-w-[400px] rounded-xl border border-white/25 bg-slate-950/28 p-3 backdrop-blur-md shadow-[0_12px_28px_-10px_rgba(15,23,42,0.4)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-white/45 group-hover:bg-slate-950/36">
+          <div className="w-full max-w-[400px] rounded-xl border border-white/25 bg-slate-950/38 p-3 shadow-[0_12px_28px_-10px_rgba(15,23,42,0.4)] transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-white/45 group-hover:bg-slate-950/46">
             {/* Top Status Row */}
             <div className="flex items-center justify-between gap-2">
               <span className="text-[10px] font-bold uppercase tracking-[0.08em] text-sky-100/85">

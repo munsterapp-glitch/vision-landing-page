@@ -9,12 +9,16 @@ export function Footer({ onOpenLegal }: FooterProps) {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200 bg-[#F8FAFC] text-[#0F172A]">
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 py-16 md:grid-cols-3 md:px-10">
+    <footer className="relative z-10 text-[#0F172A]">
+      <div className="mx-auto grid max-w-[1400px] gap-12 px-5 pb-14 pt-10 md:grid-cols-3 md:px-10 md:pt-14">
         <div className="flex flex-col items-start">
           <img
             src="/assets/aistudio/Screenshot_2026-11-13_125037-removebg-preview-removebg-preview_c2768231.png"
             alt="Vision IT Systems"
+            width={357}
+            height={185}
+            loading="lazy"
+            decoding="async"
             className="h-[84px] w-auto object-contain"
           />
           <p className="mt-4 max-w-[22rem] text-sm leading-relaxed text-[#475569]">
