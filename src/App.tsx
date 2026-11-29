@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { ServicesSection } from './components/ServicesSection';
@@ -12,8 +12,45 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { LegalModal, type LegalModalType } from './components/LegalModal';
 
+function getLegalModalFromLocation(): LegalModalType {
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, '');
+  const hash = window.location.hash.toLowerCase();
+  if (path === '/datenschutz' || hash === '#datenschutz') return 'datenschutz';
+  if (path === '/impressum' || hash === '#impressum') return 'impressum';
+  return null;
+}
+
 export default function App() {
-  const [legalModal, setLegalModal] = useState<LegalModalType>(null);
+  const [legalModal, setLegalModal] = useState<LegalModalType>(() =>
+    getLegalModalFromLocation()
+  );
+
+  useEffect(() => {
+    const syncFromUrl = () => setLegalModal(getLegalModalFromLocation());
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('hashchange', syncFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('hashchange', syncFromUrl);
+    };
+  }, []);
+
+  const openLegal = (modal: Exclude<LegalModalType, null>) => {
+    setLegalModal(modal);
+    window.history.pushState(null, '', `/${modal}`);
+  };
+
+  const closeLegal = () => {
+    setLegalModal(null);
+    if (
+      window.location.pathname === '/datenschutz' ||
+      window.location.pathname === '/impressum' ||
+      window.location.hash === '#datenschutz' ||
+      window.location.hash === '#impressum'
+    ) {
+      window.history.pushState(null, '', '/');
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white text-ink">
@@ -27,10 +64,10 @@ export default function App() {
         <CaseStudySection />
         <ProcessSection />
         <FaqSection />
-        <ContactSection onOpenLegal={(modal) => setLegalModal(modal)} />
+        <ContactSection onOpenLegal={openLegal} />
       </main>
-      <Footer onOpenLegal={(modal) => setLegalModal(modal)} />
-      <LegalModal activeModal={legalModal} onClose={() => setLegalModal(null)} />
+      <Footer onOpenLegal={openLegal} />
+      <LegalModal activeModal={legalModal} onClose={closeLegal} />
     </div>
   );
 }

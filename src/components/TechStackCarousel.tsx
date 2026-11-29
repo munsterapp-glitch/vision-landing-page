@@ -177,7 +177,7 @@ const LOGOS: StackLogoItem[] = [
 
 function LogoCard({ item }: { item: StackLogoItem }) {
   return (
-    <div className="flex h-12 w-[176px] shrink-0 items-center justify-center gap-3 px-4 text-white/80 transition-colors duration-200 hover:text-teal">
+    <div className="flex h-12 w-[176px] shrink-0 items-center justify-center gap-3 px-4 text-[#475569] transition-colors duration-200 hover:text-[#0284C7]">
       {item.mark}
       <span className="font-display text-sm font-semibold tracking-tight whitespace-nowrap">
         {item.name}
@@ -189,11 +189,11 @@ function LogoCard({ item }: { item: StackLogoItem }) {
 export function TechStackCarousel() {
   return (
     <div
-      className="border-b border-white/10 bg-ink py-6 text-white"
+      className="border-y border-slate-200/90 bg-[#F8FAFC] py-6 text-[#0F172A]"
       aria-label="Technologie-Stack"
     >
       <div className="mx-auto flex max-w-[1400px] flex-col gap-4 px-5 md:flex-row md:items-center md:gap-8 md:px-10">
-        <span className="shrink-0 text-sm font-medium text-teal whitespace-nowrap">
+        <span className="shrink-0 text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7] whitespace-nowrap">
           Technologie-Stack
         </span>
 

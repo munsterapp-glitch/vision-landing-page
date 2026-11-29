@@ -13,11 +13,22 @@ export function FaqSection() {
     <section id="faq" className="scroll-mt-[72px] bg-white py-20 md:py-28">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-5 md:px-10 lg:grid-cols-[0.75fr_1.25fr]">
         <div>
-          <h2 className="text-[clamp(2rem,4vw,3.25rem)] font-extrabold tracking-tight text-ink">
-            Häufige Fragen
+          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#0284C7]">
+            Antworten
+          </p>
+          <h2 className="mt-2.5 text-[clamp(2rem,4vw,3.25rem)] font-extrabold tracking-[-0.03em] text-[#0F172A]">
+            Häufige{' '}
+            <span
+              className="bg-clip-text text-transparent"
+              style={{
+                backgroundImage: 'linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)',
+              }}
+            >
+              Fragen
+            </span>
           </h2>
-          <p className="mt-4 max-w-sm text-base leading-relaxed text-ink/70">
-            Klare Antworten zu Integration, Datensicherheit und Betrieb in der europäischen Cloud.
+          <p className="mt-4 max-w-sm text-base leading-relaxed text-[#475569]">
+            Klare Antworten zu Integration, <strong className="font-bold text-[#0F172A]">Datensicherheit</strong> und Betrieb in der europäischen Cloud.
           </p>
         </div>
 
@@ -35,11 +46,11 @@ export function FaqSection() {
                   onClick={() => toggle(item.id)}
                   aria-expanded={isOpen}
                   aria-controls={panelId}
-                  className="flex min-h-[56px] w-full items-center justify-between gap-6 py-6 text-left text-base font-bold text-ink transition-colors duration-150 hover:text-teal-deep md:text-lg"
+                  className="flex min-h-[56px] w-full items-center justify-between gap-6 px-2 py-6 text-left text-base font-bold text-[#0F172A] transition-colors duration-150 hover:bg-[#F8FAFC] hover:text-[#0284C7] md:text-lg"
                 >
                   <span>{item.question}</span>
                   <Plus
-                    className={`h-5 w-5 shrink-0 text-teal-deep transition-transform duration-200 ${
+                    className={`h-5 w-5 shrink-0 text-[#0284C7] transition-transform duration-200 ${
                       isOpen ? 'rotate-45' : ''
                     }`}
                     aria-hidden="true"
@@ -54,7 +65,7 @@ export function FaqSection() {
                   className="accordion-panel"
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[44rem] pb-6 text-base leading-relaxed text-ink/75">
+                    <p className="max-w-[44rem] px-2 pb-6 text-base leading-relaxed text-[#475569]">
                       {item.answer}
                     </p>
                   </div>
